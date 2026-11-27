@@ -6,11 +6,11 @@ UFODIR := sources/ufo
 FONTSDIR := fonts
 BIN := target/release/kali
 
-.PHONY: all ufo build clean
+.PHONY: all ufo build clean $(BIN)
 
 all: build
 
-$(BIN): src/main.rs Cargo.toml
+$(BIN):
 	cargo build --release
 
 ufo: $(BIN)
