@@ -1,0 +1,16 @@
+name: Kali
+version: "0.100"
+source: sources/kali.ductus
+masters:
+  - style: Thin
+    weight: 100
+    params:
+      pen_height: 40
+  - style: Regular
+    weight: 400
+    params:
+      pen_height: 100
+  - style: Bold
+    weight: 700
+    params:
+      pen_height: 170
