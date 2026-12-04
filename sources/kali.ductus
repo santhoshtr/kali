@@ -2025,10 +2025,10 @@ glyph sa : U+0D38 {
       .. j.right {j.dir}
       .. k.right
       .. l.right {l.dir}
-#      .. m.right
+      #      .. m.right
       .. n.right
       -- n.left
- #     .. m.left
+      #     .. m.left
       .. l.left {l.dir + 180}
       .. k.left
       .. j.left {j.dir + 180}
