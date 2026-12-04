@@ -11,10 +11,10 @@ left_bearing = u;
 right_bearing = u;
 
 params {
-  pen_height = 150 in 10..1.67u;
+  pen_height = 150 in 50..200;
 }
 
-pen_width = 0.1u;
+pen_width = 0.2u;
 kpen_thick = pen(pen_height, pen_height, 0);
 kpen_thin = pen(pen_width, pen_width, 0);
 kpen_mid = pen(pen_height / 2, pen_height / 2, 0);
