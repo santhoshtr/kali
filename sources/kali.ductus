@@ -19,6 +19,44 @@ kpen_thick = pen(pen_height, pen_height, 0);
 kpen_thin = pen(pen_width, pen_width, 0);
 kpen_mid = pen(pen_height / 2, pen_height / 2, 0);
 
+def au_sign_parts(start_x) -> (left_arch, left_arch_outline, right_arch, right_arch_outline, adv) {
+  node b = (start_x, 0.6x) dir up pen kpen_thin;
+  node a = (b.pos.x + 0.25x, 0.3x) dir 150 pen kpen_thick;
+  node c = (b.pos.x + 0.3x, 0.95x) dir right pen kpen_thick;
+  node d = (c.pos.x + 0.3x, 0.40x) dir down pen kpen_thin;
+
+  left_arch = a.pos .. b.pos .. c.pos .. d.pos;
+
+  left_arch_outline = a.left {a.dir}
+      .. b.left {b.dir}
+      .. c.left {c.dir}
+      .. d.left
+      -- d.right
+      .. c.right {c.dir + 180}
+      .. b.right {b.dir + 180}
+      .. {a.dir + 180} a.right
+      -- cycle;
+
+  node e = (d.pos.x, d.pos.y) dir up pen kpen_thin;
+  node f = (e.pos.x + 0.3x, 0.9x) dir right pen kpen_thick;
+  node g = (f.pos.x + 0.3x, 0.5x) dir 260 pen kpen_thin;
+  node h = (c.pos.x, 0.0x) dir 160 pen kpen_thick;
+
+  right_arch = e.pos .. f.pos .. g.pos .. h.pos;
+
+  right_arch_outline = e.left {e.dir}
+      .. f.left {f.dir}
+      .. g.left {g.dir}
+      .. h.left {h.dir}
+      -- h.right {h.dir + 180}
+      .. g.right {g.dir + 180}
+      .. f.right {f.dir + 180}
+      .. {e.dir + 180} e.right
+      -- cycle;
+
+  adv = g.left.x + right_bearing;
+}
+
 glyph aa_sign : U+0D3E {
   width = 1.9u;
   node a = (left_bearing + 1.5u, 0.5x) dir 180 pen kpen_thin;
@@ -162,41 +200,13 @@ glyph ii : U+0D08 {
       .. cycle;
 
   # au_sign
-  node au_b = (m.left.x, 0.6x) dir up pen kpen_thin;
-  node au_a = (au_b.pos.x + 0.25x, 0.3x) dir 150 pen kpen_thick;
-  node au_c = (au_b.pos.x + 0.3x, 0.95x) dir right pen kpen_thick;
-  node au_d = (au_c.pos.x + 0.3x, 0.40x) dir down pen kpen_thin;
+  (au_left, au_left_outline, au_right, au_right_outline, adv) = au_sign_parts(m.left.x);
+  guide au_left_arch = au_left;
+  contour au_left_arch_outline = au_left_outline;
+  guide au_right_arch = au_right;
+  contour au_right_arch_outline = au_right_outline;
 
-  guide au_left_arch = au_a.pos .. au_b.pos .. au_c.pos .. au_d.pos;
-
-  contour au_left_arch_outline = au_a.left {au_a.dir}
-      .. au_b.left {au_b.dir}
-      .. au_c.left {au_c.dir}
-      .. au_d.left
-      -- au_d.right
-      .. au_c.right {au_c.dir + 180}
-      .. au_b.right {au_b.dir + 180}
-      .. {au_a.dir + 180} au_a.right
-      -- cycle;
-
-  node au_e = (au_d.pos.x, au_d.pos.y) dir up pen kpen_thin;
-  node au_f = (au_e.pos.x + 0.3x, 0.9x) dir right pen kpen_thick;
-  node au_g = (au_f.pos.x + 0.3x, 0.5x) dir 260 pen kpen_thin;
-  node au_h = (au_c.pos.x, 0.0x) dir 160 pen kpen_thick;
-
-  guide au_right_arch = au_e.pos .. au_f.pos .. au_g.pos .. au_h.pos;
-
-  contour au_right_arch_outline = au_e.left {au_e.dir}
-      .. au_f.left {au_f.dir}
-      .. au_g.left {au_g.dir}
-      .. au_h.left {au_h.dir}
-      -- au_h.right {au_h.dir + 180}
-      .. au_g.right {au_g.dir + 180}
-      .. au_f.right {au_f.dir + 180}
-      .. {au_e.dir + 180} au_e.right
-      -- cycle;
-
-  advance = au_g.left.x + right_bearing;
+  advance = adv;
 }
 
 glyph u : U+0D09 {
@@ -287,41 +297,13 @@ glyph uu : U+0D0A {
       -- cycle;
 
   # au_sign
-  node au_b = (i.left.x, 0.6x) dir up pen kpen_thin;
-  node au_a = (au_b.pos.x + 0.25x, 0.3x) dir 150 pen kpen_thick;
-  node au_c = (au_b.pos.x + 0.3x, 0.95x) dir right pen kpen_thick;
-  node au_d = (au_c.pos.x + 0.3x, 0.40x) dir down pen kpen_thin;
+  (au_left, au_left_outline, au_right, au_right_outline, adv) = au_sign_parts(i.left.x);
+  guide au_left_arch = au_left;
+  contour au_left_arch_outline = au_left_outline;
+  guide au_right_arch = au_right;
+  contour au_right_arch_outline = au_right_outline;
 
-  guide au_left_arch = au_a.pos .. au_b.pos .. au_c.pos .. au_d.pos;
-
-  contour au_left_arch_outline = au_a.left {au_a.dir}
-      .. au_b.left {au_b.dir}
-      .. au_c.left {au_c.dir}
-      .. au_d.left
-      -- au_d.right
-      .. au_c.right {au_c.dir + 180}
-      .. au_b.right {au_b.dir + 180}
-      .. {au_a.dir + 180} au_a.right
-      -- cycle;
-
-  node au_e = (au_d.pos.x, au_d.pos.y) dir up pen kpen_thin;
-  node au_f = (au_e.pos.x + 0.3x, 0.9x) dir right pen kpen_thick;
-  node au_g = (au_f.pos.x + 0.3x, 0.5x) dir 260 pen kpen_thin;
-  node au_h = (au_c.pos.x, 0.0x) dir 160 pen kpen_thick;
-
-  guide au_right_arch = au_e.pos .. au_f.pos .. au_g.pos .. au_h.pos;
-
-  contour au_right_arch_outline = au_e.left {au_e.dir}
-      .. au_f.left {au_f.dir}
-      .. au_g.left {au_g.dir}
-      .. au_h.left {au_h.dir}
-      -- au_h.right {au_h.dir + 180}
-      .. au_g.right {au_g.dir + 180}
-      .. au_f.right {au_f.dir + 180}
-      .. {au_e.dir + 180} au_e.right
-      -- cycle;
-
-  advance = au_g.left.x + right_bearing;
+  advance = adv;
 }
 
 # ഒ
@@ -432,41 +414,13 @@ glyph ml_au : U+0D14 {
       -- cycle;
 
   # au_sign
-  node au_b = (j.left.x + 0.1x , 0.6x) dir up pen kpen_thin;
-  node au_a = (au_b.pos.x + 0.25x, 0.3x) dir 150 pen kpen_thick;
-  node au_c = (au_b.pos.x + 0.3x, 0.95x) dir right pen kpen_thick;
-  node au_d = (au_c.pos.x + 0.3x, 0.40x) dir down pen kpen_thin;
+  (au_left, au_left_outline, au_right, au_right_outline, adv) = au_sign_parts(j.left.x + 0.1x);
+  guide au_left_arch = au_left;
+  contour au_left_arch_outline = au_left_outline;
+  guide au_right_arch = au_right;
+  contour au_right_arch_outline = au_right_outline;
 
-  guide au_left_arch = au_a.pos .. au_b.pos .. au_c.pos .. au_d.pos;
-
-  contour au_left_arch_outline = au_a.left {au_a.dir}
-      .. au_b.left {au_b.dir}
-      .. au_c.left {au_c.dir}
-      .. au_d.left
-      -- au_d.right
-      .. au_c.right {au_c.dir + 180}
-      .. au_b.right {au_b.dir + 180}
-      .. {au_a.dir + 180} au_a.right
-      -- cycle;
-
-  node au_e = (au_d.pos.x, au_d.pos.y) dir up pen kpen_thin;
-  node au_f = (au_e.pos.x + 0.3x, 0.9x) dir right pen kpen_thick;
-  node au_g = (au_f.pos.x + 0.3x, 0.5x) dir 260 pen kpen_thin;
-  node au_h = (au_c.pos.x, 0.0x) dir 160 pen kpen_thick;
-
-  guide au_right_arch = au_e.pos .. au_f.pos .. au_g.pos .. au_h.pos;
-
-  contour au_right_arch_outline = au_e.left {au_e.dir}
-      .. au_f.left {au_f.dir}
-      .. au_g.left {au_g.dir}
-      .. au_h.left {au_h.dir}
-      -- au_h.right {au_h.dir + 180}
-      .. au_g.right {au_g.dir + 180}
-      .. au_f.right {au_f.dir + 180}
-      .. {au_e.dir + 180} au_e.right
-      -- cycle;
-
-  advance = au_g.left.x + right_bearing;
+  advance = adv;
 }
 
 glyph ka : U+0D15 {
@@ -2372,41 +2326,12 @@ glyph E_sign : U+0D47 {
 
 # ൗ
 glyph au_sign : U+0D57 {
-  node a = (left_bearing + 0.25x, 0.3x) dir 150 pen kpen_thick;
-  node b = (left_bearing, 0.6x) dir up pen kpen_thin;
-  node c = (b.pos.x + 0.3x, 0.95x) dir right pen kpen_thick;
-  node d = (c.pos.x + 0.3x, 0.40x) dir down pen kpen_thin;
-
-  guide left_arch = a.pos .. b.pos .. c.pos .. d.pos;
-
-  contour left_arch_outline = a.left {a.dir}
-      .. b.left {b.dir}
-      .. c.left {c.dir}
-      .. d.left
-      -- d.right
-      .. c.right {c.dir + 180}
-      .. b.right {b.dir + 180}
-      .. {a.dir + 180} a.right
-      -- cycle;
-
-  node e = (d.pos.x, d.pos.y) dir up pen kpen_thin;
-  node f = (e.pos.x + 0.3x, 0.9x) dir right pen kpen_thick;
-  node g = (f.pos.x + 0.3x, 0.5x) dir 260 pen kpen_thin;
-  node h = (c.pos.x, 0.0x) dir 160 pen kpen_thick;
-
-  guide right_arch = e.pos .. f.pos .. g.pos .. h.pos;
-
-  contour right_arch_outline = e.left {e.dir}
-      .. f.left {f.dir}
-      .. g.left {g.dir}
-      .. h.left {h.dir}
-      -- h.right {h.dir + 180}
-      .. g.right {g.dir + 180}
-      .. f.right {f.dir + 180}
-      .. {e.dir + 180} e.right
-      -- cycle;
-
-  advance = g.left.x + right_bearing;
+  (la, lao, ra, rao, adv) = au_sign_parts(left_bearing);
+  guide left_arch = la;
+  contour left_arch_outline = lao;
+  guide right_arch = ra;
+  contour right_arch_outline = rao;
+  advance = adv;
 }
 
 # ൬
