@@ -5,12 +5,12 @@ masters:
   - style: Thin
     weight: 100
     params:
-      pen_height: 40
+      pen_height: 70
   - style: Regular
     weight: 400
     params:
-      pen_height: 100
+      pen_height: 150
   - style: Bold
     weight: 700
     params:
-      pen_height: 170
+      pen_height: 200
