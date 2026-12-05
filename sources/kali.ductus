@@ -1910,36 +1910,31 @@ glyph ml_ga : U+0D17 {
   advance = f.left.x + right_bearing;
 }
 
-
-
 glyph ml_ta : U+0D1F {
-  node a = (0.8x, 0.8x) dir 120 pen kpen_thick;
-  node b = (0.4x, x) dir left pen kpen_thick;
-  node c = (0, 0.7x) dir down pen kpen_thin;
-  node d = (b.pos.x, x / 2) dir right pen kpen_thin;
-  node e = (0.8x, 0.3x) dir down pen kpen_thin;
-  node f = (d.pos.x * 1.1, 0) dir left pen kpen_thick;
-  node g = (c.pos.x, 0.25x) dir 120 pen kpen_thick;
+  node a = (0.8x, 0.90x) dir 154 pen kpen_thick;
+  node b = (0.09x, 0.80x) dir 225 pen kpen_thin;
 
-  guide skeleton = a.pos .. b.pos .. c.pos .. d.pos .. e.pos .. f.pos .. g.pos;
+  node c = (b.pos.x, 0.81x) dir -45 pen kpen_thick;
+  node d = (0.8x, 0.3x) dir 270 pen kpen_thin;
+  node f = (0, 0.3x) dir 132 pen kpen_thick;
 
-  contour outline = a.right {a.dir}
-      .. b.right {b.dir}
-      .. c.right {c.dir}
-      .. d.right {d.dir}
-      .. e.right {e.dir}
-      .. f.right {f.dir}
-      .. {g.dir} g.right
-      -- g.left {g.dir + 180}
-      .. f.left {f.dir + 180}
-      .. e.left {e.dir + 180}
+  guide skeleton = a.pos .. b.pos;
+
+  contour outline_top = a.right {a.dir}
+      .. c.left {b.dir}
+      -- b.left {b.dir + 180}
+      .. a.left {a.dir}
+      -- cycle;
+  contour outline_bottom = c.right {c.dir}
+      .. d.pos + (-10, 0) {-35}
+      .. d.pos + (-10, 0) {-125}
+      .. {f.dir} f.right
+      -- f.left {f.dir + 180}
       .. d.left {d.dir + 180}
-      .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.left
+      .. {c.dir + 180} c.left
       -- cycle;
 
-  advance = e.left.x;
+  advance = a.left.x + right_bearing;
 }
 
 glyph ml_ma : U+0D2E {
@@ -1947,10 +1942,10 @@ glyph ml_ma : U+0D2E {
   node b = (a.pos.x - x / 6, 0.6x) dir 90 pen kpen_thin;
   node c = (b.pos.x + x / 4, 0.90x) dir right pen kpen_thick;
   node d = (c.pos.x + x / 3, 0.5x) dir down pen kpen_thin;
-
   node e = (left_bearing, 0) dir left pen kpen_thick;
   node f = (e.pos.x + 0.7x, e.pos.y) dir left pen kpen_thick;
   node g = d.pos dir 90 pen kpen_thin;
+
   guide path = a.pos
       .. b.pos
       .. c.pos
@@ -2542,4 +2537,43 @@ glyph ya_sign {
       -- cycle;
 
   advance = d.left.x + right_bearing;
+}
+
+glyph ml_zha : U+0D34 {
+  node a = (left_bearing, x) dir 245 pen kpen_thick;
+  node b = (a.pos.x + 0.15x, 0.35x) dir -90 pen kpen_thin;
+
+  node b2 = b.right dir 20 pen kpen_thick;
+  node c = (b.pos.x + 0.5x, 0.66x) dir 90 pen kpen_thin;
+  node d = (c.pos.x - 0.2x, 0.9x) dir left pen kpen_thick;
+  node e = (b2.pos.x + 0.1x, 0.63x) dir -65 pen kpen_thin;
+  node f = (b.pos.x + 0.37x, 0.25x) dir -97 pen kpen_thin;
+  node g = (a.pos.x, 0.1x) dir 165 pen kpen_thick;
+  guide path = a.pos
+      -- b.pos {b.dir}
+      .. c.pos
+      .. d.pos
+      .. e.pos
+      .. f.pos {down}
+      .. g.pos;
+
+  contour outline_a = a.right {a.dir}
+      .. b2.right{corner}--b2.left
+      .. {a.dir+180}a.left
+      -- cycle;
+
+  contour outline_b = b2.right {b2.dir}
+      .. c.right
+      .. d.right
+      .. e.right
+      .. {f.dir} f.right
+      .. g.right
+      -- g.left
+      .. f.left {f.dir + 180}
+      .. e.left {e.dir + 180}
+      .. d.left
+      .. c.left {c.dir + 180}
+      .. {b2.dir + 150} b2.left
+      -- cycle;
+  advance = c.left.x + right_bearing;
 }
