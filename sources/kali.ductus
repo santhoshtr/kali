@@ -785,46 +785,48 @@ glyph ml_pa : U+0D2A {
 
   advance = f.left.x + right_bearing;
 }
+# വ
+glyph ml_va : U+0D1A {
+  node a = (left_bearing, 0.0x) dir 80 pen kpen_thick;
+  node b = (a.pos.x + 0.08x, 0.6x) dir 60 pen kpen_thin;
+  node c = (b.pos.x + x / 2, 0.90x) dir -30 pen kpen_thick;
+  node d = (c.pos.x + x / 4, 0.5x) dir down pen kpen_thin;
 
-glyph ml_va : U+0D35 {
-  node a = (0.3x, 0.0x) dir 160 pen kpen_thick;
-  node b = (0, 0.5x) dir up pen kpen_thin;
-  node c = (0.4x, x) dir right pen kpen_thick;
-  node d = (0.8x, x / 2) dir down pen kpen_thin;
-  node e = (d.pos.x * 0.8, 0x) dir 250 pen kpen_thin;
-  node f = (e.pos.x + x / 2, 0) dir 110 pen kpen_thin;
-  node g = (f.pos.x * 1.0, 1.3x) dir 80 pen kpen_thick;
-
-  guide refline = (c.pos.x, pen_height) -- (g.pos.x + 2u, pen_height);
-  guide left_arch = a.pos
+  node e = (c.pos.x - x / 6, 0) dir left pen kpen_thick;
+  node f = (e.pos.x + 0.66x, e.pos.y) dir left pen kpen_thick;
+  node g = (f.pos.x * 0.95, 0.5x) dir 90 pen kpen_thin;
+  node h = (f.pos.x * 0.99, 1.1x) dir 80 pen kpen_thick;
+  guide path = a.pos
       .. b.pos
       .. c.pos
       .. d.pos
-      .. e.pos {corner}
-      .. {0} f.pos {110}
-      .. g.pos;
-
-  node de = intersection(left_arch, refline, 0) dir 250 pen kpen_thin;
-  node fg = intersection(left_arch, refline, 1) dir 250 pen kpen_thin;
-
-  contour left_arch_outline = a.right {a.dir}
-      .. b.right {b.dir}
-      .. c.right {c.dir}
-      .. d.right {d.dir}
-      .. e.right
-      -- f.right {f.dir}
-      .. g.right
-      -- g.left
-      .. fg.right
-      -- de.left
-      .. d.left {d.dir + 180}
-      .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.left
+      .. e.pos
+      -- f.pos {100}
+      .. g.pos
+      .. h.pos;
+  contour outline = a.left
+      .. b.left {b.dir}
+      .. c.left
+      .. d.left {d.dir}
+      .. e.pos + (pen_height / 2, 0)
+      -- e.pos {30}
+      .. {-30} f.pos + (pen_height / 8, 0)
+      -- f.pos - (pen_height / 9, 0)
+      # .. g.left {g.dir}
+      .. h.left
+      -- h.right
+      .. g.right {g.dir + 180}
+      .. {corner} f.left + (pen_height / 2, 0) {164}
+      .. {200} e.left
+      -- e.right
+      .. d.right {d.dir + 180}
+      .. c.right
+      .. b.right {b.dir + 180}
+      .. a.right
       -- cycle;
-
-  advance = f.left.x + right_bearing;
+  advance = h.right.x + right_bearing;
 }
+
 
 glyph ml_na : U+0D28 {
   node a = (left_bearing + 0.33x, 0.0x) dir 160 pen kpen_thick;
