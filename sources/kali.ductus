@@ -1933,40 +1933,42 @@ glyph ta : U+0D1F {
   advance = e.left.x;
 }
 
-glyph ma : U+0D2E {
-  node a = (0.1x, 0.3x) dir 115 pen kpen_thin;
-  node b = (a.pos.x + 0.3x, 0.9x) dir right pen kpen_thick;
-  node c = (b.pos.x + 0.3x, 0.55x) dir down pen kpen_thin;
-  node d = (0, 0) dir left pen kpen_thick;
-  node e = (c.pos.x + x / 6, d.pos.y) dir right pen kpen_thick;
-  node f = (c.pos.x + pen_width, 0.5x) dir 90 pen kpen_thin;
-  node g = (f.pos.x + pen_width * 8, 1.0x) dir 60 pen kpen_mid;
+glyph ml_ma : U+0D2E {
+  node a = (left_bearing + x / 4, 0.4x) dir 120 pen kpen_thick;
+  node b = (a.pos.x - x / 6, 0.6x) dir 90 pen kpen_thin;
+  node c = (b.pos.x + x / 4, 0.90x) dir right pen kpen_thick;
+  node d = (c.pos.x + x / 3, 0.5x) dir down pen kpen_thin;
 
-  guide skeleton = a.pos {115}
+  node e = (left_bearing, 0) dir left pen kpen_thick;
+  node f = (e.pos.x + 0.7x, e.pos.y) dir left pen kpen_thick;
+  node g = d.pos dir 90 pen kpen_thin;
+  guide path = a.pos
       .. b.pos
       .. c.pos
-      .. d.pos {corner}
-      -- e.pos
-      .. f.pos
+      .. d.pos
+      .. e.pos
+      -- f.pos {110}
       .. g.pos;
-  contour outline = a.right {a.dir}
-      .. b.right {b.dir}
-      .. c.right {c.dir}
-      .. d.right + (pen_height / 2, 0) {corner}
-      -- d.left
-      .. {corner} e.right {110}
-      .. {f.dir} f.right
-      .. {g.dir} g.right
-      -- g.left {g.dir + 180}
-      .. f.left {f.dir + 180}
-      .. {corner} e.left - (pen_height / 2, 0) {e.dir + 180}
-      .. {corner} d.right + (pen_height, 0)
-      .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.tailcap
+  contour outline = a.left
+      .. b.left {b.dir}
+      .. c.left
+      .. d.left {d.dir}
+      .. e.pos + (pen_height / 2, 0)
+      -- e.pos {30}
+      .. {-30} f.pos + (pen_height / 8, 0)
+      -- f.pos - (pen_height / 9, 0)
+      # .. g.left {g.dir}
+      .. {80}g.left
+      -- g.right
+      .. {-60} f.left + (pen_height / 2, 0) {160}
+      .. {200} e.left
+      -- e.right
+      .. d.right {d.dir + 180}
+      .. c.right
+      .. b.right {b.dir + 180}
+      .. a.right
       -- cycle;
-
-  advance = g.left.x;
+  advance = f.right.x + right_bearing;
 }
 
 glyph ya : U+0D2F {
