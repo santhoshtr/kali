@@ -747,44 +747,95 @@ glyph ml_cha : U+0D1A {
 }
 
 glyph ml_pa : U+0D2A {
-  node a = (left_bearing + 0.2x, 0.0x) dir 160 pen kpen_thick;
-  node b = (left_bearing, 0.3x) dir up pen kpen_thin;
-  node c = (b.pos.x + 0.3x, 0.6x) dir right pen kpen_thick;
-  node d = (c.pos.x + 0.2x, x / 4) dir down pen kpen_thin;
-  node e = (d.pos.x * 0.8, 0x) dir 250 pen kpen_thin;
-  node f = (e.pos.x + 0.8x, 0) dir 110 pen kpen_thin;
-  node g = (f.pos.x, 1.3x) dir 80 pen kpen_thick;
+  node a = (left_bearing, 0.15x) dir 80 pen kpen_thick;
+  node b = (a.pos.x + x / 4, 0.50x) dir right pen kpen_thick;
+  node c = (b.pos.x + x / 4, 0.25x) dir down pen kpen_thin;
 
-  guide refline = (c.pos.x, pen_height) -- (g.pos.x + 2u, pen_height);
-  guide left_arch = a.pos
+  node d = (a.pos.x + x / 3, 0) dir 170 pen kpen_thick;
+  node e = (d.pos.x + 0.6x, d.pos.y) dir left pen kpen_thick;
+  node f = (e.pos.x * 0.95, 0.5x) dir 90 pen kpen_thin;
+  node g = (e.pos.x * 0.99, 1.1x) dir 80 pen kpen_thick;
+  guide path = a.pos
       .. b.pos
       .. c.pos
       .. d.pos
-      .. e.pos {corner}
-      .. {0} f.pos {110}
+      -- e.pos {100}
+      .. f.pos
       .. g.pos;
+  contour outline = a.left {a.dir}
+      .. b.left
+      .. c.left {c.dir}
+      .. d.pos + (pen_height / 2, 0)
+      -- d.pos {30}
+      .. {-30} e.pos + (pen_height / 8, 0)
+      -- e.pos - (pen_height / 9, 0)
+      # .. g.left {g.dir}
+      .. g.left
+      -- g.right
+      .. f.right {f.dir + 180}
+      .. {corner} e.left + (pen_height / 2, 0) {164}
+      .. {200} d.left
+      -- d.right
+      .. c.right {c.dir + 180}
+      .. b.right
+      .. a.right {a.dir + 180}
+      -- cycle;
+  advance = g.right.x + right_bearing;
+}
 
-  node de = intersection(left_arch, refline, 0) dir 250 pen kpen_thin;
-  node fg = intersection(left_arch, refline, 1) dir 250 pen kpen_thin;
+# പ്പ 
+glyph ml_ppa {
+  node a = (left_bearing, 0.15x) dir 80 pen kpen_thick;
+  node b = (a.pos.x + x / 4, 0.50x) dir right pen kpen_thick;
+  node c = (b.pos.x + x / 4, 0.25x) dir down pen kpen_thin;
 
-  contour left_arch_outline = a.right {a.dir}
-      .. b.right {b.dir}
-      .. c.right {c.dir}
-      .. d.right {d.dir}
-      .. e.right
-      -- f.right {f.dir}
-      .. g.right
-      -- g.left
-      .. fg.right
-      -- de.left
-      .. d.left {d.dir + 180}
-      .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.left
+  node d = (a.pos.x + x / 3, 0) dir 170 pen kpen_thick;
+  node e = (d.pos.x + 0.6x, d.pos.y) dir left pen kpen_thick;
+  node f = (e.pos.x * 0.95, 0.5x) dir 90 pen kpen_thin;
+  node g = (e.pos.x * 0.99, 1.1x) dir 80 pen kpen_thick;
+  guide path = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      -- e.pos {100}
+      .. f.pos
+      .. g.pos;
+  contour outline = a.left {a.dir}
+      .. b.left
+      .. c.left {c.dir}
+      .. d.pos + (pen_height / 2, 0)
+      -- d.pos {30}
+      .. {-30} e.pos + (pen_height / 8, 0)
+      -- e.pos - (pen_height / 9, 0)
+      # .. g.left {g.dir}
+      .. g.left
+      -- g.right
+      .. f.right {f.dir + 180}
+      .. {corner} e.left + (pen_height / 2, 0) {164}
+      .. {200} d.left
+      -- d.right
+      .. c.right {c.dir + 180}
+      .. b.right
+      .. a.right {a.dir + 180}
       -- cycle;
 
-  advance = f.left.x + right_bearing;
+  # top wave
+  node h = (a.pos.x, 0.8x) dir 30 pen kpen_thick;
+  node i = (a.pos.x+0.6x, h.pos.y-0.2x) dir -30 pen kpen_thin;
+  node j = (f.pos.x, h.pos.y-0.175x) dir 30 pen kpen_thin;
+  guide wave_path = h.pos {h.dir} ..  i.pos..j.pos;
+
+  contour wave_outline = h.left{h.dir}
+      .. {i.dir}i.left
+      .. {j.dir}j.left
+      -- j.right {j.dir+180}
+      .. i.right {i.dir+180}
+      .. {h.dir+180}h.right
+      -- cycle;
+
+  advance = g.right.x + right_bearing;
 }
+
 # വ
 glyph ml_va : U+0D1A {
   node a = (left_bearing, 0.0x) dir 80 pen kpen_thick;
@@ -826,7 +877,6 @@ glyph ml_va : U+0D1A {
       -- cycle;
   advance = h.right.x + right_bearing;
 }
-
 
 glyph ml_na : U+0D28 {
   node a = (left_bearing + 0.33x, 0.0x) dir 160 pen kpen_thick;
@@ -2560,8 +2610,9 @@ glyph ml_zha : U+0D34 {
       .. g.pos;
 
   contour outline_a = a.right {a.dir}
-      .. b2.right{corner}--b2.left
-      .. {a.dir+180}a.left
+      .. b2.right {corner}
+      -- b2.left
+      .. {a.dir + 180} a.left
       -- cycle;
 
   contour outline_b = b2.right {b2.dir}
