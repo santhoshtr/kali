@@ -411,6 +411,49 @@ glyph ml_au : U+0D14 {
   advance = adv;
 }
 
+glyph ml_a : U+0D05 {
+  node a0 = (left_bearing + 0.2x, 0.0x) dir 121 pen kpen_thick;
+  node a = (left_bearing, 0.5x) dir 90 pen kpen_thin;
+  node b = (a.pos.x + x / 2, x) dir 0 pen kpen_thick;
+  node c = (b.pos.x + 0.1x, 0.55x) dir 190 pen kpen_thin;
+
+  node d = c.pos dir right pen kpen_thick;
+  node e = (d.pos.x + x / 3, 0.30x) dir down pen kpen_thin;
+  node f = (e.pos.x - x / 4, 0.0x) dir 200 pen kpen_thick;
+  node g = (f.pos.x-x/4, 0.55x) dir 60 pen kpen_thin;
+  node h = (e.pos.x + x / 3, 0.5x) dir down pen kpen_thick;
+  node i = (h.pos.x , 0.1x) dir down pen kpen_thick;
+
+  guide top_roof_path =a0.pos.. a.pos .. b.pos .. c.pos {left};
+  contour top_roof_outline = a0.right{a0.dir}..a.right {a.dir}
+      .. b.right {b.dir}
+      .. {c.dir} c.right
+      -- c.left {c.dir + 180}
+      .. b.left {b.dir + 180}
+      .. a.left{a.dir+180} ..{a0.dir+180}a0.left
+      -- cycle;
+  guide bottom_loop_path = d.pos
+      .. e.pos
+      .. f.pos
+      .. g.pos
+      .. {down} h.pos
+      .. i.pos;
+  contour bottom_loop_outline = d.right {d.dir}
+      .. e.right
+      .. f.right
+      .. g.right {g.dir}
+      .. h.right {h.dir}
+      .. i.right {i.dir}
+      -- i.left {i.dir + 180}
+      .. h.left{h.dir+180}
+      .. g.left {g.dir + 180}
+      .. f.left
+      .. e.left
+      .. d.left
+      -- cycle;
+  advance = h.left.x + right_bearing;
+}
+
 glyph ml_ka : U+0D15 {
   node a = (left_bearing + 0.2x, 0.7x) dir 80 pen kpen_thick;
   node b = (a.pos.x + x / 4, x) dir 15 pen kpen_thick;
