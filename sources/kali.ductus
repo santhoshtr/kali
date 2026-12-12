@@ -15,72 +15,72 @@ params {
   pen_width = 20 in 20..50;
 }
 
-kpen_thick = pen(pen_height, pen_height, 0);
+kpen = pen(pen_width, pen_height, 0);
 kpen_thin = pen(pen_width, pen_width, 0);
 kpen_mid = pen(pen_height / 2, pen_height / 2, 0);
 
+pillar_bottom = 0.2x;
+
 def au_sign_parts(start_x) -> (left_arch, left_arch_outline, right_arch, right_arch_outline, adv) {
-  node a = (start_x, 0.6x) dir 80 pen kpen_thick;
-  node b = (a.pos.x + 0.3x, 0.95x) dir right pen kpen_thick;
-  node c = (b.pos.x + 0.2x, 0.40x) dir down pen kpen_thin;
+  node a = (start_x, 0.6x) dir 90 pen kpen;
+  node b = (a.pos.x + 0.3x, 0.95x) dir right pen kpen;
+  node c = (b.pos.x + 0.2x, 0.40x) dir down pen kpen;
 
   left_arch = a.pos .. b.pos .. c.pos;
 
-  left_arch_outline = a.left {a.dir}
-      .. b.left {b.dir}
-      .. c.left
-      -- c.right
-      .. b.right {b.dir + 180}
-      .. a.right {a.dir + 180}
+  left_arch_outline = a.right
+      .. b.right {b.dir}
+      .. c.right
+      -- c.left
+      .. b.left {b.dir + 180}
+      .. a.left {a.dir + 180}
       -- cycle;
 
-  node e = (c.pos.x, c.pos.y) dir up pen kpen_thin;
-  node f = (e.pos.x + 0.3x, 0.9x) dir right pen kpen_thick;
-  node g = (f.pos.x + 0.3x, 0.5x) dir 260 pen kpen_thin;
-  node h = (b.pos.x, 0.0x) dir 160 pen kpen_thick;
+  node e = (c.left.x, c.pos.y) dir up pen kpen;
+  node f = (e.pos.x + 0.3x, 0.9x) dir right pen kpen;
+  node g = (f.pos.x + 0.3x, 0.40x) dir 260 pen kpen;
+  node h = (b.pos.x, 0.0x) dir 160 pen kpen;
 
   right_arch = e.pos .. f.pos .. g.pos .. h.pos;
 
-  right_arch_outline = e.left {e.dir}
-      .. f.left {f.dir}
-      .. g.left {g.dir}
-      .. h.left {h.dir}
-      -- h.right {h.dir + 180}
-      .. g.right {g.dir + 180}
-      .. f.right {f.dir + 180}
-      .. {e.dir + 180} e.right
+  right_arch_outline = e.right {e.dir}
+      .. f.right {f.dir}
+      .. g.right {g.dir}
+      .. h.tipcap
+      .. g.left
+      .. f.left {f.dir + 180}
+      .. {e.dir + 180} e.left
       -- cycle;
 
   adv = g.left.x + right_bearing;
 }
 
 glyph aa_sign_ml : U+0D3E {
-  node a = (left_bearing, 0.75x) dir 10 pen kpen_thick;
-  node b = (a.pos.x + x / 2, a.pos.y / 2) dir down pen kpen_thin;
-  node c = (a.pos.x * 1.0, 0) dir 190 pen kpen_thick;
+  node a = (left_bearing, 0.75x) dir 10 pen kpen;
+  node b = (a.pos.x + 0.4x, a.pos.y / 2) dir down pen kpen;
+  node c = (a.pos.x * 1.0, 0) dir 190 pen kpen;
 
   guide skeleton = a.pos .. b.pos .. c.pos;
 
   contour bowl = a.right {a.dir}
-      .. b.right {b.dir}
-      .. c.right {c.dir}
-      -- c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.left {a.dir + 180}
-      -- cycle;
+      .. b.right
+      .. c.tipcap
+      .. b.left
+      .. a.tailcap
+      .. cycle;
   advance = b.left.x + right_bearing;
 }
 
 # ഇ
 glyph i_ml : U+0D07 {
-  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen_thick;
-  node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.1x) dir 180 pen kpen_thick;
-  node e = (left_bearing, 0.6x) dir up pen kpen_thin;
-  node f = (c.pos.x, 1.0x) dir right pen kpen_thick;
-  node g = (f.pos.x + 0.3x, 0.5x) dir down pen kpen_thick;
-  node h = (g.pos.x, 0.2x) dir 270 pen kpen_thick;
+  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
+  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
+  node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen;
+  node d = (b.pos.x, 0.1x) dir 180 pen kpen;
+  node e = (left_bearing, 0.6x) dir up pen kpen;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
+  node g = (f.pos.x + 0.3x, pillar_bottom + 0.1x) dir down pen kpen;
+  node h = (g.pos.x, pillar_bottom) dir 270 pen kpen;
 
   guide path = a.pos
       .. b.pos
@@ -91,55 +91,57 @@ glyph i_ml : U+0D07 {
       .. g.pos
       .. h.pos;
 
-  contour outline = a.left {a.dir}
-      .. b.left
-      .. c.left
-      .. d.left
-      .. e.left
-      .. f.left
-      .. g.left {g.dir}
-      .. h.left {h.dir}
-      -- h.right
-      .. g.right {g.dir + 180}
-      .. f.right
-      .. e.right
-      .. d.right
-      .. c.right
+  contour outline = a.right {a.dir}
       .. b.right
-      .. {a.dir + 180} a.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right {g.dir}
+      .. h.right {h.dir}
+      -- h.left
+      .. g.left {g.dir + 180}
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. {a.dir + 180} a.left
       -- cycle;
 
-  node i = h.left - (pen_width / 2, 0) dir 90 pen kpen_thin;
-  node j = (i.pos.x + 0.4x, 0.9x) dir 0 pen kpen_thick;
-  node k = (j.pos.x + 0.2x, 0.3x) dir 236 pen kpen_thin;
-  node l = (f.pos.x, 0.75 * desc) dir 210 pen kpen_thick;
-  node m = (k.pos.x + right_bearing, l.pos.y) dir -10 pen kpen_thick;
+  node i = h.left - (pen_width / 2, 0) dir 90 pen kpen;
+  node j = (i.pos.x + 0.4x, 0.9x) dir 0 pen kpen;
+  node k = (j.pos.x + 0.2x, 0.4x) dir 260 pen kpen;
+  node l = (f.pos.x, 0.75 * desc) dir 190 pen kpen;
+  node l_right = (f.pos.x, 0.75 * desc) dir 30 pen kpen;
+  node m = (k.pos.x + right_bearing, l.pos.y) dir -10 pen kpen;
+
   guide right_arch = i.pos .. j.pos {right} .. k.pos .. l.pos -- m.pos;
-  contour right_arch_outline = i.left {i.dir}
-      .. j.left {j.dir}
-      .. k.left {k.dir}
-      .. {l.dir} l.pos + (pen_height / 2, 0) {10}
-      .. {right} m.left
-      -- m.right {170}
-      .. {190} l.left
-      -- l.right
-      .. k.right {k.dir + 180}
-      .. j.right {j.dir + 180}
-      .. {i.dir + 180} i.right
+  inner = intersection(l.left .. k.left, l_right.left .. m.left);
+  contour right_arch_outline = i.right {i.dir}
+      .. j.right {j.dir}
+      .. k.right
+      .. l.tipcap
+      .. m.tipcap
+      .. inner {corner}
+      -- l_right.pos
+      .. k.left
+      .. j.left {j.dir + 180}
+      .. {i.dir + 180} i.left
       -- cycle;
   advance = m.left.x;
 }
 
 # ഈ
 glyph ii_ml : U+0D08 {
-  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen_thick;
-  node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.1x) dir 180 pen kpen_thick;
-  node e = (left_bearing, 0.6x) dir up pen kpen_thin;
-  node f = (c.pos.x, 1.0x) dir right pen kpen_thick;
-  node g = (f.pos.x + 0.3x, 0.5x) dir down pen kpen_thick;
-  node h = (g.pos.x, 0.2x) dir down pen kpen_thick;
+  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
+  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
+  node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen;
+  node d = (b.pos.x, 0.1x) dir 180 pen kpen;
+  node e = (left_bearing, 0.6x) dir up pen kpen;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
+  node g = (f.pos.x + 0.3x, pillar_bottom + 0.1x) dir down pen kpen;
+  node h = (g.pos.x, pillar_bottom) dir 270 pen kpen;
 
   guide path = a.pos
       .. b.pos
@@ -150,41 +152,43 @@ glyph ii_ml : U+0D08 {
       .. g.pos
       .. h.pos;
 
-  contour outline = a.left {a.dir}
-      .. b.left
-      .. c.left
-      .. d.left
-      .. e.left
-      .. f.left
-      .. g.left {g.dir}
-      .. h.left {h.dir}
-      -- h.right
-      .. g.right {g.dir + 180}
-      .. f.right
-      .. e.right
-      .. d.right
-      .. c.right
+  contour outline = a.right {a.dir}
       .. b.right
-      .. {a.dir + 180} a.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right {g.dir}
+      .. h.right {h.dir}
+      -- h.left
+      .. g.left {g.dir + 180}
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. {a.dir + 180} a.left
       -- cycle;
 
-  node i = h.left - (pen_width / 2, 0) dir 90 pen kpen_thin;
-  node j = (i.pos.x + 0.4x, 0.9x) dir 0 pen kpen_thick;
-  node k = (j.pos.x + 0.2x, 0.3x) dir 236 pen kpen_thin;
-  node l = (f.pos.x, 0.75 * desc) dir 210 pen kpen_thick;
-  node m = (k.pos.x + right_bearing, l.pos.y) dir -10 pen kpen_thick;
-  guide right_arch = i.pos .. j.pos {j.dir} .. k.pos .. l.pos -- m.pos;
-  contour right_arch_outline = i.left {i.dir}
-      .. j.left
-      .. k.left {k.dir}
-      .. {l.dir} l.pos + (pen_height / 2, 0) {10}
-      .. {right} m.left
-      -- m.right {170}
-      .. {190} l.left
-      -- l.right
-      .. k.right {k.dir + 180}
-      .. j.right
-      .. {i.dir + 180} i.right
+  node i = h.left - (pen_width / 2, 0) dir 90 pen kpen;
+  node j = (i.pos.x + 0.4x, 0.9x) dir 0 pen kpen;
+  node k = (j.pos.x + 0.2x, 0.4x) dir 260 pen kpen;
+  node l = (f.pos.x, 0.75 * desc) dir 190 pen kpen;
+  node l_right = (f.pos.x, 0.75 * desc) dir 20 pen kpen;
+  node m = (k.pos.x + right_bearing, l.pos.y) dir -10 pen kpen;
+
+  guide right_arch = i.pos .. j.pos {right} .. k.pos .. l.pos -- m.pos;
+  inner = intersection(l.left .. k.left, l_right.left .. m.left);
+  contour right_arch_outline = i.right {i.dir}
+      .. j.right {j.dir}
+      .. k.right
+      .. l.tipcap
+      .. m.tipcap
+      .. inner {corner}
+      -- l_right.pos
+      .. k.left
+      .. j.left {j.dir + 180}
+      .. {i.dir + 180} i.left
       -- cycle;
 
   # au_sign
@@ -199,14 +203,15 @@ glyph ii_ml : U+0D08 {
 
 glyph u_ml : U+0D09 {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen_thick;
+  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.1x) dir 180 pen kpen_thick;
+  node d = (b.pos.x, 0.1x) dir 180 pen kpen;
   node e = (left_bearing, 0.6x) dir up pen kpen_thin;
-  node f = (c.pos.x, 1.0x) dir right pen kpen_thick;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
   node g = (f.pos.x + 0.3x, 0.4x) dir down pen kpen_thin;
-  node h = (a.pos.x + 0.1x, 0.75 * desc) dir 210 pen kpen_thick;
-  node i = (g.pos.x + right_bearing, h.pos.y) dir -10 pen kpen_thick;
+  node h = (a.pos.x + 0.1x, 0.75 * desc) dir 210 pen kpen;
+  node h_right = (a.pos.x + 0.1x, 0.75 * desc) dir 20 pen kpen;
+  node i = (g.pos.x + right_bearing, h.pos.y) dir -10 pen kpen;
 
   guide path = a.pos
       .. b.pos
@@ -218,25 +223,25 @@ glyph u_ml : U+0D09 {
       .. h.pos
       -- i.pos;
 
-  contour outline = a.left {a.dir}
-      .. b.left
-      .. c.left
-      .. d.left
-      .. e.left
-      .. f.left
-      .. g.left {g.dir}
-      .. {h.dir} h.pos + (pen_height / 2, 0) {10}
-      .. {right} i.left
-      -- i.right {170}
-      .. {190} h.left
-      -- h.right
-      .. g.right {g.dir + 180}
-      .. f.right
-      .. e.right
-      .. d.right
-      .. c.right
+  inner = intersection(h.left .. g.left, h_right.left .. i.left);
+  contour outline = a.right {a.dir}
       .. b.right
-      .. {a.dir + 180} a.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right {g.dir}
+      .. h.tipcap
+      .. i.tipcap
+      .. inner {corner}
+      -- h_right.pos
+      .. g.left {g.dir + 180}
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. {a.dir + 180} a.left
       -- cycle;
   advance = i.left.x;
 }
@@ -244,14 +249,15 @@ glyph u_ml : U+0D09 {
 # ഊ
 glyph uu_ml : U+0D0A {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen_thick;
+  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.1x) dir 180 pen kpen_thick;
+  node d = (b.pos.x, 0.1x) dir 180 pen kpen;
   node e = (left_bearing, 0.6x) dir up pen kpen_thin;
-  node f = (c.pos.x, 1.0x) dir right pen kpen_thick;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
   node g = (f.pos.x + 0.3x, 0.4x) dir down pen kpen_thin;
-  node h = (a.pos.x + 0.1x, 0.75 * desc) dir 210 pen kpen_thick;
-  node i = (g.pos.x + right_bearing, h.pos.y) dir -10 pen kpen_thick;
+  node h = (a.pos.x + 0.1x, 0.75 * desc) dir 210 pen kpen;
+  node h_right = (a.pos.x + 0.1x, 0.75 * desc) dir 20 pen kpen;
+  node i = (g.pos.x + right_bearing, h.pos.y) dir -10 pen kpen;
 
   guide path = a.pos
       .. b.pos
@@ -263,25 +269,25 @@ glyph uu_ml : U+0D0A {
       .. h.pos
       -- i.pos;
 
-  contour outline = a.left {a.dir}
-      .. b.left
-      .. c.left
-      .. d.left
-      .. e.left
-      .. f.left
-      .. g.left {g.dir}
-      .. {h.dir} h.pos + (pen_height / 2, 0) {10}
-      .. {right} i.left
-      -- i.right {170}
-      .. {190} h.left
-      -- h.right
-      .. g.right {g.dir + 180}
-      .. f.right
-      .. e.right
-      .. d.right
-      .. c.right
+  inner = intersection(h.left .. g.left, h_right.left .. i.left);
+  contour outline = a.right {a.dir}
       .. b.right
-      .. {a.dir + 180} a.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right {g.dir}
+      .. h.tipcap
+      .. i.tipcap
+      .. inner {corner}
+      -- h_right.pos
+      .. g.left {g.dir + 180}
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. {a.dir + 180} a.left
       -- cycle;
 
   # au_sign
@@ -296,14 +302,17 @@ glyph uu_ml : U+0D0A {
 
 # ഒ
 glyph o_ml : U+0D12 {
-  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.25x, 0.52x) dir right pen kpen_thick;
-  node c = (b.pos.x + 0.2x, 0.25x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.0x) dir 180 pen kpen_thick;
-  node e = (left_bearing, 0.5x) dir up pen kpen_thin;
-  node f = (c.pos.x + 0.15x, 1.0x) dir right pen kpen_thick;
-  node g = (f.pos.x + 0.3x, 0.72x) dir down pen kpen_thin;
-  node h = (f.pos.x - 0.02x, 0.5x) dir 200 pen kpen_thin;
+  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
+  node b = (a.pos.x + 0.25x, 0.52x) dir right pen kpen;
+  node c = (b.pos.x + 0.2x, 0.25x) dir 270 pen kpen;
+  node d = (b.pos.x, 0.0x) dir 180 pen kpen;
+  node e = (left_bearing, 0.5x) dir up pen kpen;
+  node f = (e.pos.x + 0.62x, 1.0x) dir -10 pen kpen;
+  node g = (f.pos.x + 0.33x, 0.66x) dir 266 pen kpen;
+  node h_left = (c.pos.x + 0.21x, 0.45x) dir 190 pen kpen;
+  node h_right = h_left.pos dir 12 pen kpen;
+  node i = (g.pos.x + 0.10x, 0.20x) dir down pen kpen;
+  node j = (c.pos.x + 0.10x, 0.0x) dir 162 pen kpen;
 
   guide path = a.pos
       .. b.pos
@@ -312,53 +321,48 @@ glyph o_ml : U+0D12 {
       .. e.pos
       .. f.pos
       .. g.pos
-      .. h.pos;
+      .. h_left.pos {corner}
+      .. h_right.pos
+      .. i.pos
+      .. j.pos;
 
-  contour outline = a.left {a.dir}
-      .. b.left
-      .. c.left
-      .. d.left
-      .. e.left
-      .. f.left
-      .. g.left {g.dir}
-      .. {h.dir} h.left
-      -- h.right
-      .. g.right {g.dir + 180}
-      .. f.right
-      .. e.right
-      .. d.right
-      .. c.right
+  contour outline = a.right {a.dir}
       .. b.right
-      .. {a.dir + 180} a.right
-      -- cycle;
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right {g.dir}
+      .. jointcap(h_left, h_right)
+      .. i.right {i.dir}
+      .. j.tipcap
+      .. i.left
+      .. h_right.pos + (0.05x, 0.05x) {corner}
+      .. g.left
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. {a.dir + 180} a.left
+      .. cycle;
 
-  node i = (h.pos.x, h.pos.y) dir 20 pen kpen_thick;
-  node j = (g.pos.x + 0.05x, 0.24x) dir down pen kpen_thin;
-  node k = (f.pos.x - 0.09x, 0.0x) dir 180 pen kpen_thick;
-
-  guide lower_arch = i.pos .. j.pos .. k.pos;
-
-  contour lower_arch_outline = i.left {i.dir}
-      .. j.left {j.dir}
-      .. k.left {k.dir}
-      -- k.right {k.dir + 181}
-      .. j.right {j.dir + 180}
-      .. {i.dir + 180} i.right
-      -- cycle;
-
-  advance = j.left.x + right_bearing;
+  advance = i.left.x + right_bearing;
 }
 
 # ഔ
 glyph au_ml : U+0D14 {
-  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.25x, 0.52x) dir right pen kpen_thick;
-  node c = (b.pos.x + 0.2x, 0.25x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.0x) dir 180 pen kpen_thick;
-  node e = (left_bearing, 0.5x) dir up pen kpen_thin;
-  node f = (c.pos.x + 0.15x, 1.0x) dir right pen kpen_thick;
-  node g = (f.pos.x + 0.3x, 0.72x) dir down pen kpen_thin;
-  node h = (f.pos.x - 0.02x, 0.5x) dir 200 pen kpen_thin;
+  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
+  node b = (a.pos.x + 0.25x, 0.52x) dir right pen kpen;
+  node c = (b.pos.x + 0.2x, 0.25x) dir 270 pen kpen;
+  node d = (b.pos.x, 0.0x) dir 180 pen kpen;
+  node e = (left_bearing, 0.5x) dir up pen kpen;
+  node f = (e.pos.x + 0.62x, 1.0x) dir -10 pen kpen;
+  node g = (f.pos.x + 0.33x, 0.66x) dir 266 pen kpen;
+  node h_left = (c.pos.x + 0.21x, 0.45x) dir 190 pen kpen;
+  node h_right = h_left.pos dir 12 pen kpen;
+  node i = (g.pos.x + 0.10x, 0.20x) dir down pen kpen;
+  node j = (c.pos.x + 0.10x, 0.0x) dir 162 pen kpen;
 
   guide path = a.pos
       .. b.pos
@@ -367,42 +371,33 @@ glyph au_ml : U+0D14 {
       .. e.pos
       .. f.pos
       .. g.pos
-      .. h.pos;
+      .. h_left.pos {corner}
+      .. h_right.pos
+      .. i.pos
+      .. j.pos;
 
-  contour outline = a.left {a.dir}
-      .. b.left
-      .. c.left
-      .. d.left
-      .. e.left
-      .. f.left
-      .. g.left {g.dir}
-      .. {h.dir} h.left
-      -- h.right
-      .. g.right {g.dir + 180}
-      .. f.right
-      .. e.right
-      .. d.right
-      .. c.right
+  contour outline = a.right {a.dir}
       .. b.right
-      .. {a.dir + 180} a.right
-      -- cycle;
-
-  node i = (h.pos.x, h.pos.y) dir 20 pen kpen_thick;
-  node j = (g.pos.x + 0.05x, 0.24x) dir down pen kpen_thin;
-  node k = (f.pos.x - 0.09x, 0.0x) dir 180 pen kpen_thick;
-
-  guide lower_arch = i.pos .. j.pos .. k.pos;
-
-  contour lower_arch_outline = i.left {i.dir}
-      .. j.left {j.dir}
-      .. k.left {k.dir}
-      -- k.right {k.dir + 181}
-      .. j.right {j.dir + 180}
-      .. {i.dir + 180} i.right
-      -- cycle;
-
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right {g.dir}
+      .. jointcap(h_left, h_right)
+      .. i.right {i.dir}
+      .. j.tipcap
+      .. i.left
+      .. h_right.pos + (0.05x, 0.05x) {corner}
+      .. g.left
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. {a.dir + 180} a.left
+      .. cycle;
   # au_sign
-  (au_left, au_left_outline, au_right, au_right_outline, adv) = au_sign_parts(j.left.x + 0.1x);
+  (au_left, au_left_outline, au_right, au_right_outline, adv) = au_sign_parts(i.left.x + 0.1x);
   guide au_left_arch = au_left;
   contour au_left_arch_outline = au_left_outline;
   guide au_right_arch = au_right;
@@ -412,56 +407,57 @@ glyph au_ml : U+0D14 {
 }
 
 glyph a_ml : U+0D05 {
-  node a0 = (left_bearing + 0.2x, 0.0x) dir 121 pen kpen_thick;
-  node a = (left_bearing, 0.5x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + x / 2, x) dir 0 pen kpen_thick;
-  node c = (b.pos.x + 0.1x, 0.55x) dir 190 pen kpen_thin;
+  node a = (left_bearing + 0.2x, 0.0x) dir 140 pen kpen;
+  node b = (left_bearing, 0.40x) dir 90 pen kpen;
+  node c = (b.pos.x + x / 2, x) dir 0 pen kpen;
+  node d = (c.pos.x + 0.1x, 0.55x) dir -120 pen kpen;
 
-  node d = c.pos dir right pen kpen_thick;
-  node e = (d.pos.x + x / 3, 0.22x) dir down pen kpen_thin;
-  node f = (e.pos.x - x / 4, 0.0x) dir 200 pen kpen_thick;
-  node g = (f.pos.x - x / 4, 0.55x) dir 60 pen kpen_thin;
-  node h = (e.pos.x + x / 3, 0.3x) dir down pen kpen_thick;
-  node i = (h.pos.x, 0.2x) dir down pen kpen_thick;
+  node e = d.pos dir 20 pen kpen;
+  node f = (e.pos.x + x / 3, 0.22x) dir -100 pen kpen;
+  node g = (f.pos.x - 0.24x, 0.0x) dir 177 pen kpen;
+  node h = (g.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
+  node i = (h.pos.x + 0.5x, 0.78x) dir -20 pen kpen;
+  node j = (f.pos.x + x / 4, pillar_bottom) dir down pen kpen;
 
-  guide top_roof_path = a0.pos .. a.pos .. b.pos .. c.pos {left};
-  contour top_roof_outline = a0.right {a0.dir}
-      .. a.right {a.dir}
+  guide top_roof_path = a.pos .. b.pos .. c.pos .. d.pos {left};
+  contour top_roof_outline = a.right {a.dir}
       .. b.right {b.dir}
-      .. {c.dir} c.right
-      -- c.left {c.dir + 180}
+      .. c.right {c.dir}
+      .. d.tipcap
+      .. c.left {c.dir + 180}
       .. b.left {b.dir + 180}
-      .. a.left {a.dir + 180}
-      .. {a0.dir + 180} a0.left
-      -- cycle;
-  guide bottom_loop_path = d.pos
-      .. e.pos
+      .. {a.dir + 180} a.left
+      .. a.tailcap
+      .. cycle;
+  guide bottom_loop_path = e.pos
       .. f.pos
       .. g.pos
-      .. {down} h.pos
-      .. i.pos;
-  contour bottom_loop_outline = d.right {d.dir}
-      .. e.right
-      .. f.right
+      .. h.pos
+      .. i.pos
+      .. {down} j.pos;
+  contour bottom_loop_outline = e.right {e.dir}
+      .. f.right {f.dir}
       .. g.right {g.dir}
-      .. h.right {h.dir}
+      .. h.right
       .. i.right {i.dir}
-      -- i.left {i.dir + 180}
-      .. h.left {h.dir + 180}
-      .. g.left {g.dir + 180}
+      .. j.right {j.dir}
+      -- j.left {j.dir + 180}
+      .. i.left
+      .. h.left
+      .. g.left
       .. f.left
-      .. e.left
-      .. d.left
+      .. {e.dir + 180} e.left
+      .. e.tailcap
       -- cycle;
 
   # second half
 
-  node m = i.left - (pen_width / 2, 0) dir up pen kpen_thin;
-  node n = (m.pos.x + 0.5x, x) dir right pen kpen_thick;
-  node o = (n.pos.x + 0.3x, 0.60x) dir -90 pen kpen_thin;
-  node p = (o.pos.x - 0.4x, 0.0x) dir 210 pen kpen_thick;
+  node m = j.left dir up pen kpen;
+  node n = (m.pos.x + 0.5x, 0.9x) dir right pen kpen;
+  node o = (n.pos.x + 0.3x, 0.50x) dir -90 pen kpen_thin;
+  node p = (o.pos.x - 0.4x, 0.0x) dir 210 pen kpen;
   node q = (p.pos.x - x / 4, 0.25x) dir 90 pen kpen_thin;
-  node r = (q.pos.x + 0.5x, 0.63x) dir 10 pen kpen_thick;
+  node r = (q.pos.x + 0.5x, 0.55x) dir -10 pen kpen;
   guide second_arch_path = m.pos
       .. n.pos {right}
       .. o.pos
@@ -473,8 +469,7 @@ glyph a_ml : U+0D05 {
       .. o.right {o.dir}
       .. p.right
       .. q.right {q.dir}
-      .. r.right
-      -- r.left
+      .. r.tipcap
       .. q.left {q.dir + 180}
       .. p.left
       .. o.left {o.dir + 180}
@@ -485,58 +480,59 @@ glyph a_ml : U+0D05 {
 }
 
 glyph aa_ml : U+0D06 {
-  node a0 = (left_bearing + 0.24x, -0.2x) dir 121 pen kpen_thick;
-  node a = (left_bearing, 0.5x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + x / 2, x) dir 0 pen kpen_thick;
-  node c = (b.pos.x + 0.1x, 0.55x) dir 190 pen kpen_thin;
+  node a = (left_bearing + 0.2x, 0.0x) dir 140 pen kpen;
+  node b = (left_bearing, 0.40x) dir 90 pen kpen;
+  node c = (b.pos.x + x / 2, x) dir 0 pen kpen;
+  node d = (c.pos.x + 0.1x, 0.55x) dir -120 pen kpen;
 
-  node d = c.pos dir right pen kpen_thick;
-  node e = (d.pos.x + x / 3, 0.22x) dir down pen kpen_thin;
-  node f = (e.pos.x - x / 4, 0.0x) dir 200 pen kpen_thick;
-  node g = (f.pos.x - x / 4, 0.55x) dir 60 pen kpen_thin;
-  node h = (e.pos.x + x / 3, 0.3x) dir down pen kpen_thick;
-  node i = (h.pos.x, 0.2x) dir down pen kpen_thick;
+  node e = d.pos dir 20 pen kpen;
+  node f = (e.pos.x + x / 3, 0.22x) dir -100 pen kpen;
+  node g = (f.pos.x - 0.24x, 0.0x) dir 177 pen kpen;
+  node h = (g.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
+  node i = (h.pos.x + 0.5x, 0.78x) dir -20 pen kpen;
+  node j = (f.pos.x + x / 4, pillar_bottom) dir down pen kpen;
 
-  guide top_roof_path = a0.pos .. a.pos .. b.pos .. c.pos {left};
-  contour top_roof_outline = a0.right {a0.dir}
-      .. a.right {a.dir}
+  guide top_roof_path = a.pos .. b.pos .. c.pos .. d.pos {left};
+  contour top_roof_outline = a.right {a.dir}
       .. b.right {b.dir}
-      .. {c.dir} c.right
-      -- c.left {c.dir + 180}
+      .. c.right {c.dir}
+      .. d.tipcap
+      .. c.left {c.dir + 180}
       .. b.left {b.dir + 180}
-      .. a.left #{a.dir + 180}
-      .. {a0.dir + 180} a0.left
-      -- cycle;
-  guide bottom_loop_path = d.pos
-      .. e.pos
+      .. {a.dir + 180} a.left
+      .. a.tailcap
+      .. cycle;
+  guide bottom_loop_path = e.pos
       .. f.pos
       .. g.pos
-      .. {down} h.pos
-      .. i.pos;
-  contour bottom_loop_outline = d.right {d.dir}
-      .. e.right
-      .. f.right
+      .. h.pos
+      .. i.pos
+      .. {down} j.pos;
+  contour bottom_loop_outline = e.right {e.dir}
+      .. f.right {f.dir}
       .. g.right {g.dir}
-      .. h.right {h.dir}
+      .. h.right
       .. i.right {i.dir}
-      -- i.left {i.dir + 180}
-      .. h.left {h.dir + 180}
-      .. g.left {g.dir + 180}
+      .. j.right {j.dir}
+      -- j.left {j.dir + 180}
+      .. i.left
+      .. h.left
+      .. g.left
       .. f.left
-      .. e.left
-      .. d.left
+      .. {e.dir + 180} e.left
+      .. e.tailcap
       -- cycle;
 
   # second half
 
-  node m = i.left - (pen_width / 2, 0) dir up pen kpen_thin;
-  node n = (m.pos.x + 0.5x, x) dir right pen kpen_thick;
+  node m = j.left dir up pen kpen_thin;
+  node n = (m.pos.x + 0.5x, x) dir right pen kpen;
   node o = (n.pos.x + 0.3x, 0.60x) dir -90 pen kpen_thin;
-  node p = (o.pos.x - 0.4x, 0.0x) dir 210 pen kpen_thick;
+  node p = (o.pos.x - 0.4x, 0.0x) dir 210 pen kpen;
   node q = (p.pos.x - x / 4, 0.25x) dir 90 pen kpen_thin;
-  node r = (q.pos.x + 0.5x, 0.63x) dir 10 pen kpen_thick;
+  node r = (q.pos.x + 0.5x, 0.63x) dir 10 pen kpen;
   node s = (o.pos.x + 0.25x, 0.1x) dir 260 pen kpen_thin;
-  node t = (q.pos.x, desc) dir 210 pen kpen_thick;
+  node t = (q.pos.x, desc) dir 180 pen kpen;
   guide second_arch_path = m.pos
       .. n.pos {right}
       .. o.pos
@@ -552,8 +548,7 @@ glyph aa_ml : U+0D06 {
       .. q.right {q.dir}
       .. r.right
       .. s.right {s.dir}
-      .. t.right
-      -- t.left
+      .. t.tipcap
       .. s.left {s.dir + 180}
       .. r.left
       .. q.left {q.dir + 180}
@@ -566,16 +561,16 @@ glyph aa_ml : U+0D06 {
 }
 
 glyph ka_ml : U+0D15 {
-  node a = (left_bearing + 0.2x, 0.7x) dir 80 pen kpen_thick;
-  node b = (a.pos.x + x / 4, x) dir 15 pen kpen_thick;
+  node a = (left_bearing + 0.2x, 0.7x) dir 80 pen kpen;
+  node b = (a.pos.x + x / 4, x) dir 15 pen kpen;
   node c = (b.pos.x + 0.1x, 0.55x) dir 190 pen kpen_thin;
 
-  node d = c.pos dir right pen kpen_thick;
+  node d = c.pos dir right pen kpen;
   node e = (d.pos.x + x / 3, 0.30x) dir down pen kpen_thin;
-  node f = (e.pos.x - x / 3, 0.0x) dir 200 pen kpen_thick;
+  node f = (e.pos.x - x / 3, 0.0x) dir 200 pen kpen;
   node g = (a.pos.x, 0.55x) dir 50 pen kpen_thin;
-  node h = (e.pos.x + x / 3, 0.33x) dir down pen kpen_thick;
-  node i = (h.pos.x - x / 6, 0.0) dir 210 pen kpen_thick;
+  node h = (e.pos.x + x / 3, 0.33x) dir down pen kpen;
+  node i = (h.pos.x - x / 6, 0.0) dir 210 pen kpen;
 
   guide top_roof_path = a.pos .. b.pos .. c.pos {left};
   contour top_roof_outline = a.right {a.dir}
@@ -611,9 +606,9 @@ glyph am_sign : U+0D02 {
   xradius = 0.3x;
   yradius = 0.3x * 1.2;
   node a = (0, yradius) dir 90 pen kpen_thin;
-  node b = (xradius, yradius * 2) dir right pen kpen_thick;
+  node b = (xradius, yradius * 2) dir right pen kpen;
   node c = (xradius * 2, a.pos.y) dir down pen kpen_thin;
-  node d = (xradius, 0) dir left pen kpen_thick;
+  node d = (xradius, 0) dir left pen kpen;
 
   guide skeleton = a.pos .. b.pos .. c.pos .. d.pos .. cycle;
 
@@ -632,194 +627,183 @@ glyph am_sign : U+0D02 {
 }
 
 glyph Ra : U+0D31 {
-  node a = (left_bearing + 0.33x, -0.1x) dir 160 pen kpen_thick;
+  node a = (left_bearing + 0.33x, 0.0x) dir 160 pen kpen;
   node b = (left_bearing, 0.5x) dir up pen kpen_thin;
-  node c = (b.pos.x + 0.4x, x) dir right pen kpen_thick;
+  node c = (b.pos.x + 0.4x, x) dir right pen kpen;
   node d = (c.pos.x + 0.4x, x / 2) dir down pen kpen_thin;
-  node e = (a.pos.x + 0.2x, -0.2x) dir 230 pen kpen_thick;
+  node e = (a.pos.x + 0.2x, -0.1x) dir 230 pen kpen;
 
   guide skeleton = a.pos .. b.pos .. c.pos .. d.pos .. e.pos;
 
   contour innerContour = a.right {a.dir}
-      .. b.right {b.dir}
-      .. c.right {c.dir}
-      .. d.right {d.dir}
-      .. {e.dir} e.right
-      -- e.left {e.dir + 180}
-      .. d.left {d.dir + 180}
-      .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.left {a.dir + 180}
+      .. b.right
+      .. c.right
+      .. d.right
+      .. e.tipcap
+      .. c.left
+      .. b.left
+      .. a.tailcap
       -- cycle;
 
   advance = d.left.x + right_bearing;
 }
 
 glyph ra : U+0D30 {
-  node a = (left_bearing + 0.3x, -0.2x) dir 140 pen kpen_thick;
+  node a = (left_bearing + 0.3x, -0.1x) dir 140 pen kpen;
   node b = (left_bearing, 0.4x) dir up pen kpen_thin;
-  node c = (left_bearing + 0.5x, x) dir right pen kpen_thick;
+  node c = (left_bearing + 0.5x, x) dir right pen kpen;
   node d = (c.pos.x + 0.5x, x / 2) dir down pen kpen_thin;
-  node e = (a.pos.x + 0.4x, 0) dir left pen kpen_thick;
-  node f = (e.pos.x + 0.1x, 0.8x) dir 30 pen kpen_thin;
+  node e = (a.pos.x + 0.4x, 0) dir left pen kpen;
+  node f = (c.pos.x - 0.1x, 0.4x) dir 80 pen kpen;
+  node g = (e.pos.x + 0.1x, 0.6x) dir -10 pen kpen;
 
-  guide skeleton = a.pos
-      .. b.pos
-      .. c.pos
-      .. d.pos {down}
-      .. e.pos {left}
-      .. f.pos {30};
+  guide skeleton = a.pos .. b.pos .. c.pos .. d.pos .. e.pos .. f.pos .. g.pos;
   contour innerContour = a.right {a.dir}
-      .. b.right {b.dir}
+      .. b.right
       .. c.right {c.dir}
-      .. d.right {d.dir}
+      .. d.right
       .. e.right {e.dir}
-      .. {f.dir} f.right
-      -- f.left {f.dir + 180}
+      .. f.right
+      .. g.tipcap
+      .. f.left {f.dir + 180}
       .. e.left {e.dir + 180}
-      .. d.left {d.dir + 180}
+      .. d.left
       .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.left
-      -- cycle;
+      .. b.left
+      .. a.tailcap
+      .. cycle;
 
   advance = d.left.x + right_bearing;
 }
 
 glyph tha : U+0D24 {
-  node a = (left_bearing + 0.2x, -0.1x) dir 145 pen kpen_thick;
+  node a = (left_bearing + 0.2x, -0.1x) dir 140 pen kpen;
   node b = (left_bearing, 0.4x) dir up pen kpen_thin;
-  node c = (b.pos.x + 0.5x, x) dir right pen kpen_thick;
-  node d = (b.pos.x + 0.9x, x / 2) dir down pen kpen_thin;
-  node e = (d.pos.x - 0.25x, 0) dir left pen kpen_thick;
+  node c = (b.pos.x + 0.5x, x) dir right pen kpen;
+  node d = (b.pos.x + 0.9x, 0.46x) dir -90 pen kpen_thin;
+  node e = (d.pos.x - 0.30x, 0) dir 170 pen kpen;
   node f = (e.pos.x - 0.25x, 0.4x) dir 80 pen kpen_thin;
-  node g = (d.pos.x, 0.8x) dir 0 pen kpen_thick;
-  node h = (g.pos.x + 0.3x, g.pos.y / 2) dir down pen kpen_thin;
-  node i = (h.pos.x - 0.2x, -0.1x) dir 210 pen kpen_thick;
+  node g = (d.pos.x, 0.85x) dir -10 pen kpen;
+  node h = (g.pos.x + 0.4x, g.pos.y / 2) dir -80 pen kpen_thin;
+  node i = (h.pos.x - 0.2x, -0.0x) dir 210 pen kpen;
 
   guide skeleton = a.pos
       .. b.pos
       .. c.pos
-      .. d.pos {down}
-      .. e.pos {left}
-      .. f.pos {60}
+      .. d.pos
+      .. e.pos
+      .. f.pos
       .. g.pos
       .. h.pos
       .. i.pos;
   contour innerContour = a.right {a.dir}
-      .. b.right {b.dir}
-      .. c.right {c.dir}
-      .. d.right {d.dir}
-      .. e.right {e.dir}
-      .. {f.dir} f.right
-      .. {g.dir} g.right
-      .. {h.dir} h.right
-      .. i.right
-      -- i.left
-      .. h.left {h.dir + 180}
-      .. g.left {g.dir + 180}
-      .. f.left {f.dir + 180}
-      .. e.left {e.dir + 180}
-      .. d.left {d.dir + 180}
-      .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.left
+      .. b.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right
+      .. h.right
+      .. i.tipcap
+      .. h.left
+      .. g.left
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. a.tailcap
       -- cycle;
 
   advance = h.left.x + right_bearing;
 }
 
 glyph tha_ra {
-  node a = (left_bearing + 0.4x, -0.1x) dir 140 pen kpen_thick;
-  node b = (left_bearing + 0.1x, 0.5x) dir up pen kpen_thin;
-  node c = (b.pos.x + 0.3x, x) dir right pen kpen_thick;
-  node d = (c.pos.x + 0.5x, 0.4x) dir down pen kpen_thin;
-  node e = (d.pos.x - 0.2x, 0) dir left pen kpen_thick;
-  node f = (e.pos.x - 0.3x, 0.4x) dir 80 pen kpen_thin;
-  node g = (d.pos.x, 0.8x) dir 0 pen kpen_thick;
-  node h = (g.pos.x + 0.3x, 0.3x) dir down pen kpen_thin;
-  node i = ((f.pos.x + e.pos.x) / 2, desc) dir left pen kpen_thick;
-  node j = (left_bearing / 2, 0.1x) dir 145 pen kpen_thick;
+  node a = (left_bearing + 0.4x, -0.1x) dir 140 pen kpen;
+  node b = (0.2x, 0.4x) dir up pen kpen_thin;
+  node c = (b.pos.x + 0.5x, x) dir right pen kpen;
+  node d = (b.pos.x + 0.9x, 0.46x) dir -90 pen kpen_thin;
+  node e = (d.pos.x - 0.30x, 0) dir 170 pen kpen;
+  node f = (e.pos.x - 0.25x, 0.4x) dir 80 pen kpen_thin;
+  node g = (d.pos.x, 0.85x) dir -10 pen kpen;
+  node h = (g.pos.x + 0.4x, 0.27x) dir -90 pen kpen_thin;
+  node i = ((f.pos.x + e.pos.x) / 2, desc) dir left pen kpen;
+  node j = (left_bearing / 2, 0.1x) dir 100 pen kpen;
 
   guide skeleton = a.pos
       .. b.pos
       .. c.pos
-      .. d.pos {down}
-      .. e.pos {left}
-      .. f.pos {60}
+      .. d.pos
+      .. e.pos
+      .. f.pos
       .. g.pos
       .. h.pos
       .. i.pos
       .. j.pos;
   contour innerContour = a.right {a.dir}
-      .. b.right {b.dir}
-      .. c.right {c.dir}
-      .. d.right {d.dir}
-      .. e.right {e.dir}
-      .. {f.dir} f.right
-      .. {g.dir} g.right
-      .. {h.dir} h.right
-      .. {i.dir} i.right
-      .. j.right
-      -- j.left
-      .. i.left {i.dir + 180}
-      .. h.left {h.dir + 180}
-      .. g.left {g.dir + 180}
-      .. f.left {f.dir + 180}
-      .. e.left {e.dir + 180}
-      .. d.left {d.dir + 180}
-      .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.left
+      .. b.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right
+      .. h.right
+      .. i.right
+      .. j.tipcap
+      .. i.left
+      .. h.left
+      .. g.left
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. a.tailcap
       -- cycle;
 
   advance = h.left.x + right_bearing;
 }
 
 # ദ
-glyph da : U+0D26 {
-  node a = (left_bearing + 0.2x, 0.00x) dir 135 pen kpen_thick;
-  node b = (left_bearing, 0.5x) dir up pen kpen_thin;
-  node c = (b.pos.x + 0.45x, x) dir right pen kpen_thick;
-  node d = (c.pos.x + 0.3x, 0.72x) dir down pen kpen_thin;
-  node e = (c.pos.x - 0.05x, 0.5x) dir 200 pen kpen_thin;
+glyph da_ml : U+0D26 {
+  node a = (left_bearing + 0.2x, 0.0x) dir 140 pen kpen;
+  node b = (left_bearing, 0.40x) dir 90 pen kpen;
+  node c = (b.pos.x + x / 2, x) dir 0 pen kpen;
+  node d = (c.pos.x + 0.1x, 0.55x) dir -120 pen kpen;
 
-  guide upper_arch = a.pos .. b.pos .. c.pos .. d.pos .. e.pos;
+  node e = d.pos dir 20 pen kpen;
+  node f = (e.pos.x + x / 3, 0.22x) dir -100 pen kpen;
+  node g = (f.pos.x - 0.24x, 0.0x) dir 177 pen kpen;
+  node h = (g.pos.x - 0.3x, 0.15x) dir 110 pen kpen;
 
-  contour upper_arch_outline = a.right {a.dir}
+  guide top_roof_path = a.pos .. b.pos .. c.pos .. d.pos {left};
+  contour top_roof_outline = a.right {a.dir}
       .. b.right {b.dir}
       .. c.right {c.dir}
-      .. d.right {d.dir}
-      .. {e.dir} e.right
-      -- e.left
-      .. d.left {d.dir + 180}
+      .. d.tipcap
       .. c.left {c.dir + 180}
       .. b.left {b.dir + 180}
-      .. a.left
-      -- cycle;
-
-  node f = (e.pos.x, e.pos.y) dir 20 pen kpen_thick;
-  node g = (d.pos.x + 0.05x, 0.24x) dir down pen kpen_thin;
-  node h = (c.pos.x, 0.0x) dir 200 pen kpen_thick;
-
-  guide lower_arch = f.pos .. g.pos .. h.pos;
-
-  contour lower_arch_outline = f.right {f.dir}
+      .. {a.dir + 180} a.left
+      .. a.tailcap
+      .. cycle;
+  guide bottom_loop_path = e.pos .. f.pos .. g.pos .. h.pos;
+  contour bottom_loop_outline = e.right {e.dir}
+      .. f.right {f.dir}
       .. g.right {g.dir}
-      .. h.right {h.dir}
-      -- h.left {h.dir + 181}
-      .. g.left {g.dir + 180}
-      .. {f.dir + 180} f.left
+      .. h.tipcap
+      .. g.left
+      .. f.left
+      .. {e.dir + 180} e.left
+      .. e.tailcap
       -- cycle;
-
-  advance = g.left.x + right_bearing;
+  advance = f.left.x + right_bearing;
 }
 
 glyph i_sign_ml : U+0D3F {
-  node a = (-0.5x, asc - 0.1x) dir 30 pen kpen_thick;
-  node b = (a.pos.x + 0.4x, asc) dir right pen kpen_thick;
-  node c = (a.pos.x + 0.8x, 0.6x) dir 270 pen kpen_thin;
-  node d = (0.1x, -2u) dir 250 pen kpen_thick;
+  node a = (-0.5x, asc - 0.1x) dir 30 pen kpen;
+  node b = (a.pos.x + 0.4x, asc) dir right pen kpen;
+  node c = (a.pos.x + 0.8x, 0.6x) dir 270 pen kpen;
+  node d = (0.1x, -2u) dir 250 pen kpen;
 
   guide skeleton = a.pos .. b.pos .. c.pos .. {250} d.pos;
 
@@ -830,306 +814,414 @@ glyph i_sign_ml : U+0D3F {
   contour innerContour = a.right {a.dir}
       .. b.right {b.dir}
       .. c.right # {c.dir}
-      .. {d.dir} d.right
-      -- d.left {d.dir + 180}
+      .. d.tipcap
       .. c.left # {c.dir + 180}
       .. b.left {b.dir + 180}
-      .. a.left
-      -- cycle;
+      .. a.tailcap
+      .. cycle;
 
   advance = c.left.x + right_bearing;
 }
 
 # ച
 glyph cha_ml : U+0D1A {
-  node a = (left_bearing + x / 4, 0.3x) dir 120 pen kpen_thick;
-  node b = (a.pos.x - x / 6, 0.5x) dir 90 pen kpen_thin;
-  node c = (b.pos.x + x / 4, 0.80x) dir right pen kpen_thick;
-  node d = (c.pos.x + x / 4, 0.5x) dir down pen kpen_thin;
+  node a = (left_bearing + x / 4, 0.33x) dir 140 pen kpen;
+  node b = (a.pos.x - x / 6, 0.6x) dir 90 pen kpen_thin;
+  node c = (b.pos.x + x / 4, 0.80x) dir right pen kpen;
+  node d = (c.pos.x + x / 4, 0.5x) dir down pen kpen;
 
-  node e = (left_bearing, 0) dir left pen kpen_thick;
-  node f = (e.pos.x + x, e.pos.y) dir left pen kpen_thick;
-  node g = (f.pos.x * 0.95, 0.5x) dir 90 pen kpen_thin;
-  node h = (f.pos.x * 0.99, 1.1x) dir 80 pen kpen_thick;
+  e = (left_bearing, 0);
+  node e_down = e dir 200 pen kpen;
+  node e_right = e dir 10 pen kpen;
+  f = (e.x + x, e.y);
+  node f_right = (e.x + x, e.y) dir -10 pen kpen;
+  node f_up = (e.x + x, e.y) dir 100 pen kpen;
+  node g = (f.x * 0.90, 0.5x) dir 100 pen kpen;
+  node h = (f.x * 0.99, 1.1x) dir 45 pen kpen;
   guide path = a.pos
       .. b.pos
       .. c.pos
       .. d.pos
-      .. e.pos
-      -- f.pos {100}
+      .. e_down.pos
+      -- f_up.pos {100}
       .. g.pos
       .. h.pos;
-  contour outline = a.left
-      .. b.left {b.dir}
-      .. c.left
-      .. d.left {d.dir}
-      .. e.pos + (pen_height / 2, 0)
-      -- e.pos {30}
-      .. {-30} f.pos + (pen_height / 8, 0)
-      -- f.pos - (pen_height / 9, 0)
-      # .. g.left {g.dir}
-      .. h.left
-      -- h.right
-      .. g.right {g.dir + 180}
-      .. {corner} f.left + (pen_height / 2, 0) {164}
-      .. {200} e.left
-      -- e.right
-      .. d.right {d.dir + 180}
+  inner1 = intersection(g.right .. f_up.left, f_right.left .. e_right.left);
+  inner2 = intersection(d.right .. e, e_right.left .. f_right.left);
+  contour outline = a.right {a.dir}
+      .. b.right {b.dir}
       .. c.right
-      .. b.right {b.dir + 180}
-      .. a.right
-      -- cycle;
+      .. d.right {d.dir}
+      .. jointcap(e_down, e_right)
+      .. jointcap(f_right, f_up)
+      .. g.right
+      .. h.right
+      .. h.tip
+      .. h.left
+      .. g.left
+      .. {corner} inner1 {170}
+      .. inner2 {corner}
+      -- e
+      .. d.left {d.dir + 180}
+      .. c.left
+      .. b.left {b.dir + 180}
+      .. a.tailcap
+      .. cycle;
   advance = h.right.x + right_bearing;
 }
 
 glyph pa_ml : U+0D2A {
-  node a = (left_bearing, 0.15x) dir 80 pen kpen_thick;
-  node b = (a.pos.x + x / 4, 0.50x) dir right pen kpen_thick;
-  node c = (b.pos.x + x / 4, 0.25x) dir down pen kpen_thin;
+  node a = (left_bearing + 0.2x, 0.03x) dir 140 pen kpen;
+  node b = (a.pos.x - 0.15x, 0.3x) dir 90 pen kpen;
 
-  node d = (a.pos.x + x / 3, 0) dir 170 pen kpen_thick;
-  node e = (d.pos.x + 0.6x, d.pos.y) dir left pen kpen_thick;
-  node f = (e.pos.x * 0.95, 0.5x) dir 90 pen kpen_thin;
-  node g = (e.pos.x * 0.99, 1.1x) dir 80 pen kpen_thick;
+  node c = (b.pos.x + 0.30x, 0.60x) dir right pen kpen;
+  node d = (c.pos.x + 0.20x, 0.33x) dir down pen kpen;
+
+  e = (c.pos.x, 0);
+  node e_down = e dir 200 pen kpen;
+  node e_right = e dir 10 pen kpen;
+  f = (e.x + 0.8x, e.y);
+  node f_right = (f.x, e.y) dir -10 pen kpen;
+  node f_up = (f.x, e.y) dir 100 pen kpen;
+  node g = (f.x * 0.90, 0.5x) dir 100 pen kpen;
+  node h = (f.x * 0.99, 1.1x) dir 45 pen kpen;
   guide path = a.pos
       .. b.pos
       .. c.pos
       .. d.pos
-      -- e.pos {100}
-      .. f.pos
-      .. g.pos;
-  contour outline = a.left {a.dir}
-      .. b.left
-      .. c.left {c.dir}
-      .. d.pos + (pen_height / 2, 0)
-      -- d.pos {30}
-      .. {-30} e.pos + (pen_height / 8, 0)
-      -- e.pos - (pen_height / 9, 0)
-      # .. g.left {g.dir}
+      .. e_down.pos
+      -- f_up.pos {100}
+      .. g.pos
+      .. h.pos;
+  inner1 = intersection(g.right .. f_up.left, f_right.left .. e_right.left);
+  inner2 = intersection(d.right .. e, e_right.left .. f_right.left);
+  contour outline = a.right {a.dir}
+      .. b.right {b.dir}
+      .. c.right
+      .. d.right {d.dir}
+      .. jointcap(e_down, e_right)
+      .. jointcap(f_right, f_up)
+      .. g.right
+      .. h.right
+      .. h.tip
+      .. h.left
       .. g.left
-      -- g.right
-      .. f.right {f.dir + 180}
-      .. {corner} e.left + (pen_height / 2, 0) {164}
-      .. {200} d.left
-      -- d.right
-      .. c.right {c.dir + 180}
-      .. b.right
-      .. a.right {a.dir + 180}
-      -- cycle;
-  advance = g.right.x + right_bearing;
+      .. {corner} inner1 {170}
+      .. inner2 {corner}
+      -- e
+      .. d.left {d.dir + 180}
+      .. c.left
+      .. b.left {b.dir + 180}
+      .. a.tailcap
+      .. cycle;
+  advance = h.right.x + right_bearing;
 }
 
 # പ്പ
 glyph ppa_ml {
-  node a = (left_bearing, 0.15x) dir 80 pen kpen_thick;
-  node b = (a.pos.x + x / 4, 0.50x) dir right pen kpen_thick;
-  node c = (b.pos.x + x / 4, 0.25x) dir down pen kpen_thin;
+  node a = (left_bearing + 0.2x, 0.03x) dir 140 pen kpen;
+  node b = (a.pos.x - 0.15x, 0.3x) dir 90 pen kpen;
 
-  node d = (a.pos.x + x / 3, 0) dir 170 pen kpen_thick;
-  node e = (d.pos.x + 0.6x, d.pos.y) dir left pen kpen_thick;
-  node f = (e.pos.x * 0.95, 0.5x) dir 90 pen kpen_thin;
-  node g = (e.pos.x * 0.99, 1.1x) dir 80 pen kpen_thick;
+  node c = (b.pos.x + 0.30x, 0.60x) dir right pen kpen;
+  node d = (c.pos.x + 0.20x, 0.33x) dir down pen kpen;
+
+  e = (c.pos.x, 0);
+  node e_down = e dir 200 pen kpen;
+  node e_right = e dir 10 pen kpen;
+  f = (e.x + 0.8x, e.y);
+  node f_right = (f.x, e.y) dir -10 pen kpen;
+  node f_up = (f.x, e.y) dir 100 pen kpen;
+  node g = (f.x * 0.90, 0.5x) dir 100 pen kpen;
+  node h = (f.x * 0.99, 1.1x) dir 45 pen kpen;
   guide path = a.pos
       .. b.pos
       .. c.pos
       .. d.pos
-      -- e.pos {100}
-      .. f.pos
-      .. g.pos;
-  contour outline = a.left {a.dir}
-      .. b.left
-      .. c.left {c.dir}
-      .. d.pos + (pen_height / 2, 0)
-      -- d.pos {30}
-      .. {-30} e.pos + (pen_height / 8, 0)
-      -- e.pos - (pen_height / 9, 0)
-      # .. g.left {g.dir}
+      .. e_down.pos
+      -- f_up.pos {100}
+      .. g.pos
+      .. h.pos;
+  inner1 = intersection(g.right .. f_up.left, f_right.left .. e_right.left);
+  inner2 = intersection(d.right .. e, e_right.left .. f_right.left);
+  contour outline = a.right {a.dir}
+      .. b.right {b.dir}
+      .. c.right
+      .. d.right {d.dir}
+      .. jointcap(e_down, e_right)
+      .. jointcap(f_right, f_up)
+      .. g.right
+      .. h.right
+      .. h.tip
+      .. h.left
       .. g.left
-      -- g.right
-      .. f.right {f.dir + 180}
-      .. {corner} e.left + (pen_height / 2, 0) {164}
-      .. {200} d.left
-      -- d.right
-      .. c.right {c.dir + 180}
-      .. b.right
-      .. a.right {a.dir + 180}
-      -- cycle;
+      .. {corner} inner1 {170}
+      .. inner2 {corner}
+      -- e
+      .. d.left {d.dir + 180}
+      .. c.left
+      .. b.left {b.dir + 180}
+      .. a.tailcap
+      .. cycle;
 
   # top wave
-  node h = (a.pos.x, 0.8x) dir 30 pen kpen_thick;
-  node i = (a.pos.x + 0.6x, h.pos.y - 0.2x) dir -30 pen kpen_thin;
-  node j = (f.pos.x, h.pos.y - 0.175x) dir 30 pen kpen_thin;
-  guide wave_path = h.pos {h.dir} .. i.pos .. j.pos;
+  node p = (b.pos.x, 0.9x) dir 30 pen kpen;
+  node q = (a.pos.x + 0.6x, g.pos.y + 0.0x) dir -43 pen kpen;
+  node r = (g.pos.x, q.pos.y) dir 60 pen kpen;
+  guide wave_path = p.pos {h.dir} .. q.pos .. r.pos;
 
-  contour wave_outline = h.left {h.dir}
-      .. {i.dir} i.left
-      .. {j.dir} j.left
-      -- j.right {j.dir + 180}
-      .. i.right {i.dir + 180}
-      .. {h.dir + 180} h.right
-      -- cycle;
+  contour wave_outline = p.right {p.dir}
+      .. {q.dir} q.right
+      .. {r.dir} r.right
+      -- r.left {r.dir + 180}
+      .. q.left {q.dir + 180}
+      .. p.tailcap
+      .. cycle;
 
   advance = g.right.x + right_bearing;
 }
 
 # വ
-glyph va_ml : U+0D1A {
-  node a = (left_bearing, 0.0x) dir 80 pen kpen_thick;
-  node b = (a.pos.x + 0.08x, 0.6x) dir 60 pen kpen_thin;
-  node c = (b.pos.x + x / 2, 0.90x) dir -30 pen kpen_thick;
-  node d = (c.pos.x + x / 4, 0.5x) dir down pen kpen_thin;
+glyph va_ml : U+0D35 {
+  node a = (left_bearing + 0.3x, 0.03x) dir 140 pen kpen;
+  node b = (a.pos.x - 0.25x, 0.5x) dir 90 pen kpen;
 
-  node e = (c.pos.x - x / 6, 0) dir left pen kpen_thick;
-  node f = (e.pos.x + 0.66x, e.pos.y) dir left pen kpen_thick;
-  node g = (f.pos.x * 0.95, 0.5x) dir 90 pen kpen_thin;
-  node h = (f.pos.x * 0.99, 1.1x) dir 80 pen kpen_thick;
+  node c = (b.pos.x + 0.40x, 0.9x) dir right pen kpen;
+  node d = (c.pos.x + 0.40x, 0.5x) dir down pen kpen;
+
+  e = (c.pos.x + 0.1x, 0);
+  node e_down = e dir 200 pen kpen;
+  node e_right = e dir 10 pen kpen;
+  f = (e.x + 0.6x, e.y);
+  node f_right = (f.x, e.y) dir -10 pen kpen;
+  node f_up = (f.x, e.y) dir 100 pen kpen;
+  node g = (f.x * 0.90, 0.5x) dir 100 pen kpen;
+  node h = (f.x * 0.99, 1.1x) dir 45 pen kpen;
   guide path = a.pos
       .. b.pos
       .. c.pos
       .. d.pos
-      .. e.pos
-      -- f.pos {100}
+      .. e_down.pos
+      -- f_up.pos {100}
       .. g.pos
       .. h.pos;
-  contour outline = a.left
-      .. b.left {b.dir}
-      .. c.left
-      .. d.left {d.dir}
-      .. e.pos + (pen_height / 2, 0)
-      -- e.pos {30}
-      .. {-30} f.pos + (pen_height / 8, 0)
-      -- f.pos - (pen_height / 9, 0)
-      # .. g.left {g.dir}
-      .. h.left
-      -- h.right
-      .. g.right {g.dir + 180}
-      .. {corner} f.left + (pen_height / 2, 0) {164}
-      .. {200} e.left
-      -- e.right
-      .. d.right {d.dir + 180}
+  inner1 = intersection(g.right .. f_up.left, f_right.left .. e_right.left);
+  inner2 = intersection(d.right .. e, e_right.left .. f_right.left);
+  contour outline = a.right {a.dir}
+      .. b.right {b.dir}
       .. c.right
-      .. b.right {b.dir + 180}
-      .. a.right
-      -- cycle;
+      .. d.right {d.dir}
+      .. jointcap(e_down, e_right)
+      .. jointcap(f_right, f_up)
+      .. g.right
+      .. h.right
+      .. h.tip
+      .. h.left
+      .. g.left
+      .. {corner} inner1 {170}
+      .. inner2 {corner}
+      -- e
+      .. d.left {d.dir + 180}
+      .. c.left
+      .. b.left {b.dir + 180}
+      .. a.tailcap
+      .. cycle;
   advance = h.right.x + right_bearing;
 }
 
 glyph na_ml : U+0D28 {
-  node a = (left_bearing + 0.33x, 0.1x) dir 160 pen kpen_thick;
-  node b = (left_bearing, 0.5x) dir up pen kpen_thin;
-  node c = (left_bearing + 0.3x, 0.9x) dir right pen kpen_thick;
-  node d = (left_bearing + 0.7x, 0.3x) dir 270 pen kpen_thick;
+  node g = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
+  node h = (g.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
+  node i = (h.pos.x + 0.4x, 0.78x) dir -20 pen kpen;
+  node j = (i.pos.x + x / 4, pillar_bottom) dir down pen kpen;
 
-  guide left_arch = a.pos .. b.pos .. c.pos .. d.pos;
-
-  contour left_arch_outline = a.right {a.dir}
-      .. b.right # {b.dir}
-      .. c.right # {c.dir}
-      .. {d.dir} d.right
-      -- d.left {d.dir + 180}
-      .. c.left # {c.dir + 180}
-      .. b.left # {b.dir + 180}
-      .. a.left
-      -- cycle;
-
-  # second arch
-  node f = d.left - (pen_width / 2, 0) dir 90 pen kpen_thin;
-  node g = (f.pos.x, d.pos.y) dir up pen kpen_thin;
-  node h = (g.pos.x + 0.4x, 0.9x) dir right pen kpen_thick;
-  node i = (h.pos.x + 0.3x, 0.4x) dir 260 pen kpen_thin;
-  node j = (i.pos.x - 0.4x, 0.0x) dir -180 pen kpen_thick;
-  guide right_arch = f.pos {f.dir}
-      .. g.pos {g.dir}
-      .. h.pos
-      .. {270} i.pos
-      .. {180} j.pos;
-
-  contour right_arch_outline = f.right {f.dir}
-      .. g.right {g.dir}
-      .. h.right {h.dir}
+  guide bottom_loop_path = g.pos .. h.pos .. i.pos .. {down} j.pos;
+  contour bottom_loop_outline = g.right {g.dir}
+      .. h.right
       .. i.right {i.dir}
-      .. j.right
-      -- j.left
-      .. i.left {i.dir + 180}
+      .. j.right {j.dir}
+      -- j.left {j.dir + 180}
+      .. i.left
       .. h.left
-      .. g.left {g.dir + 180}
-      .. {f.dir + 180} f.left
+      .. g.tailcap
       -- cycle;
 
-  advance = i.left.x + right_bearing;
+  # second half
+
+  node m = j.left dir up pen kpen;
+  node n = (m.pos.x + 0.4x, 0.9x) dir right pen kpen;
+  node o = (n.pos.x + 0.3x, 0.50x) dir -90 pen kpen_thin;
+  node p = (o.pos.x - 0.4x, 0.0x) dir 210 pen kpen;
+  guide second_arch_path = m.pos .. n.pos {right} .. o.pos .. p.pos;
+  contour second_arch_outline = m.right {m.dir}
+      .. n.right {n.dir}
+      .. o.right {o.dir}
+      .. p.tipcap
+      .. o.left {o.dir + 180}
+      .. n.left {n.dir + 180}
+      .. m.left
+      -- cycle;
+  advance = o.left.x + right_bearing;
+}
+
+glyph nu_ml {
+  node g = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
+  node h = (g.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
+  node i = (h.pos.x + 0.4x, 0.78x) dir -20 pen kpen;
+  node j = (i.pos.x + x / 4, pillar_bottom) dir down pen kpen;
+
+  guide bottom_loop_path = g.pos .. h.pos .. i.pos .. {down} j.pos;
+  contour bottom_loop_outline = g.right {g.dir}
+      .. h.right
+      .. i.right {i.dir}
+      .. j.right {j.dir}
+      -- j.left {j.dir + 180}
+      .. i.left
+      .. h.left
+      .. g.tailcap
+      -- cycle;
+
+  # second half
+
+  node m = j.left dir up pen kpen;
+  node n = (m.pos.x + 0.5x, 0.9x) dir right pen kpen;
+  node o = (n.pos.x + 0.3x, 0.50x) dir -90 pen kpen_thin;
+  node p = (o.pos.x - 0.4x, 0.0x) dir 210 pen kpen;
+  node q = (p.pos.x - x / 4, 0.25x) dir 90 pen kpen_thin;
+  node r = (q.pos.x + 0.5x, 0.55x) dir -10 pen kpen;
+  guide second_arch_path = m.pos
+      .. n.pos {right}
+      .. o.pos
+      .. p.pos
+      .. q.pos
+      .. r.pos;
+  contour second_arch_outline = m.right {m.dir}
+      .. n.right {n.dir}
+      .. o.right {o.dir}
+      .. p.right
+      .. q.right {q.dir}
+      .. r.tipcap
+      .. q.left {q.dir + 180}
+      .. p.left
+      .. o.left {o.dir + 180}
+      .. n.left {n.dir + 180}
+      .. m.left
+      -- cycle;
+  advance = o.left.x + right_bearing;
+}
+
+glyph na_ml_old : U+0D29 {
+  node d = (left_bearing + 0.3x, 0.55x) dir -120 pen kpen;
+
+  node e = d.pos dir 20 pen kpen;
+  node f = (e.pos.x + x / 3, 0.22x) dir -100 pen kpen;
+  node g = (f.pos.x - 0.24x, 0.0x) dir 177 pen kpen;
+  node h = (g.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
+  node i = (h.pos.x + 0.5x, 0.78x) dir -20 pen kpen;
+  node j = (f.pos.x + x / 4, pillar_bottom) dir down pen kpen;
+
+  guide bottom_loop_path = e.pos
+      .. f.pos
+      .. g.pos
+      .. h.pos
+      .. i.pos
+      .. {down} j.pos;
+  contour bottom_loop_outline = e.right {e.dir}
+      .. f.right {f.dir}
+      .. g.right {g.dir}
+      .. h.right
+      .. i.right {i.dir}
+      .. j.right {j.dir}
+      -- j.left {j.dir + 180}
+      .. i.left
+      .. h.left
+      .. g.left
+      .. f.left
+      .. {e.dir + 180} e.left
+      .. e.tailcap
+      -- cycle;
+
+  # second half
+
+  node m = j.left dir up pen kpen;
+  node n = (m.pos.x + 0.5x, 0.9x) dir right pen kpen;
+  node o = (n.pos.x + 0.3x, 0.50x) dir -90 pen kpen_thin;
+  node p = (o.pos.x - 0.4x, 0.0x) dir 210 pen kpen;
+  node q = (p.pos.x - x / 4, 0.25x) dir 90 pen kpen_thin;
+  node r = (q.pos.x + 0.5x, 0.55x) dir -10 pen kpen;
+  guide second_arch_path = m.pos
+      .. n.pos {right}
+      .. o.pos
+      .. p.pos
+      .. q.pos
+      .. r.pos;
+  contour second_arch_outline = m.right {m.dir}
+      .. n.right {n.dir}
+      .. o.right {o.dir}
+      .. p.right
+      .. q.right {q.dir}
+      .. r.tipcap
+      .. q.left {q.dir + 180}
+      .. p.left
+      .. o.left {o.dir + 180}
+      .. n.left {n.dir + 180}
+      .. m.left
+      -- cycle;
+  advance = o.left.x + right_bearing;
 }
 
 glyph chillu_n_ml : U+0D7B {
-  node a = (0.4x, -0.0x) dir 170 pen kpen_thick;
-  node b = (0, 0.5x) dir up pen kpen_thin;
-  node c = (0.4x, x) dir right pen kpen_thick;
-  node d = (0.7x, x / 2) dir down pen kpen_thin;
-  node e = (d.pos.x, a.pos.y) dir 270 pen kpen_mid;
+  node g = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
+  node h = (g.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
+  node i = (h.pos.x + 0.4x, 0.78x) dir -20 pen kpen;
+  node j = (i.pos.x + x / 4, pillar_bottom) dir down pen kpen;
 
-  guide left_arch = a.pos .. b.pos .. c.pos .. d.pos .. e.pos;
-
-  contour left_arch_outline = a.right {a.dir}
-      .. b.right {b.dir}
-      .. c.right {c.dir}
-      .. d.right {d.dir}
-      .. e.right
-      -- e.left
-      .. d.left {d.dir + 180}
-      .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.left
-      -- cycle;
-
-  # second arch
-  node f = (e.pos.x, e.pos.y) dir 90 pen kpen_thick;
-  node g = (f.pos.x, d.pos.y - 0.1x) dir 90 pen kpen_thin;
-  node h = (g.pos.x + 2u, 0.9x) dir right pen kpen_thick;
-  node i = (h.pos.x + 2u, 0.4x) dir 270 pen kpen_thin;
-  node j = (i.pos.x - 0.3x, 0.0x) dir -180 pen kpen_thick;
-  node k = (j.pos.x - 0.1x, 0.6x) dir 45 pen kpen_thin;
-  node l = (k.pos.x + 0.3x, h.pos.y) dir 45 pen kpen_thin;
-  node m = (j.pos.x, asc) dir left pen kpen_thick;
-  node n = (d.pos.x, m.pos.y - 0.1x) dir 180 pen kpen_thick;
-  guide right_arch = f.pos
-      -- g.pos
-      .. h.pos
-      .. {270} i.pos
-      .. {180} j.pos
-      .. k.pos
-      -- l.pos
-      .. m.pos
-      .. n.pos;
-
-  contour right_arch_outline = f.right
-      .. g.right {g.dir}
-      .. h.right {h.dir}
+  guide bottom_loop_path = g.pos .. h.pos .. i.pos .. {down} j.pos;
+  contour bottom_loop_outline = g.right {g.dir}
+      .. h.right
       .. i.right {i.dir}
       .. j.right {j.dir}
-      .. k.right {k.dir}
-      .. l.right {l.dir}
-      .. m.right {m.dir}
-      .. n.right
-      -- n.left
-      .. m.left {m.dir + 180}
-      .. l.left {l.dir + 180}
-      .. k.left {k.dir + 180}
-      .. j.left {j.dir + 180}
-      .. i.left {i.dir + 180}
+      -- j.left {j.dir + 180}
+      .. i.left
       .. h.left
-      .. g.left {g.dir + 180}
-      .. f.left
+      .. g.tailcap
       -- cycle;
 
-  advance = i.left.x + right_bearing;
+  # second half
+
+  node m = j.left dir up pen kpen;
+  node n = (m.pos.x + 0.5x, 0.8x) dir right pen kpen;
+  node o = (n.pos.x + 0.3x, 0.45x) dir -90 pen kpen_thin;
+  node p = (o.pos.x - 0.4x, 0.0x) dir 210 pen kpen;
+  node q = (p.pos.x - x / 4, 0.5x) dir 90 pen kpen_thin;
+  node r = (q.pos.x + 0.5x, 1.25x) dir 10 pen kpen;
+  guide second_arch_path = m.pos
+      .. n.pos {right}
+      .. o.pos
+      .. p.pos
+      .. q.pos
+      .. r.pos;
+  contour second_arch_outline = m.right {m.dir}
+      .. n.right {n.dir}
+      .. o.right {o.dir}
+      .. p.right
+      .. q.right {q.dir}
+      .. r.tipcap
+      .. q.left {q.dir + 180}
+      .. p.left
+      .. o.left {o.dir + 180}
+      .. n.left {n.dir + 180}
+      .. m.left
+      -- cycle;
+  advance = o.left.x + right_bearing;
 }
 
 # ന്ത = ന + ് + ത
 glyph ntha_ml {
-  node a = (left_bearing + 0.33x, 0.0x) dir 160 pen kpen_thick;
+  node a = (left_bearing + 0.33x, 0.0x) dir 160 pen kpen;
   node b = (left_bearing, 0.5x) dir up pen kpen_thin;
-  node c = (left_bearing + 0.4x, x) dir right pen kpen_thick;
+  node c = (left_bearing + 0.4x, x) dir right pen kpen;
   node d = (c.pos.x + 0.3x, x / 2) dir down pen kpen_thin;
-  node e = (d.pos.x, 0x) dir 270 pen kpen_thick;
+  node e = (d.pos.x, 0x) dir 270 pen kpen;
 
   guide left_arch = a.pos .. b.pos .. c.pos .. d.pos .. e.pos;
 
@@ -1146,15 +1238,15 @@ glyph ntha_ml {
       -- cycle;
 
   # second arch + tha loop
-  node f = (e.pos.x, e.pos.y) dir 90 pen kpen_thick;
+  node f = (e.pos.x, e.pos.y) dir 90 pen kpen;
   node g = (f.pos.x, d.pos.y - 0.1x) dir 90 pen kpen_thin;
-  node h = (g.pos.x + 2u, 0.9x) dir right pen kpen_thick;
+  node h = (g.pos.x + 2u, 0.9x) dir right pen kpen;
   node i = (h.pos.x + 2u, 0.45x) dir down pen kpen_thin;
-  node j = (i.pos.x - 0.25x, 0.1x) dir left pen kpen_thick;
+  node j = (i.pos.x - 0.25x, 0.1x) dir left pen kpen;
   node k = (j.pos.x - 0.25x, 0.5x) dir 80 pen kpen_thin;
-  node l = (i.pos.x, 0.9x) dir 0 pen kpen_thick;
+  node l = (i.pos.x, 0.9x) dir 0 pen kpen;
   node m = (l.pos.x + 0.35x, l.pos.y / 2) dir down pen kpen_thin;
-  node n = (m.pos.x - 0.25x, 0.0x) dir 200 pen kpen_thick;
+  node n = (m.pos.x - 0.25x, 0.0x) dir 200 pen kpen;
 
   guide right_arch = f.pos {up}
       .. g.pos
@@ -1191,15 +1283,15 @@ glyph ntha_ml {
 
 # ത്ന = ത + ് + ന
 glyph thna_ml {
-  node a = (left_bearing + 0.3x, 0.0x) dir 155 pen kpen_thick;
+  node a = (left_bearing + 0.3x, 0.0x) dir 155 pen kpen;
   node b = (left_bearing, 0.5x) dir up pen kpen_thin;
-  node c = (left_bearing + 0.45x, x) dir right pen kpen_thick;
+  node c = (left_bearing + 0.45x, x) dir right pen kpen;
   node d = (c.pos.x + 0.4x, 0.45x) dir down pen kpen_thin;
-  node e = (d.pos.x - 0.25x, 0.05x) dir left pen kpen_thick;
+  node e = (d.pos.x - 0.25x, 0.05x) dir left pen kpen;
   node f = (e.pos.x - 0.25x, 0.5x) dir 80 pen kpen_thin;
-  node g = (d.pos.x, 0.9x) dir 0 pen kpen_thick;
+  node g = (d.pos.x, 0.9x) dir 0 pen kpen;
   node h = (g.pos.x + 0.35x, 0.45x) dir down pen kpen_thin;
-  node i = (h.pos.x, 0.0x) dir 270 pen kpen_thick;
+  node i = (h.pos.x, 0.0x) dir 270 pen kpen;
 
   guide left_arch = a.pos
       .. b.pos
@@ -1232,11 +1324,11 @@ glyph thna_ml {
       -- cycle;
 
   # right arch (na's second arch)
-  node j = (i.pos.x, i.pos.y) dir 90 pen kpen_thick;
+  node j = (i.pos.x, i.pos.y) dir 90 pen kpen;
   node k = (j.pos.x, h.pos.y - 0.05x) dir 90 pen kpen_thin;
-  node l = (k.pos.x + 2u, 0.9x) dir right pen kpen_thick;
+  node l = (k.pos.x + 2u, 0.9x) dir right pen kpen;
   node m = (l.pos.x + 2u, 0.45x) dir 260 pen kpen_thin;
-  node n = (m.pos.x - 0.35x, 0.0x) dir -180 pen kpen_thick;
+  node n = (m.pos.x - 0.35x, 0.0x) dir -180 pen kpen;
 
   guide right_arch = j.pos {up} .. k.pos .. l.pos .. {270} m.pos .. {180} n.pos;
 
@@ -1257,15 +1349,15 @@ glyph thna_ml {
 
 # ത്ത = ത + ് + ത
 glyph ththa_ml {
-  node a = (left_bearing + 0.3x, 0.0x) dir 155 pen kpen_thick;
+  node a = (left_bearing + 0.3x, 0.0x) dir 155 pen kpen;
   node b = (left_bearing, 0.5x) dir up pen kpen_thin;
-  node c = (left_bearing + 0.45x, x) dir right pen kpen_thick;
+  node c = (left_bearing + 0.45x, x) dir right pen kpen;
   node d = (c.pos.x + 0.4x, 0.45x) dir down pen kpen_thin;
-  node e = (d.pos.x - 0.25x, 0.05x) dir left pen kpen_thick;
+  node e = (d.pos.x - 0.25x, 0.05x) dir left pen kpen;
   node f = (e.pos.x - 0.25x, 0.5x) dir 80 pen kpen_thin;
-  node g = (d.pos.x, 0.9x) dir 0 pen kpen_thick;
+  node g = (d.pos.x, 0.9x) dir 0 pen kpen;
   node h = (g.pos.x + 0.35x, 0.45x) dir down pen kpen_thin;
-  node i = (h.pos.x, 0.0x) dir 270 pen kpen_thick;
+  node i = (h.pos.x, 0.0x) dir 270 pen kpen;
 
   guide left_arch = a.pos
       .. b.pos
@@ -1298,15 +1390,15 @@ glyph ththa_ml {
       -- cycle;
 
   # right half (mirror of left tha loop rising from pillar i)
-  node j = (i.pos.x, i.pos.y) dir 90 pen kpen_thick;
+  node j = (i.pos.x, i.pos.y) dir 90 pen kpen;
   node k = (j.pos.x, h.pos.y - 0.05x) dir 90 pen kpen_thin;
-  node l = (k.pos.x + 2u, 0.9x) dir right pen kpen_thick;
+  node l = (k.pos.x + 2u, 0.9x) dir right pen kpen;
   node m = (l.pos.x + 2u, 0.45x) dir down pen kpen_thin;
-  node n = (m.pos.x - 0.25x, 0.05x) dir left pen kpen_thick;
+  node n = (m.pos.x - 0.25x, 0.05x) dir left pen kpen;
   node o = (n.pos.x - 0.25x, 0.5x) dir 80 pen kpen_thin;
-  node p = (m.pos.x, x) dir 0 pen kpen_thick;
+  node p = (m.pos.x, x) dir 0 pen kpen;
   node q = (p.pos.x + 0.45x, 0.5x) dir down pen kpen_thin;
-  node r = (q.pos.x - 0.3x, 0.0x) dir 205 pen kpen_thick;
+  node r = (q.pos.x - 0.3x, 0.0x) dir 205 pen kpen;
 
   guide right_arch = j.pos {up}
       .. k.pos
@@ -1343,74 +1435,64 @@ glyph ththa_ml {
 
 # ന്ന = ന + ് + ന
 glyph nna_ml {
-  node a = (left_bearing + 0.33x, 0.0x) dir 160 pen kpen_thick;
-  node b = (left_bearing, 0.5x) dir up pen kpen_thin;
-  node c = (left_bearing + 0.4x, x) dir right pen kpen_thick;
-  node d = (c.pos.x + 0.3x, x / 2) dir down pen kpen_thin;
-  node e = (d.pos.x, 0x) dir 270 pen kpen_thick;
+  node a = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
+  node b = (a.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
+  node c = (b.pos.x + 0.4x, 0.78x) dir -20 pen kpen;
+  node d = (c.pos.x + x / 4, pillar_bottom) dir down pen kpen;
 
-  guide left_arch = a.pos .. b.pos .. c.pos .. d.pos .. e.pos;
-
-  contour left_arch_outline = a.right {a.dir}
-      .. b.right {b.dir}
+  guide bottom_loop_path = a.pos .. b.pos .. c.pos .. {down} d.pos;
+  contour bottom_loop_outline = a.right {a.dir}
+      .. b.right
       .. c.right {c.dir}
       .. d.right {d.dir}
-      .. e.right
-      -- e.left
-      .. d.left {d.dir + 180}
-      .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.left
+      -- d.left {d.dir + 180}
+      .. c.left
+      .. b.left
+      .. a.tailcap
       -- cycle;
 
   # middle arch starts at the top of the previous pillar
   node f = (d.pos.x, d.pos.y) dir 90 pen kpen_thin;
-  node h = (f.pos.x + 0.25x, 0.8x) dir right pen kpen_thick;
+  node h = (f.pos.x + 0.25x, 0.7x) dir right pen kpen;
   node i = (h.pos.x + 0.25x, f.pos.y) dir down pen kpen_thin;
-  node j = (i.pos.x, 0x) dir 270 pen kpen_thick;
 
-  guide middle_arch = f.pos {up} .. h.pos .. i.pos .. j.pos;
+  guide middle_arch = f.pos {up} .. h.pos .. i.pos;
 
   contour middle_arch_outline = f.right {f.dir}
       .. h.right {h.dir}
-      .. i.right {i.dir}
-      .. j.right
-      -- j.left
-      .. i.left {i.dir + 180}
+      .. i.right
+      -- i.left
       .. h.left {h.dir + 180}
       .. f.left
       -- cycle;
 
   # right arch starts at the top of the middle arch's right pillar
-  node k = (i.pos.x, i.pos.y) dir 90 pen kpen_thin;
-  node m = (k.pos.x + 2u, 0.9x) dir right pen kpen_thick;
-  node n = (m.pos.x + 2u, 0.45x) dir 260 pen kpen_thin;
-  node o = (n.pos.x - 0.35x, 0.0x) dir -180 pen kpen_thick;
-
-  guide right_arch = k.pos {up} .. m.pos .. {270} n.pos .. {180} o.pos;
-
-  contour right_arch_outline = k.right {k.dir}
-      .. m.right {m.dir}
+  node m = i.left dir up pen kpen;
+  node n = (m.pos.x + 0.4x, 0.8x) dir right pen kpen;
+  node o = (n.pos.x + 0.3x, 0.40x) dir -90 pen kpen_thin;
+  node p = (n.pos.x, -0.0x) dir 200 pen kpen;
+  guide second_arch_path = m.pos .. n.pos {right} .. o.pos .. p.pos;
+  contour second_arch_outline = m.right {m.dir}
       .. n.right {n.dir}
-      .. o.right
-      -- o.left
+      .. o.right {o.dir}
+      .. p.tipcap
+      .. o.left {o.dir + 180}
       .. n.left {n.dir + 180}
       .. m.left
-      .. k.left
       -- cycle;
 
-  advance = n.left.x + right_bearing;
+  advance = o.left.x + right_bearing;
 }
 
 glyph NNa_ml : U+0D23 {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen_thick;
+  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.1x) dir 180 pen kpen_thick;
+  node d = (b.pos.x, 0.1x) dir 180 pen kpen;
   node e = (left_bearing, 0.6x) dir up pen kpen_thin;
-  node f = (c.pos.x, 1.0x) dir right pen kpen_thick;
-  node g = (f.pos.x + 0.3x, 0.4x) dir down pen kpen_thin;
-  node h = (g.pos.x, 0.0x) dir down pen kpen_thick;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
+  node g = (f.pos.x + 0.3x, pillar_bottom+0.1x) dir down pen kpen_thin;
+  node h = (g.pos.x, pillar_bottom) dir down pen kpen;
 
   guide path = a.pos
       .. b.pos
@@ -1421,29 +1503,29 @@ glyph NNa_ml : U+0D23 {
       .. g.pos
       .. h.pos;
 
-  contour outline = a.left {a.dir}
-      .. b.left
-      .. c.left
-      .. d.left
-      .. e.left
-      .. f.left
-      .. g.left {g.dir}
-      .. h.left {h.dir}
-      -- h.right
-      .. g.right {g.dir + 180}
-      .. f.right
-      .. e.right
-      .. d.right
-      .. c.right
+  contour outline = a.right {a.dir}
       .. b.right
-      .. {a.dir + 180} a.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right {g.dir}
+      .. h.right {h.dir}
+      -- h.left
+      .. g.left {g.dir + 180}
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. {a.dir + 180} a.left
       -- cycle;
 
   # middle arch starts at the top of the previous pillar
   node i = (g.pos.x, g.pos.y) dir 90 pen kpen_thin;
-  node k = (i.pos.x + 0.25x, 0.8x) dir right pen kpen_thick;
-  node l = (k.pos.x + 0.25x, i.pos.y) dir down pen kpen_thin;
-  node m = (l.pos.x, 0x) dir 270 pen kpen_thick;
+  node k = (i.pos.x + 0.25x, 0.8x) dir right pen kpen;
+  node l = (k.pos.x + 0.25x, g.pos.y) dir down pen kpen_thin;
+  node m = (l.pos.x, h.pos.y) dir 270 pen kpen;
 
   guide middle_arch = i.pos {up} .. k.pos .. l.pos .. m.pos;
 
@@ -1457,36 +1539,33 @@ glyph NNa_ml : U+0D23 {
       .. i.left
       -- cycle;
 
-  # right arch starts at the top of the middle arch's right pillar
-  node n = (l.pos.x, l.pos.y) dir 90 pen kpen_thin;
-  node p = (n.pos.x + 2u, 0.9x) dir right pen kpen_thick;
-  node q = (p.pos.x + 2u, 0.45x) dir 260 pen kpen_thin;
-  node r = (q.pos.x - 0.35x, 0.0x) dir -180 pen kpen_thick;
-
-  guide right_arch = n.pos {up} .. p.pos .. {270} q.pos .. {180} r.pos;
-
-  contour right_arch_outline = n.right {n.dir}
-      .. p.right {p.dir}
+ 
+  node p = m.left dir up pen kpen;
+  node q = (m.pos.x + 0.4x, 0.9x) dir right pen kpen;
+  node r = (q.pos.x + 0.3x, 0.50x) dir -90 pen kpen_thin;
+  node s = (q.pos.x, 0.1x) dir 180 pen kpen;
+  guide second_arch_path = p.pos .. q.pos {right} .. r.pos .. s.pos;
+  contour second_arch_outline = p.right {p.dir}
       .. q.right {q.dir}
-      .. r.right
-      -- r.left
+      .. r.right {r.dir}
+      .. s.tipcap
+      .. r.left {r.dir + 180}
       .. q.left {q.dir + 180}
       .. p.left
-      .. n.left
       -- cycle;
 
-  advance = q.left.x + right_bearing;
+  advance = r.left.x + right_bearing;
 }
 
 glyph chillu_NN_ml : U+0D7A {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen_thick;
+  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.1x) dir 180 pen kpen_thick;
+  node d = (b.pos.x, 0.1x) dir 180 pen kpen;
   node e = (left_bearing, 0.6x) dir up pen kpen_thin;
-  node f = (c.pos.x, 1.0x) dir right pen kpen_thick;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
   node g = (f.pos.x + 0.3x, 0.4x) dir down pen kpen_thin;
-  node h = (g.pos.x, 0.0x) dir down pen kpen_thick;
+  node h = (g.pos.x, 0.0x) dir down pen kpen;
 
   guide path = a.pos
       .. b.pos
@@ -1517,9 +1596,9 @@ glyph chillu_NN_ml : U+0D7A {
 
   # middle arch starts at the top of the previous pillar
   node i = (g.pos.x, g.pos.y) dir 90 pen kpen_thin;
-  node k = (i.pos.x + 0.25x, 0.8x) dir right pen kpen_thick;
+  node k = (i.pos.x + 0.25x, 0.8x) dir right pen kpen;
   node l = (k.pos.x + 0.25x, i.pos.y) dir down pen kpen_thin;
-  node m = (l.pos.x, 0x) dir 270 pen kpen_thick;
+  node m = (l.pos.x, 0x) dir 270 pen kpen;
 
   guide middle_arch = i.pos {up} .. k.pos .. l.pos .. m.pos;
 
@@ -1535,13 +1614,13 @@ glyph chillu_NN_ml : U+0D7A {
 
   # chillu tail (from chillu_n), starting at the top of the middle arch's right pillar
   node n = (l.pos.x, l.pos.y) dir 90 pen kpen_thin;
-  node p = (n.pos.x + 2u, 0.9x) dir right pen kpen_thick;
+  node p = (n.pos.x + 2u, 0.9x) dir right pen kpen;
   node q = (p.pos.x + 2u, 0.4x) dir 270 pen kpen_thin;
-  node r = (q.pos.x - 0.3x, 0.0x) dir -180 pen kpen_thick;
+  node r = (q.pos.x - 0.3x, 0.0x) dir -180 pen kpen;
   node s = (r.pos.x - 0.1x, 0.6x) dir 45 pen kpen_thin;
   node t = (s.pos.x + 0.3x, p.pos.y) dir 45 pen kpen_thin;
-  node v = (r.pos.x, asc) dir left pen kpen_thick;
-  node w = (n.pos.x, v.pos.y - 0.1x) dir 180 pen kpen_thick;
+  node v = (r.pos.x, asc) dir left pen kpen;
+  node w = (n.pos.x, v.pos.y - 0.1x) dir 180 pen kpen;
 
   guide tail = n.pos
       .. p.pos
@@ -1573,74 +1652,15 @@ glyph chillu_NN_ml : U+0D7A {
   advance = q.left.x + right_bearing;
 }
 
-glyph NNNa_ml : U+0D29 {
-  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen_thick;
-  node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.1x) dir 180 pen kpen_thick;
-  node e = (left_bearing, 0.6x) dir up pen kpen_thin;
-  node f = (c.pos.x, 1.0x) dir right pen kpen_thick;
-  node g = (f.pos.x + 0.3x, 0.4x) dir down pen kpen_thin;
-  node h = (g.pos.x, 0.0x) dir down pen kpen_thick;
-
-  guide path = a.pos
-      .. b.pos
-      .. c.pos
-      .. d.pos
-      .. e.pos
-      .. f.pos
-      .. g.pos
-      .. h.pos;
-
-  contour outline = a.left {a.dir}
-      .. b.left
-      .. c.left
-      .. d.left
-      .. e.left
-      .. f.left
-      .. g.left {g.dir}
-      .. h.left {h.dir}
-      -- h.right
-      .. g.right {g.dir + 180}
-      .. f.right
-      .. e.right
-      .. d.right
-      .. c.right
-      .. b.right
-      .. {a.dir + 180} a.right
-      -- cycle;
-
-  # middle arch starts at the top of the previous pillar
-  # arch starts at the top of the pillar
-  node n = (g.pos.x, g.pos.y) dir 90 pen kpen_thin;
-  node p = (n.pos.x + 2u, 0.9x) dir right pen kpen_thick;
-  node q = (p.pos.x + 2u, 0.45x) dir 260 pen kpen_thin;
-  node r = (q.pos.x - 0.35x, 0.0x) dir -180 pen kpen_thick;
-
-  guide right_arch = n.pos {up} .. p.pos .. {270} q.pos .. {180} r.pos;
-
-  contour right_arch_outline = n.right {n.dir}
-      .. p.right {p.dir}
-      .. q.right {q.dir}
-      .. r.right
-      -- r.left
-      .. q.left {q.dir + 180}
-      .. p.left
-      .. n.left
-      -- cycle;
-
-  advance = q.left.x + right_bearing;
-}
-
 glyph nja_ml : U+0D1E {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen_thick;
+  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.1x) dir 180 pen kpen_thick;
+  node d = (b.pos.x, 0.1x) dir 180 pen kpen;
   node e = (left_bearing, 0.6x) dir up pen kpen_thin;
-  node f = (c.pos.x, 1.0x) dir right pen kpen_thick;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
   node g = (f.pos.x + 0.3x, 0.4x) dir down pen kpen_thin;
-  node h = (g.pos.x, 0.0x) dir down pen kpen_thick;
+  node h = (g.pos.x, 0.0x) dir down pen kpen;
 
   guide path = a.pos
       .. b.pos
@@ -1671,13 +1691,13 @@ glyph nja_ml : U+0D1E {
 
   # right loop (from tha), starting at the top of the pillar
   node i = (g.pos.x, g.pos.y) dir 90 pen kpen_thin;
-  node j = (i.pos.x + 0.3x, 0.9x) dir right pen kpen_thick;
+  node j = (i.pos.x + 0.3x, 0.9x) dir right pen kpen;
   node k = (i.pos.x + 0.7x, x / 2) dir down pen kpen_thin;
-  node l = (k.pos.x - 0.25x, 0.1x) dir left pen kpen_thick;
+  node l = (k.pos.x - 0.25x, 0.1x) dir left pen kpen;
   node m = (l.pos.x - 0.25x, 0.5x) dir 80 pen kpen_thin;
-  node n = (m.pos.x + 0.4x, 0.85x) dir 0 pen kpen_thick;
+  node n = (m.pos.x + 0.4x, 0.85x) dir 0 pen kpen;
   node o = (k.pos.x + 0.3x, 0.4x) dir down pen kpen_thin;
-  node q = (o.pos.x - 0.3x, -0.1x) dir 210 pen kpen_thick;
+  node q = (o.pos.x - 0.3x, -0.1x) dir 210 pen kpen;
 
   guide right_loop = i.pos
       .. j.pos
@@ -1711,13 +1731,13 @@ glyph nja_ml : U+0D1E {
 
 glyph nj_nja_ml {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen_thick;
+  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.1x) dir 180 pen kpen_thick;
+  node d = (b.pos.x, 0.1x) dir 180 pen kpen;
   node e = (left_bearing, 0.6x) dir up pen kpen_thin;
-  node f = (c.pos.x, 1.0x) dir right pen kpen_thick;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
   node g = (f.pos.x + 0.3x, 0.4x) dir down pen kpen_thin;
-  node h = (g.pos.x, 0.0x) dir down pen kpen_thick;
+  node h = (g.pos.x, 0.0x) dir down pen kpen;
 
   guide path = a.pos
       .. b.pos
@@ -1748,13 +1768,13 @@ glyph nj_nja_ml {
 
   # right loop (from tha), starting at the top of the pillar
   node i = (g.pos.x, g.pos.y) dir 90 pen kpen_thin;
-  node j = (i.pos.x + 0.3x, 0.9x) dir right pen kpen_thick;
+  node j = (i.pos.x + 0.3x, 0.9x) dir right pen kpen;
   node k = (i.pos.x + 0.7x, x / 2) dir down pen kpen_thin;
-  node l = (k.pos.x - 0.25x, 0.1x) dir left pen kpen_thick;
+  node l = (k.pos.x - 0.25x, 0.1x) dir left pen kpen;
   node m = (l.pos.x - 0.25x, 0.5x) dir 80 pen kpen_thin;
-  node n = (m.pos.x + 0.4x, 0.85x) dir 0 pen kpen_thick;
+  node n = (m.pos.x + 0.4x, 0.85x) dir 0 pen kpen;
   node o = (k.pos.x + 0.3x, 0.4x) dir down pen kpen_thin;
-  node q = (o.pos.x, 0) dir down pen kpen_thick;
+  node q = (o.pos.x, 0) dir down pen kpen;
 
   guide right_loop = i.pos
       .. j.pos
@@ -1785,13 +1805,13 @@ glyph nj_nja_ml {
 
   # second right loop, starting at the top of the previous pillar
   node r = (o.pos.x, o.pos.y) dir 90 pen kpen_thin;
-  node s = (r.pos.x + 0.3x, 1.0x) dir right pen kpen_thick;
+  node s = (r.pos.x + 0.3x, 1.0x) dir right pen kpen;
   node t = (r.pos.x + 0.7x, x / 2) dir down pen kpen_thin;
-  node u = (t.pos.x - 0.25x, 0.1x) dir left pen kpen_thick;
+  node u = (t.pos.x - 0.25x, 0.1x) dir left pen kpen;
   node v = (u.pos.x - 0.25x, 0.5x) dir 80 pen kpen_thin;
-  node w = (v.pos.x + 0.4x, 0.85x) dir 0 pen kpen_thick;
+  node w = (v.pos.x + 0.4x, 0.85x) dir 0 pen kpen;
   node y = (t.pos.x + 0.3x, 0.4x) dir down pen kpen_thin;
-  node z = (y.pos.x - 0.3x, -0.1x) dir 210 pen kpen_thick;
+  node z = (y.pos.x - 0.3x, -0.1x) dir 210 pen kpen;
 
   guide second_loop = r.pos
       .. s.pos
@@ -1824,15 +1844,15 @@ glyph nj_nja_ml {
 }
 
 glyph chillu_r_ml : U+0D7C {
-  node a = (left_bearing + 0.2x, -0.1x) dir 135 pen kpen_thick;
+  node a = (left_bearing + 0.2x, -0.1x) dir 135 pen kpen;
   node b = (left_bearing, 0.4x) dir 90 pen kpen_thin;
-  node c = (b.pos.x + 0.5x, 0.9x) dir right pen kpen_thick;
+  node c = (b.pos.x + 0.5x, 0.9x) dir right pen kpen;
   node d = (c.pos.x + 0.4x, 0.4x) dir 270 pen kpen_thin;
-  node e = (d.pos.x - 0.3x, 0.0x) dir -180 pen kpen_thick;
+  node e = (d.pos.x - 0.3x, 0.0x) dir -180 pen kpen;
   node f = (e.pos.x - 0.1x, 0.6x) dir 45 pen kpen_thin;
   node g = (f.pos.x + 0.3x, c.pos.y) dir 45 pen kpen_thin;
-  node h = (e.pos.x, asc) dir left pen kpen_thick;
-  node i = (b.pos.x, h.pos.y - 0.2x) dir 200 pen kpen_thick;
+  node h = (e.pos.x, asc) dir left pen kpen;
+  node i = (b.pos.x, h.pos.y - 0.2x) dir 200 pen kpen;
   guide right_arch = a.pos
       -- b.pos
       .. c.pos
@@ -1867,20 +1887,20 @@ glyph chillu_r_ml : U+0D7C {
 }
 
 glyph chillu_l_ml : U+0D7D {
-  node a = (left_bearing + 0.25x, -0.2x) dir 140 pen kpen_thick;
+  node a = (left_bearing + 0.25x, -0.2x) dir 140 pen kpen;
   node b = (left_bearing, 0.4x) dir up pen kpen_thin;
-  node c = (left_bearing + 0.5x, x) dir right pen kpen_thick;
+  node c = (left_bearing + 0.5x, x) dir right pen kpen;
   node d = (left_bearing + 1.0x, x / 2) dir down pen kpen_thin;
-  node e = (a.pos.x + 0.4x, 0) dir left pen kpen_thick;
+  node e = (a.pos.x + 0.4x, 0) dir left pen kpen;
   node f = (c.pos.x, 0.4x) dir 75 pen kpen_thin;
-  node g = (d.pos.x + 0.15x, 0.8x) dir 0 pen kpen_thick;
+  node g = (d.pos.x + 0.15x, 0.8x) dir 0 pen kpen;
   node h = (g.pos.x + 0.4x, g.pos.y / 2) dir down pen kpen_thin;
   # curl, as in chillu_r with its c, d mapped to g, h here
-  node i = (h.pos.x - 0.3x, 0.0x) dir -180 pen kpen_thick;
+  node i = (h.pos.x - 0.3x, 0.0x) dir -180 pen kpen;
   node j = (i.pos.x - 0.1x, 0.5x) dir 45 pen kpen_thin;
   node k = (j.pos.x + 0.3x, g.pos.y) dir 45 pen kpen_thin;
-  node l = (i.pos.x, asc) dir left pen kpen_thick;
-  node m = (l.pos.x - 0.3x, l.pos.y - 0.1x) dir 200 pen kpen_thick;
+  node l = (i.pos.x, asc) dir left pen kpen;
+  node m = (l.pos.x - 0.3x, l.pos.y - 0.1x) dir 200 pen kpen;
 
   guide skeleton = a.pos
       .. b.pos
@@ -1928,28 +1948,28 @@ glyph chillu_l_ml : U+0D7D {
 }
 
 glyph la_ml : U+0D32 {
-  node a = (0.2x, 0.5x) dir 15 pen kpen_thick;
-  node b = (a.pos.x + 0.4x, 0.7x) dir up pen kpen_thin;
-  node c = (a.pos.x + 0.2x, x) dir left pen kpen_thick;
-  node d = (0, x / 2) dir down pen kpen_thin;
-  node e = (x / 2, 0) dir right pen kpen_thick;
-  node f = (e.pos.x + 0.5x, x / 2) dir up pen kpen_thin;
-  node g = (e.pos.x + 0.3x, 1.1x) dir up pen kpen_thick;
+  node a = (0.2x, 0.5x) dir -15 pen kpen;
+  node b = (a.pos.x + 0.4x, 0.7x) dir up pen kpen;
+  node c = (a.pos.x + 0.2x, x) dir left pen kpen;
+  node d = (0, x / 2) dir down pen kpen;
+  node e = (x / 2, 0) dir right pen kpen;
+  node f = (e.pos.x + 0.5x, 0.6x) dir 90 pen kpen;
+  node g = (e.pos.x + 0.3x, 1.1x) dir 135 pen kpen;
+
   guide skeleton = a.pos .. b.pos .. c.pos .. d.pos .. e.pos .. f.pos .. g.pos;
   contour outline = a.right {a.dir}
       .. b.right {b.dir}
       .. c.right {c.dir}
       .. d.right {d.dir}
-      .. e.right {e.dir}
+      .. e.right
       .. f.right {f.dir}
-      .. g.right
-      -- g.left
-      .. f.left
-      .. e.left {e.dir + 180}
+      .. g.tipcap
+      .. f.left {f.dir + 180}
+      .. e.left
       .. d.left {d.dir + 180}
       .. c.left {c.dir + 180}
       .. b.left {b.dir + 180}
-      .. a.left
+      .. a.tailcap
       -- cycle;
   advance = f.pos.x + right_bearing;
 }
@@ -1957,11 +1977,11 @@ glyph la_ml : U+0D32 {
 # ള
 glyph lla_ml : U+0D33 {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.25x, 0.56x) dir right pen kpen_thick;
+  node b = (a.pos.x + 0.25x, 0.56x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.05x) dir 180 pen kpen_thick;
+  node d = (b.pos.x, 0.05x) dir 180 pen kpen;
   node e = (left_bearing, 0.55x) dir up pen kpen_thin;
-  node f = (c.pos.x, 1.0x) dir right pen kpen_thick;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
   node g = (f.pos.x + 0.4x, 0.66x) dir down pen kpen_thin;
   node h = (f.pos.x + 0.1x, 0.4x) dir 200 pen kpen_thin;
 
@@ -1992,10 +2012,10 @@ glyph lla_ml : U+0D33 {
       .. {a.dir + 180} a.right
       -- cycle;
 
-  node i = (h.pos.x, h.pos.y) dir 20 pen kpen_thick;
+  node i = (h.pos.x, h.pos.y) dir 20 pen kpen;
   node j = (g.pos.x + 0.05x, 0.2x) dir down pen kpen_thin;
-  node k = (b.pos.x, 0.75 * desc) dir 200 pen kpen_thick;
-  node l = (j.pos.x + right_bearing, k.pos.y) dir -10 pen kpen_thick;
+  node k = (b.pos.x, 0.75 * desc) dir 200 pen kpen;
+  node l = (j.pos.x + right_bearing, k.pos.y) dir -10 pen kpen;
 
   guide lower_arch = i.pos .. j.pos {down} .. k.pos -- l.pos;
 
@@ -2014,21 +2034,20 @@ glyph lla_ml : U+0D33 {
 }
 
 glyph Sha_ml : U+0D36 {
-  # left stem down, a narrow turn at the baseline, a diagonal up into a
-  # clockwise loop, ending in a curl inside the loop
-  node a = (left_bearing + 0.2x, x) dir 260 pen kpen_thick;
-  node b = (a.pos.x - 0.2x, 0.45x) dir 270 pen kpen_thin;
-  node c = (a.pos.x + 0.05x, -0.05x) dir 290 pen kpen_thick;
-  node d = (c.pos.x + 0.0x, 0.5x) dir 80 pen kpen_thin;
-  node e = (d.pos.x + 0.4x, 0.9x) dir right pen kpen_thick;
-  node f = (e.pos.x + 0.4x, 0.47x) dir down pen kpen_thin;
-  node g = (f.pos.x - 0.3x, 0.0x) dir left pen kpen_thick;
-  node h = (g.pos.x - 0.3x, 0.33x) dir up pen kpen_thin;
-  node i = (h.pos.x + 0.3x, 0.6x) dir -10 pen kpen_thick;
+  node a = (left_bearing + 0.2x, x) dir 210 pen kpen;
+  node b = (a.pos.x - 0.2x, 0.45x) dir 290 pen kpen;
+  node c_down = (a.pos.x + 0.15x, -0.0x) dir -10 pen kpen;
+  node c_up = c_down.pos dir 80 pen kpen;
+  node d = (c_down.pos.x + 0.0x, 0.5x) dir 80 pen kpen;
+  node e = (d.pos.x + 0.4x, 0.9x) dir right pen kpen;
+  node f = (e.pos.x + 0.4x, 0.47x) dir down pen kpen;
+  node g = (f.pos.x - 0.3x, 0.0x) dir left pen kpen;
+  node h = (g.pos.x - 0.3x, 0.25x) dir up pen kpen;
+  node i = (h.pos.x + 0.4x, 0.5x) dir -10 pen kpen;
 
   guide skeleton = a.pos
       .. b.pos
-      .. c.pos {corner}
+      .. c_down.pos {corner}
       .. d.pos
       .. e.pos
       .. f.pos
@@ -2038,21 +2057,19 @@ glyph Sha_ml : U+0D36 {
 
   contour outline = a.right {a.dir}
       .. b.right
-      .. c.right {c.dir}
-      -- c.left
+      .. jointcap(c_down, c_up)
       .. d.right {d.dir}
       .. e.right {e.dir}
       .. f.right
       .. g.right
       .. h.right {h.dir}
-      .. i.right
-      -- i.left
+      .. i.tipcap
       .. h.left {h.dir + 180}
       .. g.left {g.dir + 180}
       .. f.left
       .. e.left {e.dir + 180}
       .. d.left {d.dir + 180}
-      .. c.pos + (0, pen_height / 2) {corner}
+      .. c_down.pos + (0, pen_height / 2) {corner}
       .. b.left
       .. a.left
       -- cycle;
@@ -2061,19 +2078,18 @@ glyph Sha_ml : U+0D36 {
 }
 
 glyph ga_ml : U+0D17 {
-  # left stem down, a narrow turn at the baseline, a diagonal up into a
-  # clockwise loop, ending in a curl inside the loop
-  node a = (left_bearing + 0.2x, x) dir 260 pen kpen_thick;
-  node b = (a.pos.x - 0.2x, 0.45x) dir 270 pen kpen_thin;
-  node c = (a.pos.x + 0.05x, -0.05x) dir 290 pen kpen_thick;
-  node d = (c.pos.x + 0.2x, 0.5x) dir 70 pen kpen_thin;
-  node e = (d.pos.x + 0.4x, 0.9x) dir right pen kpen_thick;
-  node f = (e.pos.x + 0.3x, 0.47x) dir down pen kpen_thin;
-  node g = (f.pos.x - 0.4x, 0.0x) dir left pen kpen_thick;
+  node a = (left_bearing + 0.2x, x) dir 210 pen kpen;
+  node b = (a.pos.x - 0.2x, 0.45x) dir 290 pen kpen;
+  node c_down = (a.pos.x + 0.15x, -0.0x) dir -10 pen kpen;
+  node c_up = c_down.pos dir 80 pen kpen;
+  node d = (c_down.pos.x + 0.0x, 0.5x) dir 80 pen kpen;
+  node e = (d.pos.x + 0.4x, 0.9x) dir right pen kpen;
+  node f = (e.pos.x + 0.3x, 0.47x) dir down pen kpen;
+  node g = (f.pos.x - 0.4x, 0.0x) dir left pen kpen;
 
   guide skeleton = a.pos
       .. b.pos
-      .. c.pos {corner}
+      .. c_down.pos {corner}
       .. d.pos
       .. e.pos
       .. f.pos
@@ -2081,17 +2097,15 @@ glyph ga_ml : U+0D17 {
 
   contour outline = a.right {a.dir}
       .. b.right
-      .. c.right {c.dir}
-      -- c.left
+      .. jointcap(c_down, c_up)
       .. d.right {d.dir}
       .. e.right {e.dir}
       .. f.right
-      .. g.right
-      -- g.left
+      .. g.tipcap
       .. f.left
       .. e.left {e.dir + 180}
       .. d.left {d.dir + 180}
-      .. c.pos + (0, pen_height / 2) {corner}
+      .. c_down.pos + (0, pen_height / 2) {corner}
       .. b.left
       .. a.left
       -- cycle;
@@ -2100,82 +2114,93 @@ glyph ga_ml : U+0D17 {
 }
 
 glyph ta_ml : U+0D1F {
-  node a = (0.8x, 0.90x) dir 154 pen kpen_thick;
-  node b = (0.09x, 0.80x) dir 225 pen kpen_thin;
+  node a = (0.9x, 0.85x) dir 135 pen kpen;
+  node b_top = (left_bearing + x / 4, 0.95x) dir left pen kpen;
+  node b = (left_bearing, 0.55x) dir -90 pen kpen;
+  node c = b.pos dir 10 pen kpen;
+  node k = (b.pos.x + x / 3, b.pos.y + 0.0x) dir right pen kpen;
+  node d = (0.9x, 0.25x) dir -90 pen kpen;
+  node e = (d.pos.x - 0.58x, 0.0x) dir 160 pen kpen;
+  node f = (left_bearing, 0.20x) dir 120 pen kpen;
 
-  node c = (b.pos.x, 0.81x) dir -45 pen kpen_thick;
-  node d = (0.8x, 0.3x) dir 270 pen kpen_thin;
-  node f = (0, 0.3x) dir 132 pen kpen_thick;
-
-  guide skeleton = a.pos .. b.pos;
-
+  guide skeleton = a.pos
+      .. b_top.pos
+      .. {down} b.pos {corner}
+      .. k.pos
+      .. {d.dir} d.pos
+      .. e.pos
+      .. {f.dir} f.pos;
   contour outline_top = a.right {a.dir}
-      .. c.left {b.dir}
-      -- b.left {b.dir + 180}
-      .. a.left {a.dir}
-      -- cycle;
-  contour outline_bottom = c.right {c.dir}
-      .. d.pos + (-10, 0) {-35}
-      .. d.pos + (-10, 0) {-125}
-      .. {f.dir} f.right
-      -- f.left {f.dir + 180}
-      .. d.left {d.dir + 180}
-      .. {c.dir + 180} c.left
-      -- cycle;
+      .. b_top.right
+      .. jointcap(b, c)
+      #      .. k.right
+      .. d.right {d.dir}
+      .. e.right
+      #     .. {-90} inner_bottom {-90}
+      .. f.tipcap
+      .. e.left {e.dir + 180}
+      .. d.left
+      .. k.left
+      .. {corner} b.pos + (pen_height / 4, 0) {80}
+      .. a.tailcap
+      .. cycle;
 
   advance = a.left.x + right_bearing;
 }
 
 glyph ma_ml : U+0D2E {
-  node a = (left_bearing + x / 4, 0.4x) dir 120 pen kpen_thick;
-  node b = (a.pos.x - x / 6, 0.6x) dir 90 pen kpen_thin;
-  node c = (b.pos.x + x / 4, 0.90x) dir right pen kpen_thick;
-  node d = (c.pos.x + x / 3, 0.5x) dir down pen kpen_thin;
-  node e = (left_bearing, 0) dir left pen kpen_thick;
-  node f = (e.pos.x + 0.7x, e.pos.y) dir left pen kpen_thick;
-  node g = d.pos dir 90 pen kpen_thin;
+  node a = (left_bearing + x / 4, 0.40x) dir 140 pen kpen;
+  node b = (a.pos.x - x / 6, 0.7x) dir 90 pen kpen_thin;
+  node c = (b.pos.x + x / 4, 0.99x) dir right pen kpen;
+  node d = (c.pos.x + x / 4, 0.6x) dir down pen kpen;
 
+  e = (left_bearing, 0);
+  node e_down = e dir 200 pen kpen;
+  node e_right = e dir 10 pen kpen;
+  f = (e.x + 0.75x, e.y);
+  node f_right = (f.x, e.y) dir -10 pen kpen;
+  node f_up = (f.x, e.y) dir 100 pen kpen;
+  node g = (f.x * 0.90, 0.5x) dir 60 pen kpen;
   guide path = a.pos
       .. b.pos
       .. c.pos
       .. d.pos
-      .. e.pos
-      -- f.pos {110}
+      .. e_down.pos
+      -- f_up.pos {100}
       .. g.pos;
-  contour outline = a.left
-      .. b.left {b.dir}
-      .. c.left
-      .. d.left {d.dir}
-      .. e.pos + (pen_height / 2, 0)
-      -- e.pos {30}
-      .. {-30} f.pos + (pen_height / 8, 0)
-      -- f.pos - (pen_height / 9, 0)
-      # .. g.left {g.dir}
-      .. {80} g.left
-      -- g.right
-      .. {-60} f.left + (pen_height / 2, 0) {160}
-      .. {200} e.left
-      -- e.right
-      .. d.right {d.dir + 180}
+  inner1 = intersection(g.right .. f_up.left, f_right.left .. e_right.left);
+  inner2 = intersection(d.right .. e, e_right.left .. f_right.left);
+  contour outline = a.right {a.dir}
+      .. b.right {b.dir}
       .. c.right
-      .. b.right {b.dir + 180}
-      .. a.right
-      -- cycle;
-  advance = f.right.x + right_bearing;
+      .. d.right {d.dir}
+      .. jointcap(e_down, e_right)
+      .. jointcap(f_right, f_up)
+      .. g.right
+      .. g.tip
+      .. g.left
+      .. {corner} inner1 {170}
+      .. inner2 {corner}
+      -- e
+      .. d.left {d.dir + 180}
+      .. c.left
+      .. b.left {b.dir + 180}
+      .. a.tailcap
+      .. cycle;
+  advance = f.x + right_bearing;
 }
 
 glyph ya_ml : U+0D2F {
-  node a = (0.5x, 0.4x) dir up pen kpen_thin;
-  node b = (a.pos.x + 0.2x, 0.7x) dir right pen kpen_thick;
-  node c = (b.pos.x + 0.2x, a.pos.y) dir down pen kpen_thin;
-  node d = (a.pos.x, 0) dir left pen kpen_thick;
-  node e = (0, x / 2) dir up pen kpen_thin;
-  node f = (e.pos.x + 0.3x, x) dir right pen kpen_thick;
-  node g1 = (f.pos.x + 0.3x, 0.6x) dir -80 pen kpen_thin;
-  node g2 = (g1.pos.x + 0.05x, 0.3x) dir -80 pen kpen_thin;
-  node h = (g2.pos.x + 0.3x, 0.0x) dir right pen kpen_thick;
-  node i = (h.pos.x + 0.3x, 0.4x) dir up pen kpen_thin;
-  node j = (b.pos.x, 1.0x) dir 190 pen kpen_thick;
+  node a = (left_bearing + 0.4x, 0.66x) dir up pen kpen;
+  node b = (a.pos.x + 0.3x, 1.0x) dir right pen kpen;
+  node c = (b.pos.x + 0.3x, 0.5x) dir down pen kpen;
+  node d = (a.pos.x, 0) dir left pen kpen;
+  node e = (left_bearing, 0.33x) dir up pen kpen;
+  node f = (e.pos.x + 0.3x, 0.66x) dir right pen kpen;
+  node g = (f.pos.x + 0.4x, 0.3x) dir -66 pen kpen_thin;
+  node h = (g.pos.x + 0.4x, 0.0x) dir right pen kpen;
+  node i = (h.pos.x + 0.2x, 0.5x) dir 100 pen kpen_thin;
+  node j = (i.pos.x, 1.0x) dir 60 pen kpen;
 
   guide skeleton = a.pos {up}
       .. b.pos
@@ -2183,97 +2208,86 @@ glyph ya_ml : U+0D2F {
       .. d.pos
       .. e.pos
       .. f.pos
-      .. g1.pos
-      .. g2.pos
+      .. g.pos
       .. h.pos
       .. i.pos
       .. j.pos;
 
   contour outline = a.right {a.dir}
-      .. b.right {b.dir}
-      .. c.right {c.dir}
-      .. d.right {d.dir}
-      .. e.right {e.dir}
+      .. b.right
+      .. c.right
+      .. d.right
+      .. e.right
       .. {f.dir} f.right
-      .. {g1.dir} g1.right
-      .. {g2.dir} g2.right
+      .. g.right
       .. h.right {h.dir}
       .. i.right {i.dir}
-      .. j.right {j.dir}
-      -- j.left {j.dir + 180}
+      .. j.right
+      .. j.tip
+      .. j.left
       .. i.left {i.dir + 180}
-      .. h.left {h.dir + 180}
-      .. g2.left {g2.dir + 180}
-      .. g1.left {g1.dir + 180}
+      .. h.left
+      .. g.left
       .. f.left {f.dir + 180}
-      .. e.left {e.dir + 180}
-      .. d.left {d.dir + 180}
-      .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.tailcap
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. a.left
       -- cycle;
 
   advance = i.left.x + right_bearing;
 }
 
 glyph sa_ml : U+0D38 {
-  node a = (left_bearing + 0.33x, -0.1x) dir 160 pen kpen_thick;
-  node b = (left_bearing, 0.5x) dir up pen kpen_thin;
-  node c = (b.pos.x + 0.3x, x) dir right pen kpen_thick;
-  node d = (c.pos.x + 0.3x, x / 2) dir down pen kpen_thin;
-  node e = (d.pos.x, 0x) dir 270 pen kpen_thick;
+  node a = (left_bearing + 0.33x, -0.0x) dir 160 pen kpen;
+  node b = (left_bearing, 0.6x) dir up pen kpen;
+  node c = (b.pos.x + 0.3x, x) dir right pen kpen;
+  node d = (c.pos.x + 0.3x, pillar_bottom + 0.1x) dir down pen kpen;
+  node e = (d.pos.x, pillar_bottom) dir 270 pen kpen;
 
   guide left_arch = a.pos .. b.pos .. c.pos .. d.pos .. e.pos;
 
   contour left_arch_outline = a.right {a.dir}
-      .. b.right {b.dir}
-      .. c.right {c.dir}
-      .. d.right {d.dir}
+      .. b.right
+      .. c.right
+      .. d.right
       .. e.right
       -- e.left
-      .. d.left {d.dir + 180}
-      .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.left
-      -- cycle;
+      .. d.left
+      .. c.left
+      .. b.left
+      .. a.tailcap
+      .. cycle;
 
   # second arch
-  node f = (e.pos.x, e.pos.y) dir 90 pen kpen_thick;
-  node g = (f.pos.x, d.pos.y - 0.1x) dir 90 pen kpen_thin;
-  node h = (g.pos.x + 0.3x, 0.8x) dir right pen kpen_thick;
-  node i = (h.pos.x + 0.2x, 0.5x) dir 250 pen kpen_thin;
-  node j = (i.pos.x - 0.2x, 0.2x) dir -120 pen kpen_thin;
-  node k = (j.pos.x + 0.2x, 0.0x) dir 0 pen kpen_thick;
-  node l = (k.pos.x + 0.35x, 0.5x) dir 90 pen kpen_thin;
-  node m = (i.pos.x, 1.2x) dir left pen kpen_thick;
-  node n = (m.pos.x - 0.2x, m.pos.y + 0.1x) dir 140 pen kpen_thick;
+  node f = (e.pos.x + pen_width / 2, e.pos.y) dir 90 pen kpen;
+  node g = (f.pos.x, d.pos.y) dir 90 pen kpen_thin;
+  node h = (g.pos.x + 0.3x, 0.8x) dir 0 pen kpen;
+  node i = (h.pos.x + 0.2x, 0.4x) dir 260 pen kpen_thin;
+  node k = (i.pos.x + 0.1x, 0.1x) dir 0 pen kpen;
+  node l = (k.pos.x + 0.30x, 0.5x) dir 90 pen kpen_thin;
+  node m = (k.pos.x, 1.1x) dir 135 pen kpen;
   guide right_arch = f.pos {up}
       .. g.pos
       .. h.pos
       .. {250} i.pos
-      .. {-120} j.pos
       .. {right} k.pos
       .. l.pos
-      .. m.pos
-      .. n.pos;
+      .. m.pos;
 
   contour right_arch_outline = f.right
-      .. g.right {g.dir}
-      .. h.right {h.dir}
+      .. g.right
+      .. h.right
       .. i.right {i.dir}
-      .. j.right {j.dir}
       .. k.right
       .. l.right {l.dir}
-      #      .. m.right
-      .. n.right
-      -- n.left
-      #     .. m.left
-      .. l.left {l.dir + 180}
+      .. m.tipcap
+      .. l.left
       .. k.left
-      .. j.left {j.dir + 180}
       .. i.left {i.dir + 180}
       .. h.left
-      .. g.left {g.dir + 180}
+      .. g.left
       .. f.left
       -- cycle;
 
@@ -2282,193 +2296,178 @@ glyph sa_ml : U+0D38 {
 
 # സ്സ
 glyph s_sa {
-  node a = (left_bearing + 0.23x, 0.1x) dir 140 pen kpen_thick;
-  node b = (left_bearing, 0.6x) dir up pen kpen_thin;
-  node c = (b.pos.x + 0.3x, x) dir right pen kpen_thick;
-  node d = (c.pos.x + 0.3x, 0.6x) dir down pen kpen_thin;
-  node e = (d.pos.x, 0.1x) dir 270 pen kpen_mid;
+  node a = (left_bearing + 0.33x, -0.0x) dir 160 pen kpen;
+  node b = (left_bearing, 0.6x) dir up pen kpen;
+  node c = (b.pos.x + 0.3x, x) dir right pen kpen;
+  node d = (c.pos.x + 0.3x, pillar_bottom + 0.1x) dir down pen kpen;
+  node e = (d.pos.x, pillar_bottom) dir 270 pen kpen;
 
   guide left_arch = a.pos .. b.pos .. c.pos .. d.pos .. e.pos;
 
   contour left_arch_outline = a.right {a.dir}
-      .. b.right {b.dir}
-      .. c.right {c.dir}
-      .. d.right {d.dir}
+      .. b.right
+      .. c.right
+      .. d.right
       .. e.right
       -- e.left
-      .. d.left {d.dir + 180}
-      .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.left
-      -- cycle;
+      .. d.left
+      .. c.left
+      .. b.left
+      .. a.tailcap
+      .. cycle;
 
   # second arch
-  node f = (e.pos.x, e.pos.y) dir 90 pen kpen_thick;
-  node g = (f.pos.x, d.pos.y - 0.1x) dir 90 pen kpen_thin;
-  node h = (g.pos.x + 0.3x, 0.9x) dir right pen kpen_thick;
-  node i = (h.pos.x + 0.15x, 0.6x) dir 250 pen kpen_thin;
-  node j = (i.pos.x - 0.15x, 0.4x) dir -120 pen kpen_thin;
-  node k = (j.pos.x + 0.2x, 0.1x) dir 0 pen kpen_thick;
-  node l = (k.pos.x + 0.35x, 0.5x) dir 90 pen kpen_thin;
-  node m = (i.pos.x, 1.2x) dir left pen kpen_thick;
-  node n = (m.pos.x - 0.2x, m.pos.y + 0.1x) dir 140 pen kpen_thick;
-  guide right_arch = f.pos
+  node f = (e.pos.x + pen_width / 2, e.pos.y) dir 90 pen kpen;
+  node g = (f.pos.x, d.pos.y) dir 90 pen kpen;
+  node h = (g.pos.x + 0.3x, 0.8x) dir 0 pen kpen;
+  node i = (h.pos.x + 0.2x, 0.4x) dir 270 pen kpen;
+  node k = (i.pos.x + 0.1x, 0.1x) dir 0 pen kpen;
+  node l = (k.pos.x + 0.30x, 0.5x) dir 90 pen kpen;
+  node m = (k.pos.x, 1.1x) dir 135 pen kpen;
+  guide right_arch = f.pos {up}
       .. g.pos
       .. h.pos
       .. {250} i.pos
-      .. {-120} j.pos
       .. {right} k.pos
       .. l.pos
-      .. m.pos
-      .. n.pos;
+      .. m.pos;
 
   contour right_arch_outline = f.right
-      .. g.right {g.dir}
-      .. h.right {h.dir}
+      .. g.right
+      .. h.right
       .. i.right {i.dir}
-      .. j.right {j.dir}
       .. k.right
       .. l.right {l.dir}
-      #      .. m.right
-      .. n.right
-      -- n.left
-      #     .. m.left
-      .. l.left {l.dir + 180}
+      .. m.tipcap
+      .. l.left
       .. k.left
-      .. j.left {j.dir + 180}
       .. i.left {i.dir + 180}
       .. h.left
-      .. g.left {g.dir + 180}
+      .. g.left
       .. f.left
       -- cycle;
   # bottom sa
 
-  node p = (b.pos.x, desc) dir 90 pen kpen_thin;
-  node q = (p.pos.x + 0.3x, -0.0x) dir 0 pen kpen_thick;
-  node r = (q.pos.x + 0.3x, p.pos.y) dir down pen kpen_thin;
-  node s = (r.pos.x + 0.3x, q.pos.y - 0.10x) dir right pen kpen_thick;
-  node t = (s.pos.x + 0.3x, p.pos.y + 0.1x) dir right pen kpen_thick;
-  node u = l.pos dir 90 pen kpen_thin;
+  node p = (b.pos.x, desc) dir 90 pen kpen;
+  node q = (p.pos.x + 0.3x, -0.0x) dir 0 pen kpen;
+  node r = (q.pos.x + 0.3x, p.pos.y) dir down pen kpen;
+  node r_up = (q.pos.x + 0.3x, p.pos.y) dir up pen kpen;
+  node s = (r.pos.x + 0.3x, q.pos.y - 0.0x) dir 0 pen kpen;
+  node t = (s.pos.x + 0.3x, p.pos.y + 0.1x) dir 0 pen kpen;
+  node u = l.pos dir 90 pen kpen;
   guide bottom_sa = p.pos
       .. q.pos
       .. {down} r.pos {up}
       .. s.pos {right}
       .. {right} t.pos
       .. u.pos;
-  contour bottom_sa_outline = p.left {p.dir}
-      .. {q.dir} q.left
-      .. {r.dir} r.pos {corner}
-      .. s.left {s.dir}
-      .. t.left {t.dir}
-      .. u.left
-      -- u.right
-      .. t.right {t.dir + 180}
-      .. s.right {s.dir + 180}
-      .. r.left
-      -- r.right {corner}
-      .. q.right {q.dir + 180}
-      .. p.right
+  contour bottom_sa_outline_left = p.right {p.dir}
+      .. {q.dir} q.right
+      .. {r.dir} r.right
+      -- r.left
+      .. q.left
+      .. p.left
+      -- cycle;
+  contour bottom_sa_outline_right = r_up.right {r_up.dir}
+      .. s.right {s.dir}
+      .. t.right {t.dir}
+      .. u.right
+      -- u.left
+      .. t.left {t.dir + 180}
+      .. s.left {s.dir + 180}
+      .. {r_up.dir + 180} r_up.left
       -- cycle;
   advance = l.left.x + right_bearing;
 }
 
 # സ്റ്റ
 glyph s_tta {
-  node a = (left_bearing + 0.23x, 0.0x) dir 140 pen kpen_thick;
-  node b = (left_bearing, 0.6x) dir up pen kpen_thin;
-  node c = (b.pos.x + 0.3x, x) dir right pen kpen_thick;
-  node d = (c.pos.x + 0.3x, 0.6x) dir down pen kpen_thin;
-  node e = (d.pos.x, 0.1x) dir 270 pen kpen_mid;
+  node a = (left_bearing + 0.33x, -0.0x) dir 160 pen kpen;
+  node b = (left_bearing, 0.6x) dir up pen kpen;
+  node c = (b.pos.x + 0.3x, x) dir right pen kpen;
+  node d = (c.pos.x + 0.3x, pillar_bottom + 0.1x) dir down pen kpen;
+  node e = (d.pos.x, pillar_bottom) dir 270 pen kpen;
 
   guide left_arch = a.pos .. b.pos .. c.pos .. d.pos .. e.pos;
 
   contour left_arch_outline = a.right {a.dir}
-      .. b.right {b.dir}
-      .. c.right {c.dir}
-      .. d.right {d.dir}
+      .. b.right
+      .. c.right
+      .. d.right
       .. e.right
       -- e.left
-      .. d.left {d.dir + 180}
-      .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.left
-      -- cycle;
+      .. d.left
+      .. c.left
+      .. b.left
+      .. a.tailcap
+      .. cycle;
 
   # second arch
-  node f = (e.pos.x, e.pos.y) dir 90 pen kpen_thick;
-  node g = (f.pos.x, d.pos.y - 0.1x) dir 90 pen kpen_thin;
-  node h = (g.pos.x + 0.3x, 0.9x) dir right pen kpen_thick;
-  node i = (h.pos.x + 0.15x, 0.6x) dir 250 pen kpen_thin;
-  node j = (i.pos.x - 0.15x, 0.4x) dir -120 pen kpen_thin;
-  node k = (j.pos.x + 0.2x, 0.1x) dir 0 pen kpen_thick;
-  node l = (k.pos.x + 0.35x, 0.5x) dir 90 pen kpen_thin;
-  node m = (i.pos.x, 1.2x) dir left pen kpen_thick;
-  node n = (m.pos.x - 0.2x, m.pos.y + 0.1x) dir 140 pen kpen_thick;
-  guide right_arch = f.pos
+  node f = (e.pos.x + pen_width / 2, e.pos.y) dir 90 pen kpen;
+  node g = (f.pos.x, d.pos.y) dir 90 pen kpen;
+  node h = (g.pos.x + 0.3x, 0.8x) dir 0 pen kpen;
+  node i = (h.pos.x + 0.2x, 0.4x) dir 270 pen kpen;
+  node k = (i.pos.x + 0.1x, 0.1x) dir 0 pen kpen;
+  node l = (k.pos.x + 0.30x, 0.5x) dir 90 pen kpen;
+  node m = (k.pos.x, 1.1x) dir 135 pen kpen;
+  guide right_arch = f.pos {up}
       .. g.pos
       .. h.pos
       .. {250} i.pos
-      .. {-120} j.pos
       .. {right} k.pos
       .. l.pos
-      .. m.pos
-      .. n.pos;
+      .. m.pos;
 
   contour right_arch_outline = f.right
-      .. g.right {g.dir}
-      .. h.right {h.dir}
+      .. g.right
+      .. h.right
       .. i.right {i.dir}
-      .. j.right {j.dir}
       .. k.right
       .. l.right {l.dir}
-      #      .. m.right
-      .. n.right
-      -- n.left
-      #     .. m.left
-      .. l.left {l.dir + 180}
+      .. m.tipcap
+      .. l.left
       .. k.left
-      .. j.left {j.dir + 180}
       .. i.left {i.dir + 180}
       .. h.left
-      .. g.left {g.dir + 180}
+      .. g.left
       .. f.left
       -- cycle;
-  # bottom sa
+  # bottom tta
 
-  node p = (c.pos.x, desc) dir 90 pen kpen_thin;
-  node q = (p.pos.x + 0.3x, -0.1x) dir 0 pen kpen_thick;
-  node r = (q.pos.x + 0.3x, p.pos.y) dir down pen kpen_thin;
-  node s = (r.pos.x + 0.3x, q.pos.y) dir right pen kpen_thick;
-  node t = (s.pos.x + 0.3x, p.pos.y) dir down pen kpen_thin;
+  node p = (c.pos.x, desc) dir 90 pen kpen;
+  node q = (p.pos.x + 0.3x, -0.1x) dir 0 pen kpen;
+  node r = (q.pos.x + 0.3x, p.pos.y) dir down pen kpen;
+  node s = (r.pos.x + 0.3x, q.pos.y) dir right pen kpen;
+  node t = (s.pos.x + 0.3x, p.pos.y) dir down pen kpen;
   guide bottom_sa = p.pos
       .. q.pos
       .. {down} r.pos {up}
       .. s.pos {right}
       .. {down} t.pos;
-  contour bottom_sa_outline = p.left {p.dir}
-      .. {q.dir} q.left
+  contour bottom_sa_outline = p.right {p.dir}
+      .. {q.dir} q.right
       .. {r.dir} r.pos {corner}
-      .. s.left {s.dir}
-      .. t.left
-      -- t.right
-      .. s.right {s.dir + 180}
-      .. r.left
-      -- r.right {corner}
-      .. q.right {q.dir + 180}
-      .. p.right
+      .. s.right {s.dir}
+      .. t.right
+      -- t.left
+      .. s.left {s.dir + 180}
+      .. r.right
+      -- r.left {corner}
+      .. q.left {q.dir + 180}
+      .. p.left
       -- cycle;
   advance = l.left.x + right_bearing;
 }
 
 glyph e_sign_ml : U+0D46 {
-  node a = (left_bearing, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.3x, 0.5x) dir right pen kpen_thick;
-  node c = (b.pos.x + 0.2x, 0.25x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.0x) dir 180 pen kpen_thick;
-  node e = (a.pos.x, 0.5x) dir up pen kpen_thin;
-  node f = (c.pos.x, 0.9x) dir right pen kpen_thick;
-  node g = (f.pos.x + 0.3x, 0.5x) dir down pen kpen_thin;
-  node h = (g.pos.x - 0.2x, 0.0x) dir left pen kpen_thick;
+  node a = (left_bearing + 0.1x, 0.2x) dir 90 pen kpen;
+  node b = (a.pos.x + 0.3x, 0.5x) dir right pen kpen;
+  node c = (b.pos.x + 0.2x, 0.25x) dir 270 pen kpen;
+  node d = (b.pos.x, 0.0x) dir 180 pen kpen;
+  node e = (left_bearing, 0.5x) dir up pen kpen;
+  node f = (c.pos.x, 0.9x) dir right pen kpen;
+  node g = (f.pos.x + 0.3x, 0.5x) dir down pen kpen;
+  node h = (g.pos.x - 0.2x, 0.0x) dir 215 pen kpen;
   guide path = a.pos
       .. b.pos
       .. c.pos
@@ -2478,45 +2477,43 @@ glyph e_sign_ml : U+0D46 {
       .. g.pos
       .. h.pos;
 
-  contour outline = a.left
-      .. b.left
-      .. c.left
-      .. d.left
-      .. e.left
-      .. f.left
-      .. g.left
-      .. h.left
-      -- h.right
-      .. g.right
-      .. f.right
-      .. e.right
-      .. d.right
-      .. c.right
+  contour outline = a.right
       .. b.right
-      .. a.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right
+      .. h.tipcap
+      .. g.left
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. a.left
       -- cycle;
   advance = g.left.x + right_bearing;
 }
 
 glyph E_sign : U+0D47 {
-  node a = (left_bearing + 0.1x, 0.7x) dir 0 pen kpen_thin;
-  node b = (left_bearing + 0.5x, 1.2x) dir 180 pen kpen_thick;
-  node c = (left_bearing, b.pos.y / 2) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.0x) dir 0 pen kpen_thick;
-  node e = (a.pos.x, 0.5x) dir 180 pen kpen_thin;
+  node a = (left_bearing + 0.1x, 0.5x) dir -30 pen kpen;
+  node b = (a.pos.x + 0.6x, 0.7x) dir 90 pen kpen;
+  node c = (a.pos.x + 0.4x, 0.9x) dir 190 pen kpen;
+  node d = (left_bearing, b.pos.y / 2) dir 270 pen kpen;
+  node e = (b.pos.x, 0.1x) dir 30 pen kpen;
   guide path = a.pos .. b.pos .. c.pos .. d.pos .. e.pos;
   contour outline = a.right {a.dir}
-      .. b.right {b.dir}
-      .. c.right {c.dir}
-      .. d.right {d.dir}
+      .. b.right
+      .. c.right
+      .. d.right
       .. e.tipcap
-      .. d.left {d.dir + 180}
-      .. c.left {c.dir + 180}
+      .. d.left
+      .. c.left
       .. b.left {b.dir + 180}
       .. {a.dir + 180} a.left
       -- cycle;
-
-  advance = directionpoint(d.right {d.dir} .. {e.dir} c.right, 90).x + right_bearing;
+  advance = b.left.x + right_bearing;
 }
 
 # ൗ
@@ -2531,75 +2528,64 @@ glyph au_sign_ml : U+0D57 {
 
 # ൬
 glyph six_ml : U+0D6C {
-  node a = (left_bearing + 0.33x, 0.0x) dir 160 pen kpen_thick;
-  node b = (left_bearing, 0.5x) dir up pen kpen_thin;
-  node c = (left_bearing + 0.4x, x) dir right pen kpen_thick;
-  node d = (c.pos.x + 0.3x, x / 2) dir down pen kpen_thin;
-  node e = (d.pos.x, 0x) dir 270 pen kpen_thick;
+  node a = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
+  node b = (a.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
+  node c = (b.pos.x + 0.4x, 0.78x) dir -20 pen kpen;
+  node d = (c.pos.x + x / 4, pillar_bottom) dir down pen kpen;
 
-  guide left_arch = a.pos .. b.pos .. c.pos .. d.pos .. e.pos;
-
-  contour left_arch_outline = a.right {a.dir}
-      .. b.right {b.dir}
+  guide bottom_loop_path = a.pos .. b.pos .. c.pos .. {down} d.pos;
+  contour bottom_loop_outline = a.right {a.dir}
+      .. b.right
       .. c.right {c.dir}
       .. d.right {d.dir}
-      .. e.right
-      -- e.left
-      .. d.left {d.dir + 180}
-      .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
-      .. a.left
+      -- d.left {d.dir + 180}
+      .. c.left
+      .. b.left
+      .. a.tailcap
       -- cycle;
 
   # middle arch starts at the top of the previous pillar
   node f = (d.pos.x, d.pos.y) dir 90 pen kpen_thin;
-  node h = (f.pos.x + 0.25x, 0.8x) dir right pen kpen_thick;
+  node h = (f.pos.x + 0.25x, 0.7x) dir right pen kpen;
   node i = (h.pos.x + 0.25x, f.pos.y) dir down pen kpen_thin;
-  node j = (i.pos.x, 0x) dir 270 pen kpen_thick;
 
-  guide middle_arch = f.pos {up} .. h.pos .. i.pos .. j.pos;
+  guide middle_arch = f.pos {up} .. h.pos .. i.pos;
 
   contour middle_arch_outline = f.right {f.dir}
       .. h.right {h.dir}
-      .. i.right {i.dir}
-      .. j.right
-      -- j.left
-      .. i.left {i.dir + 180}
+      .. i.right
+      -- i.left
       .. h.left {h.dir + 180}
       .. f.left
       -- cycle;
 
   # right arch starts at the top of the middle arch's right pillar
-  node k = (i.pos.x, i.pos.y) dir 90 pen kpen_thin;
-  node m = (k.pos.x + 2u, 0.9x) dir right pen kpen_thick;
-  node n = (m.pos.x + 2u, 0.25x) dir 260 pen kpen_thin;
-  node o = (k.pos.x, -0.25x) dir left pen kpen_thick;
-
-  guide right_arch = k.pos {up} .. m.pos .. {270} n.pos .. {180} o.pos;
-
-  contour right_arch_outline = k.right {k.dir}
-      .. m.right {m.dir}
+  node m = i.left dir up pen kpen;
+  node n = (m.pos.x + 0.4x, 0.8x) dir right pen kpen;
+  node o = (n.pos.x + 0.3x, 0.40x) dir -90 pen kpen_thin;
+  node p = (m.pos.x, -0.2x) dir 180 pen kpen;
+  guide second_arch_path = m.pos .. n.pos {right} .. o.pos .. p.pos;
+  contour second_arch_outline = m.right {m.dir}
       .. n.right {n.dir}
-      .. {o.dir} o.right
-      -- o.left {o.dir + 180}
+      .. o.right {o.dir}
+      .. p.tipcap
       .. o.left {o.dir + 180}
       .. n.left {n.dir + 180}
       .. m.left
-      .. k.left
       -- cycle;
 
-  advance = n.left.x + right_bearing;
+  advance = o.left.x + right_bearing;
 }
 
 glyph seven_ml : U+0D6D {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen_thick;
+  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.1x) dir 180 pen kpen_thick;
+  node d = (b.pos.x, 0.1x) dir 180 pen kpen;
   node e = (left_bearing, 0.6x) dir up pen kpen_thin;
-  node f = (c.pos.x, 1.0x) dir right pen kpen_thick;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
   node g = (f.pos.x + 0.3x, 0.4x) dir down pen kpen_thin;
-  node h = (a.pos.x, desc) dir left pen kpen_thick;
+  node h = (a.pos.x, desc) dir left pen kpen;
 
   guide path = a.pos
       .. b.pos
@@ -2632,13 +2618,13 @@ glyph seven_ml : U+0D6D {
 
 glyph mukaal : U+0D75 {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen_thick;
+  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.1x) dir 180 pen kpen_thick;
+  node d = (b.pos.x, 0.1x) dir 180 pen kpen;
   node e = (left_bearing, 0.6x) dir up pen kpen_thin;
-  node f = (c.pos.x, 1.0x) dir right pen kpen_thick;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
   node g = (f.pos.x + 0.3x, 0.4x) dir down pen kpen_thin;
-  node h = (g.pos.x, 0.0x) dir down pen kpen_thick;
+  node h = (g.pos.x, 0.0x) dir down pen kpen;
 
   guide path = a.pos
       .. b.pos
@@ -2670,13 +2656,13 @@ glyph mukaal : U+0D75 {
   # middle arch starts at the top of the previous pillar
   # chillu tail (from chillu_n), starting at the top of the pillar
   node n = (g.pos.x, g.pos.y) dir 90 pen kpen_thin;
-  node p = (n.pos.x + 2u, 0.9x) dir right pen kpen_thick;
+  node p = (n.pos.x + 2u, 0.9x) dir right pen kpen;
   node q = (p.pos.x + 2u, 0.4x) dir 270 pen kpen_thin;
-  node r = (q.pos.x - 0.3x, 0.0x) dir -180 pen kpen_thick;
+  node r = (q.pos.x - 0.3x, 0.0x) dir -180 pen kpen;
   node s = (r.pos.x - 0.1x, 0.6x) dir 45 pen kpen_thin;
   node t = (s.pos.x + 0.3x, p.pos.y) dir 45 pen kpen_thin;
-  node v = (r.pos.x, asc) dir left pen kpen_thick;
-  node w = (n.pos.x, v.pos.y - 0.1x) dir 180 pen kpen_thick;
+  node v = (r.pos.x, asc) dir left pen kpen;
+  node w = (n.pos.x, v.pos.y - 0.1x) dir 180 pen kpen;
 
   guide tail = n.pos
       .. p.pos
@@ -2710,10 +2696,10 @@ glyph mukaal : U+0D75 {
 
 # Ya sign = ് + യ
 glyph ya_sign {
-  node a = (-x / 2, desc) dir right pen kpen_thick;
-  node b = (a.pos.x + x / 3, a.pos.y) dir 45 pen kpen_thick;
+  node a = (-x / 2, desc) dir right pen kpen;
+  node b = (a.pos.x + x / 3, a.pos.y) dir 45 pen kpen;
   node c = (b.pos.x + x / 6, 0) dir 110 pen kpen_thin;
-  node d = (c.pos.x, x) dir 70 pen kpen_thick;
+  node d = (c.pos.x, x) dir 70 pen kpen;
   guide path = a.pos .. b.pos .. c.pos .. d.pos;
   contour outline = a.left
       .. b.left
@@ -2729,15 +2715,15 @@ glyph ya_sign {
 }
 
 glyph zha_ml : U+0D34 {
-  node a = (left_bearing, x) dir 245 pen kpen_thick;
+  node a = (left_bearing, x) dir 245 pen kpen;
   node b = (a.pos.x + 0.15x, 0.35x) dir -90 pen kpen_thin;
 
-  node b2 = b.right dir 20 pen kpen_thick;
+  node b2 = b.right dir 20 pen kpen;
   node c = (b.pos.x + 0.5x, 0.66x) dir 90 pen kpen_thin;
-  node d = (c.pos.x - 0.2x, 0.9x) dir left pen kpen_thick;
+  node d = (c.pos.x - 0.2x, 0.9x) dir left pen kpen;
   node e = (b2.pos.x + 0.1x, 0.63x) dir -65 pen kpen_thin;
   node f = (b.pos.x + 0.37x, 0.25x) dir -97 pen kpen_thin;
-  node g = (a.pos.x, 0.1x) dir 165 pen kpen_thick;
+  node g = (a.pos.x, 0.1x) dir 165 pen kpen;
   guide path = a.pos
       -- b.pos {b.dir}
       .. c.pos
