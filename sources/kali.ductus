@@ -1647,7 +1647,7 @@ glyph NNa_ml : U+0D23 {
   advance = r.left.x + right_bearing;
 }
 
-glyph NN_NNa_ml : U+0D23 {
+glyph NN_NNa_ml {
   node a = (left_bearing + 0.1x, 0.25x + desc) dir 90 pen kpen;
   node b = (a.pos.x + 0.3x, 0.60x + desc) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x + desc) dir 270 pen kpen;
@@ -1878,7 +1878,7 @@ glyph nja_ml : U+0D1E {
   # right loop (from tha), starting at the top of the pillar
   node i = (g.pos.x, g.pos.y) dir 90 pen kpen_thin;
   node j = (i.pos.x + 0.3x, 0.8x) dir right pen kpen;
-  node k = (i.pos.x + 0.7x,0.4x) dir down pen kpen_thin;
+  node k = (i.pos.x + 0.7x, 0.4x) dir down pen kpen_thin;
   node l = (k.pos.x - 0.25x, 0.1x) dir left pen kpen;
   node m = (l.pos.x - 0.25x, 0.5x) dir 80 pen kpen_thin;
   node n = (m.pos.x + 0.4x, 0.90x) dir 0 pen kpen;
@@ -2142,14 +2142,19 @@ glyph la_ml : U+0D32 {
 
 # ള
 glyph lla_ml : U+0D33 {
-  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
-  node b = (a.pos.x + 0.25x, 0.56x) dir right pen kpen;
-  node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
-  node d = (b.pos.x, 0.05x) dir 180 pen kpen;
-  node e = (left_bearing, 0.55x) dir up pen kpen_thin;
-  node f = (c.pos.x, 1.0x) dir right pen kpen;
-  node g = (f.pos.x + 0.4x, 0.66x) dir down pen kpen_thin;
-  node h = (f.pos.x + 0.1x, 0.4x) dir 200 pen kpen_thin;
+  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
+  node b = (a.pos.x + 0.25x, 0.52x) dir right pen kpen;
+  node c = (b.pos.x + 0.2x, 0.25x) dir 270 pen kpen;
+  node d = (b.pos.x, 0.0x) dir 180 pen kpen;
+  node e = (left_bearing, 0.5x) dir up pen kpen;
+  node f = (e.pos.x + 0.62x, 1.0x) dir -10 pen kpen;
+  node g = (f.pos.x + 0.33x, 0.66x) dir 266 pen kpen;
+  node h_left = (c.pos.x + 0.21x, 0.45x) dir 190 pen kpen;
+  node h_right = h_left.pos dir 12 pen kpen;
+  node i = (g.pos.x + 0.10x, 0.20x) dir down pen kpen;
+  node j = (a.pos.x + 0.1x, 0.75 * desc) dir 210 pen kpen;
+  node j_right = (a.pos.x + 0.1x, 0.75 * desc) dir 20 pen kpen;
+  node k = (i.pos.x + right_bearing, j.pos.y) dir -10 pen kpen;
 
   guide path = a.pos
       .. b.pos
@@ -2158,45 +2163,38 @@ glyph lla_ml : U+0D33 {
       .. e.pos
       .. f.pos
       .. g.pos
-      .. h.pos;
+      .. h_left.pos {corner}
+      .. h_right.pos
+      .. i.pos
+      .. j.pos
+      -- k.pos;
 
-  contour outline = a.left {a.dir}
-      .. b.left
-      .. c.left
-      .. d.left
-      .. e.left
-      .. f.left
-      .. g.left {g.dir}
-      .. {h.dir} h.left
-      -- h.right
-      .. g.right {g.dir + 180}
-      .. f.right
-      .. e.right
-      .. d.right
-      .. c.right
+  inner = intersection(j.left .. i.left, j_right.left .. k.left);
+  contour outline = a.right {a.dir}
       .. b.right
-      .. {a.dir + 180} a.right
-      -- cycle;
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right {g.dir}
+      .. jointcap(h_left, h_right)
+      .. i.right {i.dir}
+      .. j.tipcap
+      .. k.tipcap
+      .. inner {corner}
+      -- j_right.pos
+      .. i.left {i.dir + 180}
+      .. h_right.pos + (0.05x, 0.05x) {corner}
+      .. g.left
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. {a.dir + 180} a.left
+      .. cycle;
 
-  node i = (h.pos.x, h.pos.y) dir 20 pen kpen;
-  node j = (g.pos.x + 0.05x, 0.2x) dir down pen kpen_thin;
-  node k = (b.pos.x, 0.75 * desc) dir 200 pen kpen;
-  node l = (j.pos.x + right_bearing, k.pos.y) dir -10 pen kpen;
-
-  guide lower_arch = i.pos .. j.pos {down} .. k.pos -- l.pos;
-
-  contour lower_arch_outline = i.left {i.dir}
-      .. j.left {j.dir}
-      .. {k.dir} k.pos + (pen_height / 2, 0) {10}
-      .. {right} l.left
-      -- l.right {170}
-      .. {190} k.left
-      -- k.right
-      .. j.right {j.dir + 180}
-      .. {i.dir + 180} i.right
-      -- cycle;
-
-  advance = l.left.x;
+  advance = k.left.x;
 }
 
 glyph Sha_ml : U+0D36 {
@@ -2461,8 +2459,8 @@ glyph sa_ml : U+0D38 {
 }
 
 # സ്സ
-glyph s_sa {
-  node a = (left_bearing + 0.33x, -0.0x) dir 160 pen kpen;
+glyph s_sa_ml {
+  node a = (left_bearing + 0.33x, 0.1x) dir 160 pen kpen;
   node b = (left_bearing, 0.6x) dir up pen kpen;
   node c = (b.pos.x + 0.3x, x) dir right pen kpen;
   node d = (c.pos.x + 0.3x, pillar_bottom + 0.1x) dir down pen kpen;
@@ -2515,12 +2513,12 @@ glyph s_sa {
   # bottom sa
 
   node p = (b.pos.x, desc) dir 90 pen kpen;
-  node q = (p.pos.x + 0.3x, -0.0x) dir 0 pen kpen;
+  node q = (p.pos.x + 0.3x, -0.1x) dir 0 pen kpen;
   node r = (q.pos.x + 0.3x, p.pos.y) dir down pen kpen;
   node r_up = (q.pos.x + 0.3x, p.pos.y) dir up pen kpen;
   node s = (r.pos.x + 0.3x, q.pos.y - 0.0x) dir 0 pen kpen;
   node t = (s.pos.x + 0.3x, p.pos.y + 0.1x) dir 0 pen kpen;
-  node u = l.pos dir 90 pen kpen;
+  node u = (l.pos.x, 0) dir 90 pen kpen;
   guide bottom_sa = p.pos
       .. q.pos
       .. {down} r.pos {up}
