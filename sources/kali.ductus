@@ -1125,7 +1125,7 @@ glyph va_ml : U+0D35 {
 glyph na_ml : U+0D28 {
   node g = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
   node h = (g.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
-  node i = (h.pos.x + 0.4x, 0.78x) dir -20 pen kpen;
+  node i = (h.pos.x + 0.3x, 0.78x) dir -20 pen kpen;
   node j = (i.pos.x + x / 4, pillar_bottom) dir down pen kpen;
 
   guide bottom_loop_path = g.pos .. h.pos .. i.pos .. {down} j.pos;
@@ -1160,7 +1160,7 @@ glyph na_ml : U+0D28 {
 glyph nu_ml {
   node g = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
   node h = (g.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
-  node i = (h.pos.x + 0.4x, 0.78x) dir -20 pen kpen;
+  node i = (h.pos.x + 0.3x, 0.78x) dir -20 pen kpen;
   node j = (i.pos.x + x / 4, pillar_bottom) dir down pen kpen;
 
   guide bottom_loop_path = g.pos .. h.pos .. i.pos .. {down} j.pos;
@@ -1266,7 +1266,7 @@ glyph na_ml_old : U+0D29 {
 glyph chillu_n_ml : U+0D7B {
   node g = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
   node h = (g.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
-  node i = (h.pos.x + 0.4x, 0.78x) dir -20 pen kpen;
+  node i = (h.pos.x + 0.3x, 0.78x) dir -20 pen kpen;
   node j = (i.pos.x + x / 4, pillar_bottom) dir down pen kpen;
 
   guide bottom_loop_path = g.pos .. h.pos .. i.pos .. {down} j.pos;
