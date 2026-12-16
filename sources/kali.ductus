@@ -3036,7 +3036,7 @@ glyph uu_sign_loop_ml {
   advance = f.pos.x;
 }
 
-glyph u_sign_loop_ml  {
+glyph u_sign_loop_ml {
   node c = (left_bearing + 0.1x, 0.00x) dir right pen kpen;
   node d = c.pos + (0.25x, -0.25x) dir down pen kpen;
   node e = d.pos - (0.25x, 0.30x) dir left pen kpen;
@@ -3055,4 +3055,15 @@ glyph u_sign_loop_ml  {
       .. c.tailcap
       .. cycle;
   advance = d.pos.x + right_bearing;
+}
+
+glyph ml_virama_ra : "്ര" {
+  node a = (left_bearing, 0.9x) dir down pen kpen;
+  node b = (a.pos.x, 0.0x) dir -45 pen kpen;
+  node c = (b.pos.x + 0.4x, -0.2x) dir right pen kpen;
+
+  guide path = a.pos .. b.pos .. c.pos;
+  contour outline = a.right .. b.right .. c.tipcap .. b.left .. a.left -- cycle;
+  
+  advance = b.left.x;
 }
