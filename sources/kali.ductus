@@ -3886,22 +3886,125 @@ glyph period : U+002E {
   advance = b.pos.x + right_bearing;
 }
 
-glyph comma : U+002C {
-  node a = (left_bearing, pen_height / 2) dir right pen kpen;
+def quote_close_parts(start_x, base_y) -> (path, outline, tail_path, tail_outline, end_x) {
+  node a = (start_x, base_y + pen_height / 2) dir right pen kpen;
   node b = (a.pos.x + pen_height, a.pos.y) dir right pen kpen;
 
-  guide path = a.pos .. b.pos;
+  path = a.pos .. b.pos;
 
-  contour outline = a.right -- b.right -- b.left -- a.left -- cycle;
+  outline = a.right -- b.right -- b.left -- a.left -- cycle;
 
-  node c = (b.pos.x - pen_width / 2, pen_height / 2) dir 270 pen kpen;
-  node d = ((a.pos.x + b.pos.x) / 3, -pen_height) dir 215 pen kpen;
+  node c = (b.pos.x - pen_width / 2, a.pos.y) dir 270 pen kpen;
+  node d = (a.pos.x + pen_height / 3, base_y - pen_height) dir 215 pen kpen;
 
-  guide tail_path = c.pos .. d.pos;
+  tail_path = c.pos .. d.pos;
 
-  contour tail_outline = c.right {c.dir} .. d.tipcap .. c.left -- cycle;
+  tail_outline = c.right {c.dir} .. d.tipcap .. {c.dir + 180} c.left -- cycle;
 
-  advance = b.pos.x + right_bearing;
+  end_x = b.pos.x;
+}
+
+def quote_open_parts(start_x, base_y) -> (path, outline, tail_path, tail_outline, end_x) {
+  node a = (start_x, base_y + pen_height / 2) dir right pen kpen;
+  node b = (a.pos.x + pen_height, a.pos.y) dir right pen kpen;
+
+  path = a.pos .. b.pos;
+
+  outline = a.right -- b.right -- b.left -- a.left -- cycle;
+
+  node c = (a.pos.x + pen_width / 2, a.pos.y) dir 90 pen kpen;
+  node d = (a.pos.x + pen_height * 2 / 3, base_y + 2 * pen_height) dir 35 pen kpen;
+
+  tail_path = c.pos .. d.pos;
+
+  tail_outline = c.right {c.dir} .. d.tipcap .. {c.dir + 180} c.left -- cycle;
+
+  end_x = b.pos.x;
+}
+
+def straight_quote_parts(start_x, base_y) -> (path, outline, end_x) {
+  node a = (start_x, base_y + pen_height / 2) dir right pen kpen;
+  node b = (a.pos.x + pen_height * 0.8, a.pos.y) dir right pen kpen;
+  node c = (start_x, base_y + 1.5 * pen_height) dir right pen kpen;
+  node d = (c.pos.x + pen_height * 0.8, c.pos.y) dir right pen kpen;
+
+  path = a.pos .. c.pos;
+
+  outline = a.right -- b.right -- d.left -- c.left -- cycle;
+
+  end_x = b.pos.x;
+}
+
+glyph comma : U+002C {
+  (p, o, tp, to, ex) = quote_close_parts(left_bearing, 0);
+  guide path = p;
+  contour outline = o;
+  guide tail_path = tp;
+  contour tail_outline = to;
+  advance = ex + right_bearing;
+}
+
+glyph quotesingle : U+0027 {
+  (p, o, ex) = straight_quote_parts(left_bearing, asc - 2 * pen_height);
+  guide path = p;
+  contour outline = o;
+  advance = ex + right_bearing;
+}
+
+glyph quotedbl : U+0022 {
+  (p1, o1, ex1) = straight_quote_parts(left_bearing, asc - 2 * pen_height);
+  guide path1 = p1;
+  contour outline1 = o1;
+  (p2, o2, ex2) = straight_quote_parts(ex1 + pen_height * 0.6, asc - 2 * pen_height);
+  guide path2 = p2;
+  contour outline2 = o2;
+  advance = ex2 + right_bearing;
+}
+
+glyph quoteleft : U+2018 {
+  (p, o, tp, to, ex) = quote_open_parts(left_bearing, asc - 2 * pen_height);
+  guide path = p;
+  contour outline = o;
+  guide tail_path = tp;
+  contour tail_outline = to;
+  advance = ex + right_bearing;
+}
+
+glyph quoteright : U+2019 {
+  (p, o, tp, to, ex) = quote_close_parts(left_bearing, asc - pen_height);
+  guide path = p;
+  contour outline = o;
+  guide tail_path = tp;
+  contour tail_outline = to;
+  advance = ex + right_bearing;
+}
+
+glyph quotedblleft : U+201C {
+  (p1, o1, tp1, to1, ex1) = quote_open_parts(left_bearing, asc - 2 * pen_height);
+  guide path1 = p1;
+  contour outline1 = o1;
+  guide tail_path1 = tp1;
+  contour tail_outline1 = to1;
+  (p2, o2, tp2, to2, ex2) = quote_open_parts(ex1 + pen_height * 0.6, asc - 2 * pen_height);
+  guide path2 = p2;
+  contour outline2 = o2;
+  guide tail_path2 = tp2;
+  contour tail_outline2 = to2;
+  advance = ex2 + right_bearing;
+}
+
+glyph quotedblright : U+201D {
+  (p1, o1, tp1, to1, ex1) = quote_close_parts(left_bearing, asc - pen_height);
+  guide path1 = p1;
+  contour outline1 = o1;
+  guide tail_path1 = tp1;
+  contour tail_outline1 = to1;
+  (p2, o2, tp2, to2, ex2) = quote_close_parts(ex1 + pen_height * 0.6, asc - pen_height);
+  guide path2 = p2;
+  contour outline2 = o2;
+  guide tail_path2 = tp2;
+  contour tail_outline2 = to2;
+  advance = ex2 + right_bearing;
 }
 
 glyph hyphen : U+002D {
