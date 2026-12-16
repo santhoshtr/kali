@@ -741,6 +741,7 @@ glyph ml_rra : U+0D31 {
       .. a.tailcap
       -- cycle;
 
+  anchor bottom = point(skeleton, 4);
   advance = d.left.x + right_bearing;
 }
 
@@ -858,6 +859,7 @@ glyph ml_ta_virama_ra : "ത്ര" {
       -- cycle;
 
   advance = h.left.x + right_bearing;
+  anchor bottom = point(skeleton, 7.5);
 }
 
 # ദ
@@ -893,6 +895,7 @@ glyph ml_da : U+0D26 {
       .. e.tailcap
       -- cycle;
   advance = f.left.x + right_bearing;
+  anchor bottom = point(bottom_loop_path, 2);
 }
 
 glyph ml_sign_i : U+0D3F {
@@ -962,6 +965,7 @@ glyph ml_ca : U+0D1A {
       .. a.tailcap
       .. cycle;
   advance = h.right.x + right_bearing;
+  anchor bottom = point(path, 4.75);
 }
 
 glyph ml_pa : U+0D2A {
@@ -1075,7 +1079,7 @@ glyph ml_pa_virama_pa : "പ്പ" {
       .. cycle;
 
   anchor bottom = point(path, 4.75);
-  advance = g.right.x + right_bearing;
+  advance = h.right.x + right_bearing;
 }
 
 # വ
@@ -1123,6 +1127,7 @@ glyph ml_va : U+0D35 {
       .. b.left {b.dir + 180}
       .. a.tailcap
       .. cycle;
+  anchor bottom = point(path, 4.75);
   advance = h.right.x + right_bearing;
 }
 
@@ -1915,6 +1920,7 @@ glyph ml_nya : U+0D1E {
       .. i.left
       -- cycle;
 
+  anchor bottom = point(right_loop, 7.0);
   advance = o.left.x + right_bearing;
 }
 
@@ -2028,6 +2034,7 @@ glyph ml_nya_virama_nya : "ഞ്ഞ" {
       .. r.left
       -- cycle;
 
+  anchor bottom = point(second_loop, 7.0);
   advance = y.left.x + right_bearing;
 }
 
@@ -2142,6 +2149,7 @@ glyph ml_la : U+0D32 {
       .. a.tailcap
       -- cycle;
   advance = f.pos.x + right_bearing;
+  anchor bottom = point(skeleton, 4.25);
 }
 
 # ള
@@ -2198,6 +2206,7 @@ glyph ml_lla : U+0D33 {
       .. {a.dir + 180} a.left
       .. cycle;
 
+  anchor bottom = point(path, 10.75);
   advance = k.left.x;
 }
 
@@ -2313,6 +2322,7 @@ glyph ml_tta : U+0D1F {
       .. a.tailcap
       .. cycle;
 
+  anchor bottom = point(skeleton, 4.25);
   advance = a.left.x + right_bearing;
 }
 
@@ -2356,6 +2366,7 @@ glyph ml_ma : U+0D2E {
       .. a.tailcap
       .. cycle;
   advance = f.x + right_bearing;
+  anchor bottom = point(path, 4.75);
 }
 
 glyph ml_ya : U+0D2F {
@@ -2404,6 +2415,7 @@ glyph ml_ya : U+0D2F {
       .. a.left
       -- cycle;
 
+  anchor bottom = point(skeleton, 7.0);
   advance = i.left.x + right_bearing;
 }
 
@@ -2458,6 +2470,7 @@ glyph ml_sa : U+0D38 {
       .. g.left
       .. f.left
       -- cycle;
+  anchor bottom = point(right_arch, 4.0);
 
   advance = l.left.x + right_bearing;
 }
@@ -2883,6 +2896,8 @@ glyph ml_virama_va : "്വ" {
       .. {corner} inner1 {170}
       .. a_right.tailcap
       .. cycle;
+  anchor bottom = point(path, 0.75);
+
   advance = d.right.x + right_bearing;
 }
 
@@ -2906,6 +2921,8 @@ glyph ml_virama_ya : "്യ" {
       .. b.left
       .. a.left
       -- cycle;
+  anchor bottom = point(path, 1.25);
+
   advance = e.right.x + right_bearing;
 }
 
@@ -2957,6 +2974,7 @@ glyph ml_llla : U+0D34 {
       .. a.tailcap
       -- cycle;
 
+  anchor bottom = point(path, 5.25);
   advance = c.left.x + right_bearing;
 }
 
