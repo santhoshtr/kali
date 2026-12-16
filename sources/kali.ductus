@@ -62,12 +62,7 @@ def sign_aa_parts(start_x) -> (skeleton, bowl, adv) {
 
   skeleton = a.pos .. b.pos .. c.pos;
 
-  bowl = a.right {a.dir}
-      .. b.right
-      .. c.tipcap
-      .. b.left
-      .. a.tailcap
-      .. cycle;
+  bowl = a.right {a.dir} .. b.right .. c.tipcap .. b.left .. a.tailcap .. cycle;
   adv = b.left.x + right_bearing;
 }
 
@@ -80,14 +75,7 @@ def sign_e_parts(start_x) -> (path, outline, adv) {
   node f = (c.pos.x, 0.9x) dir right pen kpen;
   node g = (f.pos.x + 0.3x, 0.5x) dir down pen kpen;
   node h = (g.pos.x - 0.2x, 0.0x) dir 215 pen kpen;
-  path = a.pos
-      .. b.pos
-      .. c.pos
-      .. d.pos
-      .. e.pos
-      .. f.pos
-      .. g.pos
-      .. h.pos;
+  path = a.pos .. b.pos .. c.pos .. d.pos .. e.pos .. f.pos .. g.pos .. h.pos;
 
   outline = a.right
       .. b.right
@@ -1064,6 +1052,67 @@ glyph ml_ca : U+0D1A {
       .. cycle;
   advance = h.right.x + right_bearing;
   anchor bottom = point(path, 4.75);
+}
+
+glyph ml_ca_virama_ca : "ച്ച" {
+  node g = (left_bearing + 0.40x, 0.2x) dir 177 pen kpen;
+  node h = (g.pos.x - 0.3x, 0.6x) dir 80 pen kpen;
+  node i = (h.pos.x + 0.3x, 0.90x) dir -20 pen kpen;
+  node j = (i.pos.x + x / 4, 0.3x) dir down pen kpen;
+
+  guide bottom_loop_path = g.pos .. h.pos .. i.pos .. {down} j.pos;
+  contour bottom_loop_outline = g.right {g.dir}
+      .. h.right
+      .. i.right {i.dir}
+      .. j.right {j.dir}
+      -- j.left {j.dir + 180}
+      .. i.left
+      .. h.left
+      .. g.tailcap
+      -- cycle;
+
+  node p = j.left dir up pen kpen;
+  node q = (p.pos.x + 0.30x, 0.9x) dir right pen kpen;
+  node r = (q.pos.x + 0.30x, 0.5x) dir down pen kpen;
+
+  s = (q.pos.x - 0.4x, 0);
+  node s_down = s dir 200 pen kpen;
+  node s_right = s dir 10 pen kpen;
+  t = (s.x + 1.00x, s.y);
+  node t_right = (t.x, s.y) dir -10 pen kpen;
+  node t_up = (t.x, s.y) dir 100 pen kpen;
+  node u = (t.x * 0.95, 0.5x) dir 100 pen kpen;
+  node v = (t.x * 0.99, 1.1x) dir 45 pen kpen;
+  guide right_path = p.pos
+      .. q.pos
+      .. r.pos
+      .. s_down.pos
+      -- t_up.pos {100}
+      .. u.pos
+      .. v.pos;
+
+  inner1 = intersection(u.right .. t_up.left, t_right.left .. s_right.left);
+  inner2 = intersection(r.right .. s, s_right.left .. t_right.left);
+
+  contour right_outline = p.right {p.dir}
+      .. q.right {q.dir}
+      .. r.right {r.dir}
+      .. jointcap(s_down, s_right)
+      .. jointcap(t_right, t_up)
+      .. u.right
+      .. v.right
+      .. v.tip
+      .. v.left
+      .. u.left
+      .. {corner} inner1 {170}
+      .. inner2 {corner}
+      -- s
+      .. r.left
+      .. q.left {q.dir + 180}
+      .. p.left
+      -- cycle;
+  anchor bottom = point(right_path, 3.75);
+  advance = v.right.x + right_bearing;
 }
 
 glyph ml_pa : U+0D2A {
@@ -2777,7 +2826,7 @@ glyph ml_tta_virama_tta : "ട്ട" {
   node b_top = (left_bearing + x / 4, 0.95x) dir left pen kpen;
   node b = (left_bearing, 0.55x) dir -90 pen kpen;
   node c = b.pos dir 10 pen kpen;
-  node k = (b.pos.x + x / 3, b.pos.y ) dir right pen kpen;
+  node k = (b.pos.x + x / 3, b.pos.y) dir right pen kpen;
   node d = (0.9x, 0.25x) dir -90 pen kpen;
   node e = (d.pos.x - 0.58x, 0.1x) dir 160 pen kpen;
   node f = (left_bearing, 0.20x) dir 150 pen kpen;
@@ -2806,13 +2855,13 @@ glyph ml_tta_virama_tta : "ട്ട" {
 
   # bottom tail
   node p = e.pos dir -30 pen kpen;
-  node q = (d.pos.x, 0.7* desc) dir -90 pen kpen;
-  node r = (b.pos.x, desc+0.2x) dir 137 pen kpen;
+  node q = (d.pos.x, 0.7 * desc) dir -90 pen kpen;
+  node r = (b.pos.x, desc + 0.2x) dir 137 pen kpen;
   guide bottom_path = p.pos .. q.pos .. r.pos;
-  contour bottom_outline = p.right{p.dir}
-      .. q.right{q.dir}
+  contour bottom_outline = p.right {p.dir}
+      .. q.right {q.dir}
       .. r.tipcap
-      .. q.left{q.dir+180}
+      .. q.left {q.dir + 180}
       .. p.tailcap
       .. cycle;
   anchor bottom = point(bottom_path, 1.25);
@@ -3691,7 +3740,7 @@ glyph ml_ba : U+0D2C {
   node d = (b.pos.x, 0.1x) dir 180 pen kpen;
   node e = (left_bearing, 0.6x) dir up pen kpen_thin;
   node f = (c.pos.x, 1.0x) dir right pen kpen;
-  node g = (f.pos.x + 0.3x, pillar_bottom+0.1x) dir down pen kpen_thin;
+  node g = (f.pos.x + 0.3x, pillar_bottom + 0.1x) dir down pen kpen_thin;
   node h = (g.pos.x, pillar_bottom) dir down pen kpen;
 
   guide path = a.pos
@@ -3721,7 +3770,7 @@ glyph ml_ba : U+0D2C {
       .. {a.dir + 180} a.right
       -- cycle;
 
-  node p = (h.pos.x + pen_width/2,h.pos.y) dir up pen kpen;
+  node p = (h.pos.x + pen_width / 2, h.pos.y) dir up pen kpen;
   node q = (p.pos.x + 0.30x, 0.9x) dir right pen kpen;
   node r = (q.pos.x + 0.30x, 0.5x) dir down pen kpen;
 
@@ -3761,7 +3810,7 @@ glyph ml_ba : U+0D2C {
       .. q.left {q.dir + 180}
       .. p.left
       -- cycle;
-  anchor bottom =  point(right_path, 3.75);
+  anchor bottom = point(right_path, 3.75);
   advance = v.left.x + right_bearing;
 }
 
@@ -3825,5 +3874,3 @@ glyph ml_ma_virama_pa : "മ്പ" {
   anchor bottom = point(right_path, 3.75);
   advance = v.left.x + right_bearing;
 }
-
-
