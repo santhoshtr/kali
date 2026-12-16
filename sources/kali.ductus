@@ -1082,8 +1082,127 @@ glyph ml_pa_virama_pa : "പ്പ" {
   advance = h.right.x + right_bearing;
 }
 
+glyph ml_pa_virama_ra : "പ്ര" {
+  node a = (left_bearing + 0.2x, 0.03x) dir 140 pen kpen;
+  node b = (a.pos.x - 0.15x, 0.3x) dir 90 pen kpen;
+
+  node c = (b.pos.x + 0.30x, 0.60x) dir right pen kpen;
+  node d = (c.pos.x + 0.20x, 0.33x) dir down pen kpen;
+
+  e = (c.pos.x, 0);
+  node e_down = e dir 200 pen kpen;
+  node e_right = e dir 10 pen kpen;
+  f = (e.x + 0.8x, e.y);
+  node f_right = (f.x, e.y) dir -10 pen kpen;
+  node f_up = (f.x, e.y) dir 100 pen kpen;
+  node g = (f.x * 0.90, 0.5x) dir 100 pen kpen;
+  node h = (f.x * 0.99, 1.1x) dir 45 pen kpen;
+  guide path = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      .. e_down.pos
+      -- f_up.pos {100}
+      .. g.pos
+      .. h.pos;
+  inner1 = intersection(g.right .. f_up.left, f_right.left .. e_right.left);
+  inner2 = intersection(d.right .. e, e_right.left .. f_right.left);
+  contour outline = a.right {a.dir}
+      .. b.right {b.dir}
+      .. c.right
+      .. d.right {d.dir}
+      .. jointcap(e_down, e_right)
+      .. jointcap(f_right, f_up)
+      .. g.right
+      .. h.right
+      .. h.tip
+      .. h.left
+      .. g.left
+      .. {corner} inner1 {170}
+      .. inner2 {corner}
+      -- e
+      .. d.left {d.dir + 180}
+      .. c.left
+      .. b.left {b.dir + 180}
+      .. a.tailcap
+      .. cycle;
+
+  node p = f_right.pos dir -90 pen kpen;
+  node q = (p.pos.x - 0.6x, desc) dir left pen kpen;
+  node r = (0, 0.2x) dir 90 pen kpen;
+  guide ra_sign_path = p.pos {p.dir} .. q.pos .. r.pos;
+  contour ra_sign_outline = p.right {p.dir}
+      .. q.right
+      .. r.right
+      -- r.left
+      .. q.left
+      .. {p.dir + 180} p.left
+      -- cycle;
+  anchor bottom = point(ra_sign_path, 0.5);
+  advance = h.right.x + right_bearing;
+}
+
 # വ
 glyph ml_va : U+0D35 {
+  node a = (left_bearing + 0.3x, 0.03x) dir 140 pen kpen;
+  node b = (a.pos.x - 0.25x, 0.5x) dir 90 pen kpen;
+
+  node c = (b.pos.x + 0.40x, 0.9x) dir right pen kpen;
+  node d = (c.pos.x + 0.40x, 0.5x) dir down pen kpen;
+
+  e = (c.pos.x + 0.1x, 0);
+  node e_down = e dir 200 pen kpen;
+  node e_right = e dir 10 pen kpen;
+  f = (e.x + 0.6x, e.y);
+  node f_right = (f.x, e.y) dir -10 pen kpen;
+  node f_up = (f.x, e.y) dir 100 pen kpen;
+  node g = (f.x * 0.90, 0.5x) dir 100 pen kpen;
+  node h = (f.x * 0.99, 1.1x) dir 45 pen kpen;
+  guide path = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      .. e_down.pos
+      -- f_up.pos {100}
+      .. g.pos
+      .. h.pos;
+  inner1 = intersection(g.right .. f_up.left, f_right.left .. e_right.left);
+  inner2 = intersection(d.right .. e, e_right.left .. f_right.left);
+  contour outline = a.right {a.dir}
+      .. b.right {b.dir}
+      .. c.right
+      .. d.right {d.dir}
+      .. jointcap(e_down, e_right)
+      .. jointcap(f_right, f_up)
+      .. g.right
+      .. h.right
+      .. h.tip
+      .. h.left
+      .. g.left
+      .. {corner} inner1 {170}
+      .. inner2 {corner}
+      -- e
+      .. d.left {d.dir + 180}
+      .. c.left
+      .. b.left {b.dir + 180}
+      .. a.tailcap
+      .. cycle;
+  node p = f_right.pos dir -90 pen kpen;
+  node q = (p.pos.x - 0.6x, desc) dir left pen kpen;
+  node r = (0, 0.2x) dir 90 pen kpen;
+  guide ra_sign_path = p.pos {p.dir} .. q.pos .. r.pos;
+  contour ra_sign_outline = p.right {p.dir}
+      .. q.right
+      .. r.right
+      -- r.left
+      .. q.left
+      .. {p.dir + 180} p.left
+      -- cycle;
+  anchor bottom = point(ra_sign_path, 0.5);
+  advance = h.right.x + right_bearing;
+}
+
+glyph ml_va_virama_ra : "വ്ര" {
   node a = (left_bearing + 0.3x, 0.03x) dir 140 pen kpen;
   node b = (a.pos.x - 0.25x, 0.5x) dir 90 pen kpen;
 
@@ -3098,6 +3217,77 @@ glyph ml_virama_ra : "്ര" {
 # weights.
 def dotted_circle_dot(c, ring, r, i) -> p {
   p = circle(c + ring * unitvec(30i), r);
+}
+
+glyph ml_ssa : U+0D37 {
+  node a = (left_bearing + 0.2x, 0.03x) dir 140 pen kpen;
+  node b = (a.pos.x - 0.15x, 0.3x) dir 90 pen kpen;
+
+  node c = (b.pos.x + 0.30x, 0.60x) dir right pen kpen;
+  node d = (c.pos.x + 0.20x, 0.33x) dir down pen kpen;
+
+  e = (c.pos.x, 0);
+  node e_down = e dir 200 pen kpen;
+  node e_right = e dir 10 pen kpen;
+  f = (e.x + 1.0x, e.y);
+  node f_right = (f.x, e.y) dir -10 pen kpen;
+  node f_up = (f.x, e.y) dir 100 pen kpen;
+  node g = (f.x * 0.90, 0.5x) dir 100 pen kpen;
+  node h = (f.x * 0.99, 1.1x) dir 45 pen kpen;
+  guide path = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      .. e_down.pos
+      -- f_up.pos {100}
+      .. g.pos
+      .. h.pos;
+  inner1 = intersection(g.right .. f_up.left, f_right.left .. e_right.left);
+  inner2 = intersection(d.right .. e, e_right.left .. f_right.left);
+  contour outline = a.right {a.dir}
+      .. b.right {b.dir}
+      .. c.right
+      .. d.right {d.dir}
+      .. jointcap(e_down, e_right)
+      .. jointcap(f_right, f_up)
+      .. g.right
+      .. h.right
+      .. h.tip
+      .. h.left
+      .. g.left
+      .. {corner} inner1 {170}
+      .. inner2 {corner}
+      -- e
+      .. d.left {d.dir + 180}
+      .. c.left
+      .. b.left {b.dir + 180}
+      .. a.tailcap
+      .. cycle;
+
+  # top loop
+  node p = h.pos - (0.1x, 0) dir 270 pen kpen;
+  node q = p.pos - (0.5x, 0.5x) dir left pen kpen;
+  node r = (q.pos.x - 0.2x, 0.83x) dir 90 pen kpen;
+  node s = (q.pos.x + 0.1x, 0.99x) dir -10 pen kpen;
+  node t = (s.pos.x + 0.2x, q.pos.y) dir -90 pen kpen;
+  node u = (s.pos.x, 0.2x) dir -108 pen kpen;
+  guide top_loop_path = p.pos .. q.pos .. r.pos .. s.pos .. t.pos .. u.pos;
+  contour top_loop_outline = p.right {p.dir}
+      .. q.right {q.dir}
+      .. r.right {r.dir}
+      .. s.right
+      .. t.right
+      .. u.right
+      -- u.left
+      .. t.left
+      .. s.left
+      .. r.left
+      .. q.left
+      .. {p.dir + 180} p.left
+      -- cycle;
+  anchor bottom = point(path, 4.75);
+
+  advance = h.right.x + right_bearing;
 }
 
 glyph uni25CC : U+25CC {
