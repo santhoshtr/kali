@@ -3067,3 +3067,31 @@ glyph ml_virama_ra : "്ര" {
   
   advance = b.left.x;
 }
+
+# Dotted circle: one dot every 30°, one at each axis extreme. The dots grow
+# with the pen; the ring does not, so the gaps close a little at heavier
+# weights.
+def dotted_circle_dot(c, ring, r, i) -> p {
+  p = circle(c + ring * unitvec(30 i), r);
+}
+
+glyph uni25CC : U+25CC {
+  ring = 0.42x;
+  r = pen_width / 2 + 0.15 pen_height;
+  c = (left_bearing + ring + r, x / 2);
+
+  contour dot0 = dotted_circle_dot(c, ring, r, 0);
+  contour dot1 = dotted_circle_dot(c, ring, r, 1);
+  contour dot2 = dotted_circle_dot(c, ring, r, 2);
+  contour dot3 = dotted_circle_dot(c, ring, r, 3);
+  contour dot4 = dotted_circle_dot(c, ring, r, 4);
+  contour dot5 = dotted_circle_dot(c, ring, r, 5);
+  contour dot6 = dotted_circle_dot(c, ring, r, 6);
+  contour dot7 = dotted_circle_dot(c, ring, r, 7);
+  contour dot8 = dotted_circle_dot(c, ring, r, 8);
+  contour dot9 = dotted_circle_dot(c, ring, r, 9);
+  contour dot10 = dotted_circle_dot(c, ring, r, 10);
+  contour dot11 = dotted_circle_dot(c, ring, r, 11);
+
+  advance = c.x + ring + r + right_bearing;
+}
