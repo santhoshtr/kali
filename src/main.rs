@@ -1,5 +1,7 @@
+mod features;
+
 use clap::{Parser, Subcommand};
-use ductus_core::doc::Document;
+use ductus_core::doc::{Document, Severity};
 use ductus_core::eval::Importer;
 use ductus_ufo::{UfoOptions, document_to_ufo};
 use norad::{Contour, ContourPoint, Font, Glyph, PointType};
@@ -68,8 +70,13 @@ fn build_masters(config_path: &Path, output_dir: &Path) -> Result<(), String> {
     std::fs::create_dir_all(output_dir)
         .map_err(|e| format!("failed to create {}: {e}", output_dir.display()))?;
 
-    for master in &config.masters {
+    for (index, master) in config.masters.iter().enumerate() {
+        // Problems and notes are the same for every master: print them once.
+        let first = index == 0;
         let doc = evaluate_ductus(&config.source, &master.params)?;
+        if first {
+            print_problems(&config.source, &doc);
+        }
         let options = UfoOptions {
             family_name: Some(config.name.clone()),
             style_name: Some(master.style.clone()),
@@ -79,6 +86,24 @@ fn build_masters(config_path: &Path, output_dir: &Path) -> Result<(), String> {
         add_fallback_glyphs(&mut font, doc.metrics.upm());
         set_font_info(&mut font, &config, master)?;
         set_glyph_order(&mut font);
+
+        let features = features::generate(&doc, &font);
+        if first {
+            for note in &features.notes {
+                eprintln!("note: {note}");
+            }
+        }
+        font.features = features.fea;
+        font.lib.insert(
+            "public.openTypeCategories".to_string(),
+            plist::Value::Dictionary(
+                features
+                    .categories
+                    .into_iter()
+                    .map(|(name, category)| (name, plist::Value::String(category.to_string())))
+                    .collect(),
+            ),
+        );
 
         let ufo_path = output_dir.join(format!("{}-{}.ufo", config.name, master.style));
         font.save(&ufo_path)
@@ -101,6 +126,24 @@ fn evaluate_ductus(file: &Path, overrides: &HashMap<String, f64>) -> Result<Docu
     };
     ductus_core::eval::evaluate(&program, overrides, &importer)
         .map_err(|e| format!("{}: {e}", file.display()))
+}
+
+/// Warnings and hints from Ductus, as `ductus check` prints them.
+fn print_problems(file: &Path, doc: &Document) {
+    for problem in &doc.problems {
+        let severity = match problem.severity {
+            Severity::Warning => "warning",
+            Severity::Hint => "hint",
+        };
+        let path = problem
+            .file
+            .clone()
+            .unwrap_or_else(|| file.display().to_string());
+        eprintln!(
+            "{path}:{}:{}: {severity}: {}",
+            problem.span.line, problem.span.column, problem.message
+        );
+    }
 }
 
 fn add_fallback_glyphs(font: &mut Font, upm: f64) {
