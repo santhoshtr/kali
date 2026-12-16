@@ -3722,13 +3722,13 @@ glyph ml_ba : U+0D2C {
       -- cycle;
 
   node p = (h.pos.x + pen_width/2,h.pos.y) dir up pen kpen;
-  node q = (p.pos.x + 0.40x, 0.9x) dir right pen kpen;
-  node r = (q.pos.x + 0.40x, 0.5x) dir down pen kpen;
+  node q = (p.pos.x + 0.30x, 0.9x) dir right pen kpen;
+  node r = (q.pos.x + 0.30x, 0.5x) dir down pen kpen;
 
   s = (q.pos.x + 0.0x, 0);
   node s_down = s dir 200 pen kpen;
   node s_right = s dir 10 pen kpen;
-  t = (s.x + 0.75x, s.y);
+  t = (s.x + 0.70x, s.y);
   node t_right = (t.x, s.y) dir -10 pen kpen;
   node t_up = (t.x, s.y) dir 100 pen kpen;
   node u = (t.x * 0.95, 0.5x) dir 100 pen kpen;
