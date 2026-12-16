@@ -814,7 +814,7 @@ glyph ml_ta : U+0D24 {
   advance = h.left.x + right_bearing;
 }
 
-glyph tha_ra {
+glyph ml_ta_virama_ra : "ത്ര" {
   node a = (left_bearing + 0.4x, -0.1x) dir 140 pen kpen;
   node b = (0.2x, 0.4x) dir up pen kpen_thin;
   node c = (b.pos.x + 0.5x, x) dir right pen kpen;
@@ -1012,7 +1012,7 @@ glyph ml_pa : U+0D2A {
 }
 
 # പ്പ
-glyph ppa_ml {
+glyph ml_pa_virama_pa : "പ്പ" {
   node a = (left_bearing + 0.2x, 0.03x) dir 140 pen kpen;
   node b = (a.pos.x - 0.15x, 0.3x) dir 90 pen kpen;
 
@@ -1157,7 +1157,7 @@ glyph ml_na : U+0D28 {
   advance = o.left.x + right_bearing;
 }
 
-glyph nu_ml {
+glyph ml_na_sign_u : "നു" {
   node g = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
   node h = (g.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
   node i = (h.pos.x + 0.3x, 0.78x) dir -20 pen kpen;
@@ -1310,7 +1310,7 @@ glyph ml_chillu_n : U+0D7B {
 }
 
 # ന്ത = ന + ് + ത
-glyph ntha_ml {
+glyph ml_na_virama_ta : "ന്ത" {
   node a = (left_bearing + 0.30x, 0.1x) dir 160 pen kpen;
   node b = (left_bearing, 0.5x) dir up pen kpen_thin;
   node c = (left_bearing + 0.3x, 0.9x) dir right pen kpen;
@@ -1375,7 +1375,7 @@ glyph ntha_ml {
 }
 
 # ത്ന = ത + ് + ന
-glyph thna_ml {
+glyph ml_ta_virama_na : "ത്ന" {
   node a = (left_bearing + 0.3x, 0.0x) dir 155 pen kpen;
   node b = (left_bearing, 0.5x) dir up pen kpen_thin;
   node c = (left_bearing + 0.45x, x) dir right pen kpen;
@@ -1440,7 +1440,7 @@ glyph thna_ml {
 }
 
 # ത്ത = ത + ് + ത
-glyph ththa_ml {
+glyph ml_ta_virama_ta : "ത്ത" {
   node a = (left_bearing + 0.3x, 0.0x) dir 155 pen kpen;
   node b = (left_bearing, 0.5x) dir up pen kpen;
   node c = (left_bearing + 0.45x, x) dir right pen kpen;
@@ -1525,7 +1525,7 @@ glyph ththa_ml {
 }
 
 # ന്ന = ന + ് + ന
-glyph nna_ml {
+glyph ml_na_virama_na : "ന്ന" {
   node a = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
   node b = (a.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
   node c = (b.pos.x + 0.4x, 0.78x) dir -20 pen kpen;
@@ -1647,7 +1647,7 @@ glyph ml_nna : U+0D23 {
   advance = r.left.x + right_bearing;
 }
 
-glyph NN_NNa_ml {
+glyph ml_nna_virama_nna : "ണ്ണ" {
   node a = (left_bearing + 0.1x, 0.25x + desc) dir 90 pen kpen;
   node b = (a.pos.x + 0.3x, 0.60x + desc) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x + desc) dir 270 pen kpen;
@@ -1914,7 +1914,7 @@ glyph ml_nya : U+0D1E {
   advance = o.left.x + right_bearing;
 }
 
-glyph nj_nja_ml {
+glyph ml_nya_virama_nya : "ഞ്ഞ" {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
   node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
@@ -2459,7 +2459,7 @@ glyph ml_sa : U+0D38 {
 }
 
 # സ്സ
-glyph s_sa_ml {
+glyph ml_sa_virama_sa : "സ്സ" {
   node a = (left_bearing + 0.33x, 0.1x) dir 160 pen kpen;
   node b = (left_bearing, 0.6x) dir up pen kpen;
   node c = (b.pos.x + 0.3x, x) dir right pen kpen;
@@ -2545,7 +2545,7 @@ glyph s_sa_ml {
 }
 
 # സ്റ്റ
-glyph s_tta {
+glyph ml_sa_virama_rra_virama_rra : "സ്റ്റ" {
   node a = (left_bearing + 0.33x, -0.0x) dir 160 pen kpen;
   node b = (left_bearing, 0.6x) dir up pen kpen;
   node c = (b.pos.x + 0.3x, x) dir right pen kpen;
@@ -2859,7 +2859,7 @@ glyph ml_fraction_three_quarters : U+0D75 {
 }
 
 # va sign = ് + വ
-glyph va_sign {
+glyph ml_virama_va : "്വ" {
   a = (-4left_bearing, desc);
   node a_right = a dir 10 pen kpen;
   b = (a.x + 0.8x, a.y);
@@ -2883,7 +2883,7 @@ glyph va_sign {
 }
 
 # Ya sign = ് + യ
-glyph ya_sign {
+glyph ml_virama_ya : "്യ" {
   node a = (-4left_bearing, -0.1x) dir -90 pen kpen;
   node b = (a.pos.x + 0.3x, desc) dir 0 pen kpen;
   node c = (a.pos.x + 0.6x, 0.1x) dir 90 pen kpen;
@@ -3015,7 +3015,7 @@ glyph ml_sign_uu : U+0D42 {
   advance = f.pos.x;
 }
 
-glyph uu_sign_loop_ml {
+glyph ml_sign_uu.loop {
   node c = (left_bearing + 0.1x, 0.1x) - (0.00x, 0.25x) dir 235 pen kpen;
   node d = c.pos - (0.25x, 0.0x) dir up pen kpen;
   node e = d.pos + (0.25x, 0.25x) dir right pen kpen;
@@ -3036,7 +3036,7 @@ glyph uu_sign_loop_ml {
   advance = f.pos.x;
 }
 
-glyph u_sign_loop_ml {
+glyph ml_sign_u.loop {
   node c = (left_bearing + 0.1x, 0.00x) dir right pen kpen;
   node d = c.pos + (0.25x, -0.25x) dir down pen kpen;
   node e = d.pos - (0.25x, 0.30x) dir left pen kpen;
