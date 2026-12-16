@@ -3874,3 +3874,72 @@ glyph ml_ma_virama_pa : "മ്പ" {
   anchor bottom = point(right_path, 3.75);
   advance = v.left.x + right_bearing;
 }
+
+glyph period : U+002E {
+  node a = (left_bearing, pen_height / 2) dir right pen kpen;
+  node b = (a.pos.x + pen_height, a.pos.y) dir right pen kpen;
+
+  guide path = a.pos .. b.pos;
+
+  contour outline = a.right -- b.right -- b.left -- a.left -- cycle;
+
+  advance = b.pos.x + right_bearing;
+}
+
+glyph comma : U+002C {
+  node a = (left_bearing, pen_height / 2) dir right pen kpen;
+  node b = (a.pos.x + pen_height, a.pos.y) dir right pen kpen;
+
+  guide path = a.pos .. b.pos;
+
+  contour outline = a.right -- b.right -- b.left -- a.left -- cycle;
+
+  node c = (b.pos.x - pen_width / 2, pen_height / 2) dir 270 pen kpen;
+  node d = ((a.pos.x + b.pos.x) / 3, -pen_height) dir 215 pen kpen;
+
+  guide tail_path = c.pos .. d.pos;
+
+  contour tail_outline = c.right {c.dir} .. d.tipcap .. c.left -- cycle;
+
+  advance = b.pos.x + right_bearing;
+}
+
+glyph hyphen : U+002D {
+  node a = (left_bearing, 0.5x) dir right pen kpen;
+  node b = (a.pos.x + 0.4x, a.pos.y) dir right pen kpen;
+
+  guide path = a.pos .. b.pos;
+
+  contour outline = a.right -- b.right -- b.left -- a.left -- cycle;
+
+  advance = b.pos.x + right_bearing;
+}
+
+glyph minus : U+2212 {
+  node a = (left_bearing, 0.5x) dir right pen kpen;
+  node b = (a.pos.x + 0.6x, a.pos.y) dir right pen kpen;
+
+  guide path = a.pos .. b.pos;
+
+  contour outline = a.right -- b.right -- b.left -- a.left -- cycle;
+
+  advance = b.pos.x + right_bearing;
+}
+
+glyph equal : U+003D {
+  node a = (left_bearing, 0.5x - pen_height) dir right pen kpen;
+  node b = (a.pos.x + 0.6x, a.pos.y) dir right pen kpen;
+
+  guide bottom_path = a.pos .. b.pos;
+
+  contour bottom_outline = a.right -- b.right -- b.left -- a.left -- cycle;
+
+  node c = (left_bearing, 0.5x + pen_height) dir right pen kpen;
+  node d = (c.pos.x + 0.6x, c.pos.y) dir right pen kpen;
+
+  guide top_path = c.pos .. d.pos;
+
+  contour top_outline = c.right -- d.right -- d.left -- c.left -- cycle;
+
+  advance = b.pos.x + right_bearing;
+}
