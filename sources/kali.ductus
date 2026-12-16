@@ -55,7 +55,7 @@ def au_sign_parts(start_x) -> (left_arch, left_arch_outline, right_arch, right_a
   adv = g.left.x + right_bearing;
 }
 
-glyph aa_sign_ml : U+0D3E {
+glyph ml_sign_aa : U+0D3E {
   node a = (left_bearing, 0.75x) dir 10 pen kpen;
   node b = (a.pos.x + 0.4x, a.pos.y / 2) dir down pen kpen;
   node c = (a.pos.x * 1.0, 0) dir 190 pen kpen;
@@ -72,7 +72,7 @@ glyph aa_sign_ml : U+0D3E {
 }
 
 # ഇ
-glyph i_ml : U+0D07 {
+glyph ml_i : U+0D07 {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
   node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen;
@@ -133,7 +133,7 @@ glyph i_ml : U+0D07 {
 }
 
 # ഈ
-glyph ii_ml : U+0D08 {
+glyph ml_ii : U+0D08 {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
   node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen;
@@ -201,7 +201,7 @@ glyph ii_ml : U+0D08 {
   advance = adv;
 }
 
-glyph u_ml : U+0D09 {
+glyph ml_u : U+0D09 {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
   node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
@@ -247,7 +247,7 @@ glyph u_ml : U+0D09 {
 }
 
 # ഊ
-glyph uu_ml : U+0D0A {
+glyph ml_uu : U+0D0A {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
   node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
@@ -301,7 +301,7 @@ glyph uu_ml : U+0D0A {
 }
 
 # ഒ
-glyph o_ml : U+0D12 {
+glyph ml_o : U+0D12 {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
   node b = (a.pos.x + 0.25x, 0.52x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.25x) dir 270 pen kpen;
@@ -351,7 +351,7 @@ glyph o_ml : U+0D12 {
 }
 
 # ഔ
-glyph au_ml : U+0D14 {
+glyph ml_au : U+0D14 {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
   node b = (a.pos.x + 0.25x, 0.52x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.25x) dir 270 pen kpen;
@@ -406,7 +406,7 @@ glyph au_ml : U+0D14 {
   advance = adv;
 }
 
-glyph a_ml : U+0D05 {
+glyph ml_a : U+0D05 {
   node a = (left_bearing + 0.2x, 0.0x) dir 140 pen kpen;
   node b = (left_bearing, 0.40x) dir 90 pen kpen;
   node c = (b.pos.x + x / 2, x) dir 0 pen kpen;
@@ -479,7 +479,7 @@ glyph a_ml : U+0D05 {
   advance = o.left.x + right_bearing;
 }
 
-glyph aa_ml : U+0D06 {
+glyph ml_aa : U+0D06 {
   node a = (left_bearing + 0.2x, 0.0x) dir 140 pen kpen;
   node b = (left_bearing, 0.40x) dir 90 pen kpen;
   node c = (b.pos.x + x / 2, x) dir 0 pen kpen;
@@ -560,7 +560,7 @@ glyph aa_ml : U+0D06 {
   advance = s.left.x + right_bearing;
 }
 
-glyph ka_ml : U+0D15 {
+glyph ml_ka : U+0D15 {
   node a = (left_bearing + 0.2x, 0.7x) dir 80 pen kpen;
   node b = (a.pos.x + x / 4, x) dir 15 pen kpen;
   node c = (b.pos.x + 0.1x, 0.55x) dir 190 pen kpen_thin;
@@ -602,7 +602,7 @@ glyph ka_ml : U+0D15 {
   advance = h.left.x + right_bearing;
 }
 
-glyph am_sign : U+0D02 {
+glyph ml_anusvara : U+0D02 {
   xradius = 0.3x;
   yradius = 0.3x * 1.2;
   node a = (0, yradius) dir 90 pen kpen_thin;
@@ -627,7 +627,7 @@ glyph am_sign : U+0D02 {
 }
 
 # ജ
-glyph ja_ml : U+0D1C {
+glyph ml_ja : U+0D1C {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
   node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen;
@@ -698,7 +698,7 @@ glyph ja_ml : U+0D1C {
   advance = n.left.x;
 }
 
-glyph Ta_ml : U+0D20 {
+glyph ml_ttha : U+0D20 {
   xradius = 0.4x;
   yradius = 0.4x * 1.1;
   node a = (left_bearing, yradius) dir 90 pen kpen_thin;
@@ -722,7 +722,7 @@ glyph Ta_ml : U+0D20 {
   advance = c.left.x + right_bearing;
 }
 
-glyph Ra : U+0D31 {
+glyph ml_rra : U+0D31 {
   node a = (left_bearing + 0.33x, 0.0x) dir 160 pen kpen;
   node b = (left_bearing, 0.5x) dir up pen kpen_thin;
   node c = (b.pos.x + 0.4x, x) dir right pen kpen;
@@ -744,7 +744,7 @@ glyph Ra : U+0D31 {
   advance = d.left.x + right_bearing;
 }
 
-glyph ra : U+0D30 {
+glyph ml_ra : U+0D30 {
   node a = (left_bearing + 0.3x, -0.1x) dir 140 pen kpen;
   node b = (left_bearing, 0.4x) dir up pen kpen_thin;
   node c = (left_bearing + 0.5x, x) dir right pen kpen;
@@ -772,7 +772,7 @@ glyph ra : U+0D30 {
   advance = d.left.x + right_bearing;
 }
 
-glyph tha : U+0D24 {
+glyph ml_ta : U+0D24 {
   node a = (left_bearing + 0.2x, -0.1x) dir 140 pen kpen;
   node b = (left_bearing, 0.4x) dir up pen kpen_thin;
   node c = (b.pos.x + 0.5x, x) dir right pen kpen;
@@ -861,7 +861,7 @@ glyph tha_ra {
 }
 
 # ദ
-glyph da_ml : U+0D26 {
+glyph ml_da : U+0D26 {
   node a = (left_bearing + 0.2x, 0.0x) dir 140 pen kpen;
   node b = (left_bearing, 0.40x) dir 90 pen kpen;
   node c = (b.pos.x + x / 2, x) dir 0 pen kpen;
@@ -895,7 +895,7 @@ glyph da_ml : U+0D26 {
   advance = f.left.x + right_bearing;
 }
 
-glyph i_sign_ml : U+0D3F {
+glyph ml_sign_i : U+0D3F {
   node a = (-0.5x, asc - 0.1x) dir 30 pen kpen;
   node b = (a.pos.x + 0.4x, asc) dir right pen kpen;
   node c = (a.pos.x + 0.8x, 0.6x) dir 270 pen kpen;
@@ -918,7 +918,7 @@ glyph i_sign_ml : U+0D3F {
 }
 
 # ച
-glyph cha_ml : U+0D1A {
+glyph ml_ca : U+0D1A {
   node a = (left_bearing + x / 4, 0.33x) dir 140 pen kpen;
   node b = (a.pos.x - x / 6, 0.6x) dir 90 pen kpen_thin;
   node c = (b.pos.x + x / 4, 0.80x) dir right pen kpen;
@@ -964,7 +964,7 @@ glyph cha_ml : U+0D1A {
   advance = h.right.x + right_bearing;
 }
 
-glyph pa_ml : U+0D2A {
+glyph ml_pa : U+0D2A {
   node a = (left_bearing + 0.2x, 0.03x) dir 140 pen kpen;
   node b = (a.pos.x - 0.15x, 0.3x) dir 90 pen kpen;
 
@@ -1075,7 +1075,7 @@ glyph ppa_ml {
 }
 
 # വ
-glyph va_ml : U+0D35 {
+glyph ml_va : U+0D35 {
   node a = (left_bearing + 0.3x, 0.03x) dir 140 pen kpen;
   node b = (a.pos.x - 0.25x, 0.5x) dir 90 pen kpen;
 
@@ -1122,7 +1122,7 @@ glyph va_ml : U+0D35 {
   advance = h.right.x + right_bearing;
 }
 
-glyph na_ml : U+0D28 {
+glyph ml_na : U+0D28 {
   node g = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
   node h = (g.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
   node i = (h.pos.x + 0.3x, 0.78x) dir -20 pen kpen;
@@ -1203,7 +1203,7 @@ glyph nu_ml {
   advance = o.left.x + right_bearing;
 }
 
-glyph na_ml_old : U+0D29 {
+glyph ml_nnna : U+0D29 {
   node d = (left_bearing + 0.3x, 0.55x) dir -120 pen kpen;
 
   node e = d.pos dir 20 pen kpen;
@@ -1263,7 +1263,7 @@ glyph na_ml_old : U+0D29 {
   advance = o.left.x + right_bearing;
 }
 
-glyph chillu_n_ml : U+0D7B {
+glyph ml_chillu_n : U+0D7B {
   node g = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
   node h = (g.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
   node i = (h.pos.x + 0.3x, 0.78x) dir -20 pen kpen;
@@ -1575,7 +1575,7 @@ glyph nna_ml {
   advance = o.left.x + right_bearing;
 }
 
-glyph NNa_ml : U+0D23 {
+glyph ml_nna : U+0D23 {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
   node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen;
@@ -1751,7 +1751,7 @@ glyph NN_NNa_ml {
   advance = r.left.x + right_bearing;
 }
 
-glyph chillu_NN_ml : U+0D7A {
+glyph ml_chillu_nn : U+0D7A {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
   node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen;
@@ -1838,7 +1838,7 @@ glyph chillu_NN_ml : U+0D7A {
   advance = p.left.x + right_bearing;
 }
 
-glyph nja_ml : U+0D1E {
+glyph ml_nya : U+0D1E {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
   node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen;
@@ -2027,7 +2027,7 @@ glyph nj_nja_ml {
   advance = y.left.x + right_bearing;
 }
 
-glyph chillu_r_ml : U+0D7C {
+glyph ml_chillu_rr : U+0D7C {
   node a = (left_bearing + 0.2x, -0.1x) dir 135 pen kpen;
   node b = (left_bearing, 0.4x) dir 90 pen kpen_thin;
   node c = (b.pos.x + 0.5x, 0.9x) dir right pen kpen;
@@ -2061,7 +2061,7 @@ glyph chillu_r_ml : U+0D7C {
   advance = d.left.x + right_bearing;
 }
 
-glyph chillu_l_ml : U+0D7D {
+glyph ml_chillu_l : U+0D7D {
   node a = (left_bearing + 0.25x, -0.2x) dir 140 pen kpen;
   node b = (left_bearing, 0.4x) dir up pen kpen_thin;
   node c = (left_bearing + 0.5x, x) dir right pen kpen;
@@ -2113,7 +2113,7 @@ glyph chillu_l_ml : U+0D7D {
   advance = h.left.x + right_bearing;
 }
 
-glyph la_ml : U+0D32 {
+glyph ml_la : U+0D32 {
   node a = (0.2x, 0.5x) dir -15 pen kpen;
   node b = (a.pos.x + 0.4x, 0.7x) dir up pen kpen;
   node c = (a.pos.x + 0.2x, x) dir left pen kpen;
@@ -2141,7 +2141,7 @@ glyph la_ml : U+0D32 {
 }
 
 # ള
-glyph lla_ml : U+0D33 {
+glyph ml_lla : U+0D33 {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
   node b = (a.pos.x + 0.25x, 0.52x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.25x) dir 270 pen kpen;
@@ -2197,7 +2197,7 @@ glyph lla_ml : U+0D33 {
   advance = k.left.x;
 }
 
-glyph Sha_ml : U+0D36 {
+glyph ml_sha : U+0D36 {
   node a = (left_bearing + 0.2x, x) dir 210 pen kpen;
   node b = (a.pos.x - 0.2x, 0.45x) dir 290 pen kpen;
   node c_down = (a.pos.x + 0.15x, -0.0x) dir -10 pen kpen;
@@ -2241,7 +2241,7 @@ glyph Sha_ml : U+0D36 {
   advance = f.left.x + right_bearing;
 }
 
-glyph ga_ml : U+0D17 {
+glyph ml_ga : U+0D17 {
   node a = (left_bearing + 0.2x, x) dir 210 pen kpen;
   node b = (a.pos.x - 0.2x, 0.45x) dir 290 pen kpen;
   node c_down = (a.pos.x + 0.15x, -0.0x) dir -10 pen kpen;
@@ -2277,7 +2277,7 @@ glyph ga_ml : U+0D17 {
   advance = f.left.x + right_bearing;
 }
 
-glyph ta_ml : U+0D1F {
+glyph ml_tta : U+0D1F {
   node a = (0.9x, 0.85x) dir 135 pen kpen;
   node b_top = (left_bearing + x / 4, 0.95x) dir left pen kpen;
   node b = (left_bearing, 0.55x) dir -90 pen kpen;
@@ -2312,7 +2312,7 @@ glyph ta_ml : U+0D1F {
   advance = a.left.x + right_bearing;
 }
 
-glyph ma_ml : U+0D2E {
+glyph ml_ma : U+0D2E {
   node a = (left_bearing + x / 4, 0.40x) dir 140 pen kpen;
   node b = (a.pos.x - x / 6, 0.7x) dir 90 pen kpen_thin;
   node c = (b.pos.x + x / 4, 0.99x) dir right pen kpen;
@@ -2354,7 +2354,7 @@ glyph ma_ml : U+0D2E {
   advance = f.x + right_bearing;
 }
 
-glyph ya_ml : U+0D2F {
+glyph ml_ya : U+0D2F {
   node a = (left_bearing + 0.4x, 0.66x) dir up pen kpen;
   node b = (a.pos.x + 0.3x, 1.0x) dir right pen kpen;
   node c = (b.pos.x + 0.3x, 0.5x) dir down pen kpen;
@@ -2403,7 +2403,7 @@ glyph ya_ml : U+0D2F {
   advance = i.left.x + right_bearing;
 }
 
-glyph sa_ml : U+0D38 {
+glyph ml_sa : U+0D38 {
   node a = (left_bearing + 0.33x, -0.0x) dir 160 pen kpen;
   node b = (left_bearing, 0.6x) dir up pen kpen;
   node c = (b.pos.x + 0.3x, x) dir right pen kpen;
@@ -2623,7 +2623,7 @@ glyph s_tta {
   advance = l.left.x + right_bearing;
 }
 
-glyph e_sign_ml : U+0D46 {
+glyph ml_sign_e : U+0D46 {
   node a = (left_bearing + 0.1x, 0.2x) dir 90 pen kpen;
   node b = (a.pos.x + 0.3x, 0.5x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.25x) dir 270 pen kpen;
@@ -2660,7 +2660,7 @@ glyph e_sign_ml : U+0D46 {
   advance = g.left.x + right_bearing;
 }
 
-glyph E_sign : U+0D47 {
+glyph ml_sign_ee : U+0D47 {
   node a = (left_bearing + 0.1x, 0.5x) dir -30 pen kpen;
   node b = (a.pos.x + 0.6x, 0.7x) dir 90 pen kpen;
   node c = (a.pos.x + 0.4x, 0.9x) dir 190 pen kpen;
@@ -2681,7 +2681,7 @@ glyph E_sign : U+0D47 {
 }
 
 # ൗ
-glyph au_sign_ml : U+0D57 {
+glyph ml_au_length_mark : U+0D57 {
   (la, lao, ra, rao, adv) = au_sign_parts(left_bearing);
   guide left_arch = la;
   contour left_arch_outline = lao;
@@ -2691,7 +2691,7 @@ glyph au_sign_ml : U+0D57 {
 }
 
 # ൬
-glyph six_ml : U+0D6C {
+glyph ml_digit_six : U+0D6C {
   node a = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
   node b = (a.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
   node c = (b.pos.x + 0.4x, 0.78x) dir -20 pen kpen;
@@ -2741,7 +2741,7 @@ glyph six_ml : U+0D6C {
   advance = o.left.x + right_bearing;
 }
 
-glyph seven_ml : U+0D6D {
+glyph ml_digit_seven : U+0D6D {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
   node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
@@ -2780,7 +2780,7 @@ glyph seven_ml : U+0D6D {
   advance = g.left.x;
 }
 
-glyph mukaal : U+0D75 {
+glyph ml_fraction_three_quarters : U+0D75 {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
   node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
   node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
@@ -2906,7 +2906,7 @@ glyph ya_sign {
 }
 
 # virama / chandrakkala = ്
-glyph virama : U+0D4D {
+glyph ml_virama : U+0D4D {
   node a = (-4left_bearing, asc) dir -90 pen kpen;
   node b = (a.pos.x + 0.3x, a.pos.y - 0.4x) dir 0 pen kpen;
   node c = (a.pos.x + 0.6x, a.pos.y) dir 90 pen kpen;
@@ -2921,7 +2921,7 @@ glyph virama : U+0D4D {
   advance = c.right.x;
 }
 
-glyph zha_ml : U+0D34 {
+glyph ml_llla : U+0D34 {
   node a = (left_bearing + 0.10x, x) dir 244 pen kpen;
   node b = (a.pos.x + 0.3x, 0.39x) dir -20 pen kpen;
 
@@ -2954,4 +2954,105 @@ glyph zha_ml : U+0D34 {
       -- cycle;
 
   advance = c.left.x + right_bearing;
+}
+
+glyph ml_sign_u : U+0D41 {
+  node a = (left_bearing, 0.8x) dir -10 pen kpen;
+  node b = (a.pos.x + 0.1x, 0.1x) dir -110 pen kpen;
+  node c = b.pos + (0, 0.00x) dir right pen kpen;
+  node d = c.pos + (0.25x, -0.25x) dir down pen kpen;
+  node e = d.pos - (0.25x, 0.30x) dir left pen kpen;
+  node f = e.pos - (0.25x, -0.25x) dir up pen kpen;
+  node g = c.pos + (0.0x, 0.05x) dir right pen kpen;
+
+  guide path_handle = a.pos .. b.pos;
+  guide path_loop = c.pos .. d.pos .. e.pos .. f.pos .. g.pos;
+  contour outline_handle = a.right {a.dir}
+      .. b.right
+      -- b.left
+      .. a.tailcap
+      .. cycle;
+  contour outline_loop = c.right {c.dir}
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.tipcap
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.tailcap
+      .. cycle;
+  advance = d.pos.x + right_bearing;
+}
+
+glyph ml_sign_uu : U+0D42 {
+  node a = (left_bearing, 0.8x) dir -10 pen kpen;
+  node b = (a.pos.x + 0.1x, 0.1x) dir -110 pen kpen;
+
+  node c = b.pos - (0.00x, 0.25x) dir 235 pen kpen;
+  node d = c.pos - (0.25x, 0.0x) dir up pen kpen;
+  node e = d.pos + (0.25x, 0.25x) dir right pen kpen;
+  node f = e.pos + (0.25x, -0.25x) dir down pen kpen;
+  node g = f.pos - (0.41x, -desc - 0.15x) dir 160 pen kpen;
+
+  guide path_handle = a.pos .. b.pos;
+  guide path_loop = c.pos .. d.pos .. e.pos .. f.pos .. g.pos;
+  contour outline_handle = a.right {a.dir}
+      .. b.right
+      -- b.left
+      .. a.tailcap
+      .. cycle;
+  contour outline_loop = c.right {c.dir}
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.tipcap
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.tailcap
+      .. cycle;
+  advance = f.pos.x;
+}
+
+glyph uu_sign_loop_ml {
+  node c = (left_bearing + 0.1x, 0.1x) - (0.00x, 0.25x) dir 235 pen kpen;
+  node d = c.pos - (0.25x, 0.0x) dir up pen kpen;
+  node e = d.pos + (0.25x, 0.25x) dir right pen kpen;
+  node f = e.pos + (0.25x, -0.25x) dir down pen kpen;
+  node g = f.pos - (0.41x, -desc - 0.15x) dir 160 pen kpen;
+
+  guide path_loop = c.pos .. d.pos .. e.pos .. f.pos .. g.pos;
+  contour outline_loop = c.right {c.dir}
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.tipcap
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.tailcap
+      .. cycle;
+  advance = f.pos.x;
+}
+
+glyph u_sign_loop_ml  {
+  node c = (left_bearing + 0.1x, 0.00x) dir right pen kpen;
+  node d = c.pos + (0.25x, -0.25x) dir down pen kpen;
+  node e = d.pos - (0.25x, 0.30x) dir left pen kpen;
+  node f = e.pos - (0.25x, -0.25x) dir up pen kpen;
+  node g = c.pos + (0.0x, 0.05x) dir right pen kpen;
+
+  guide path_loop = c.pos .. d.pos .. e.pos .. f.pos .. g.pos;
+  contour outline_loop = c.right {c.dir}
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.tipcap
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.tailcap
+      .. cycle;
+  advance = d.pos.x + right_bearing;
 }
