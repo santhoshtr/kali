@@ -55,20 +55,84 @@ def au_sign_parts(start_x) -> (left_arch, left_arch_outline, right_arch, right_a
   adv = g.left.x + right_bearing;
 }
 
-glyph ml_sign_aa : U+0D3E {
-  node a = (left_bearing, 0.75x) dir 10 pen kpen;
+def sign_aa_parts(start_x) -> (skeleton, bowl, adv) {
+  node a = (start_x, 0.75x) dir 10 pen kpen;
   node b = (a.pos.x + 0.4x, a.pos.y / 2) dir down pen kpen;
-  node c = (a.pos.x * 1.0, 0) dir 190 pen kpen;
+  node c = (a.pos.x, 0) dir 190 pen kpen;
 
-  guide skeleton = a.pos .. b.pos .. c.pos;
+  skeleton = a.pos .. b.pos .. c.pos;
 
-  contour bowl = a.right {a.dir}
+  bowl = a.right {a.dir}
       .. b.right
       .. c.tipcap
       .. b.left
       .. a.tailcap
       .. cycle;
-  advance = b.left.x + right_bearing;
+  adv = b.left.x + right_bearing;
+}
+
+def sign_e_parts(start_x) -> (path, outline, adv) {
+  node a = (start_x + 0.1x, 0.2x) dir 90 pen kpen;
+  node b = (a.pos.x + 0.3x, 0.5x) dir right pen kpen;
+  node c = (b.pos.x + 0.2x, 0.25x) dir 270 pen kpen;
+  node d = (b.pos.x, 0.0x) dir 180 pen kpen;
+  node e = (start_x, 0.5x) dir up pen kpen;
+  node f = (c.pos.x, 0.9x) dir right pen kpen;
+  node g = (f.pos.x + 0.3x, 0.5x) dir down pen kpen;
+  node h = (g.pos.x - 0.2x, 0.0x) dir 215 pen kpen;
+  path = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      .. e.pos
+      .. f.pos
+      .. g.pos
+      .. h.pos;
+
+  outline = a.right
+      .. b.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right
+      .. h.tipcap
+      .. g.left
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. a.left
+      -- cycle;
+  adv = g.left.x + right_bearing;
+}
+
+def sign_ee_parts(start_x) -> (path, outline, adv) {
+  node a = (start_x + 0.1x, 0.5x) dir -30 pen kpen;
+  node b = (a.pos.x + 0.6x, 0.7x) dir 90 pen kpen;
+  node c = (a.pos.x + 0.4x, 0.9x) dir 190 pen kpen;
+  node d = (start_x, b.pos.y / 2) dir 270 pen kpen;
+  node e = (b.pos.x, 0.1x) dir 30 pen kpen;
+  path = a.pos .. b.pos .. c.pos .. d.pos .. e.pos;
+  outline = a.right {a.dir}
+      .. b.right
+      .. c.right
+      .. d.right
+      .. e.tipcap
+      .. d.left
+      .. c.left
+      .. b.left {b.dir + 180}
+      .. {a.dir + 180} a.left
+      -- cycle;
+  adv = b.left.x + right_bearing;
+}
+
+glyph ml_sign_aa : U+0D3E {
+  (s, b, adv) = sign_aa_parts(left_bearing);
+  guide skeleton = s;
+  contour bowl = b;
+  advance = adv;
 }
 
 # ഇ
@@ -3070,60 +3134,59 @@ glyph ml_sa_virama_rra_virama_rra : "സ്റ്റ" {
 }
 
 glyph ml_sign_e : U+0D46 {
-  node a = (left_bearing + 0.1x, 0.2x) dir 90 pen kpen;
-  node b = (a.pos.x + 0.3x, 0.5x) dir right pen kpen;
-  node c = (b.pos.x + 0.2x, 0.25x) dir 270 pen kpen;
-  node d = (b.pos.x, 0.0x) dir 180 pen kpen;
-  node e = (left_bearing, 0.5x) dir up pen kpen;
-  node f = (c.pos.x, 0.9x) dir right pen kpen;
-  node g = (f.pos.x + 0.3x, 0.5x) dir down pen kpen;
-  node h = (g.pos.x - 0.2x, 0.0x) dir 215 pen kpen;
-  guide path = a.pos
-      .. b.pos
-      .. c.pos
-      .. d.pos
-      .. e.pos
-      .. f.pos
-      .. g.pos
-      .. h.pos;
-
-  contour outline = a.right
-      .. b.right
-      .. c.right
-      .. d.right
-      .. e.right
-      .. f.right
-      .. g.right
-      .. h.tipcap
-      .. g.left
-      .. f.left
-      .. e.left
-      .. d.left
-      .. c.left
-      .. b.left
-      .. a.left
-      -- cycle;
-  advance = g.left.x + right_bearing;
+  (p, o, adv) = sign_e_parts(left_bearing);
+  guide path = p;
+  contour outline = o;
+  advance = adv;
 }
 
 glyph ml_sign_ee : U+0D47 {
-  node a = (left_bearing + 0.1x, 0.5x) dir -30 pen kpen;
-  node b = (a.pos.x + 0.6x, 0.7x) dir 90 pen kpen;
-  node c = (a.pos.x + 0.4x, 0.9x) dir 190 pen kpen;
-  node d = (left_bearing, b.pos.y / 2) dir 270 pen kpen;
-  node e = (b.pos.x, 0.1x) dir 30 pen kpen;
-  guide path = a.pos .. b.pos .. c.pos .. d.pos .. e.pos;
-  contour outline = a.right {a.dir}
-      .. b.right
-      .. c.right
-      .. d.right
-      .. e.tipcap
-      .. d.left
-      .. c.left
-      .. b.left {b.dir + 180}
-      .. {a.dir + 180} a.left
-      -- cycle;
-  advance = b.left.x + right_bearing;
+  (p, o, adv) = sign_ee_parts(left_bearing);
+  guide path = p;
+  contour outline = o;
+  advance = adv;
+}
+
+glyph ml_sign_ai : U+0D48 {
+  (p1, o1, adv1) = sign_e_parts(left_bearing);
+  guide path1 = p1;
+  contour outline1 = o1;
+  (p2, o2, adv2) = sign_e_parts(adv1 + left_bearing);
+  guide path2 = p2;
+  contour outline2 = o2;
+  advance = adv2;
+}
+
+glyph ml_sign_o : U+0D4A {
+  (p1, o1, adv1) = sign_e_parts(left_bearing);
+  guide path = p1;
+  contour outline = o1;
+  (s2, b2, adv2) = sign_aa_parts(adv1 + left_bearing);
+  guide skeleton = s2;
+  contour bowl = b2;
+  advance = adv2;
+}
+
+glyph ml_sign_oo : U+0D4B {
+  (p1, o1, adv1) = sign_ee_parts(left_bearing);
+  guide path = p1;
+  contour outline = o1;
+  (s2, b2, adv2) = sign_aa_parts(adv1 + left_bearing);
+  guide skeleton = s2;
+  contour bowl = b2;
+  advance = adv2;
+}
+
+glyph ml_sign_au : U+0D4C {
+  (p1, o1, adv1) = sign_e_parts(left_bearing);
+  guide path = p1;
+  contour outline = o1;
+  (la, lao, ra, rao, adv2) = au_sign_parts(adv1 + left_bearing);
+  guide left_arch = la;
+  contour left_arch_outline = lao;
+  guide right_arch = ra;
+  contour right_arch_outline = rao;
+  advance = adv2;
 }
 
 # ൗ
