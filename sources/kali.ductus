@@ -3683,3 +3683,86 @@ glyph uni25CC : U+25CC {
 
   advance = c.x + ring + r + right_bearing;
 }
+
+glyph ml_ba : U+0D2C {
+  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen_thin;
+  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
+  node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen_thin;
+  node d = (b.pos.x, 0.1x) dir 180 pen kpen;
+  node e = (left_bearing, 0.6x) dir up pen kpen_thin;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
+  node g = (f.pos.x + 0.3x, pillar_bottom+0.1x) dir down pen kpen_thin;
+  node h = (g.pos.x, pillar_bottom) dir down pen kpen;
+
+  guide path = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      .. e.pos
+      .. f.pos
+      .. g.pos
+      .. h.pos;
+
+  contour outline = a.left {a.dir}
+      .. b.left
+      .. c.left
+      .. d.left
+      .. e.left
+      .. f.left
+      .. g.left {g.dir}
+      .. h.left {h.dir}
+      -- h.right
+      .. g.right {g.dir + 180}
+      .. f.right
+      .. e.right
+      .. d.right
+      .. c.right
+      .. b.right
+      .. {a.dir + 180} a.right
+      -- cycle;
+
+  node p = (h.pos.x + pen_width/2,h.pos.y) dir up pen kpen;
+  node q = (p.pos.x + 0.40x, 0.9x) dir right pen kpen;
+  node r = (q.pos.x + 0.40x, 0.5x) dir down pen kpen;
+
+  s = (q.pos.x + 0.0x, 0);
+  node s_down = s dir 200 pen kpen;
+  node s_right = s dir 10 pen kpen;
+  t = (s.x + 0.75x, s.y);
+  node t_right = (t.x, s.y) dir -10 pen kpen;
+  node t_up = (t.x, s.y) dir 100 pen kpen;
+  node u = (t.x * 0.95, 0.5x) dir 100 pen kpen;
+  node v = (t.x * 0.99, 1.1x) dir 45 pen kpen;
+  guide right_path = p.pos
+      .. q.pos
+      .. r.pos
+      .. s_down.pos
+      -- t_up.pos {100}
+      .. u.pos
+      .. v.pos;
+
+  inner1 = intersection(u.right .. t_up.left, t_right.left .. s_right.left);
+  inner2 = intersection(r.right .. s, s_right.left .. t_right.left);
+
+  contour right_outline = p.right {p.dir}
+      .. q.right {q.dir}
+      .. r.right {r.dir}
+      .. jointcap(s_down, s_right)
+      .. jointcap(t_right, t_up)
+      .. u.right
+      .. v.right
+      .. v.tip
+      .. v.left
+      .. u.left
+      .. {corner} inner1 {170}
+      .. inner2 {corner}
+      -- s
+      .. r.left
+      .. q.left {q.dir + 180}
+      .. p.left
+      -- cycle;
+  anchor bottom =  point(right_path, 3.75);
+  advance = v.left.x + right_bearing;
+}
+
+
