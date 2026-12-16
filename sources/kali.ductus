@@ -1008,6 +1008,9 @@ glyph ml_pa : U+0D2A {
       .. b.left {b.dir + 180}
       .. a.tailcap
       .. cycle;
+
+  anchor bottom = point(path, 4.75);
+
   advance = h.right.x + right_bearing;
 }
 
@@ -1071,6 +1074,7 @@ glyph ml_pa_virama_pa : "പ്പ" {
       .. p.tailcap
       .. cycle;
 
+  anchor bottom = point(path, 4.75);
   advance = g.right.x + right_bearing;
 }
 
@@ -3033,7 +3037,9 @@ glyph ml_sign_uu.loop {
       .. d.left
       .. c.tailcap
       .. cycle;
-  advance = f.pos.x;
+  anchor _bottom = e.pos;
+
+  advance = 0;
 }
 
 glyph ml_sign_u.loop {
@@ -3054,7 +3060,8 @@ glyph ml_sign_u.loop {
       .. d.left
       .. c.tailcap
       .. cycle;
-  advance = d.pos.x + right_bearing;
+  anchor _bottom = c.pos;
+  advance = 0;
 }
 
 glyph ml_virama_ra : "്ര" {
@@ -3064,7 +3071,7 @@ glyph ml_virama_ra : "്ര" {
 
   guide path = a.pos .. b.pos .. c.pos;
   contour outline = a.right .. b.right .. c.tipcap .. b.left .. a.left -- cycle;
-  
+
   advance = b.left.x;
 }
 
@@ -3072,12 +3079,12 @@ glyph ml_virama_ra : "്ര" {
 # with the pen; the ring does not, so the gaps close a little at heavier
 # weights.
 def dotted_circle_dot(c, ring, r, i) -> p {
-  p = circle(c + ring * unitvec(30 i), r);
+  p = circle(c + ring * unitvec(30i), r);
 }
 
 glyph uni25CC : U+25CC {
   ring = 0.42x;
-  r = pen_width / 2 + 0.15 pen_height;
+  r = pen_width / 2 + 0.15pen_height;
   c = (left_bearing + ring + r, x / 2);
 
   contour dot0 = dotted_circle_dot(c, ring, r, 0);
