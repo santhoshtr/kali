@@ -730,7 +730,7 @@ dependencies = [
 [[package]]
 name = "tree-sitter-ductus"
 version = "0.1.0"
-source = "git+https://github.com/ductus-lang/tree-sitter-ductus.git#fb4a93bc87d6286e55ebcdfbd1767ee226436c39"
+source = "git+https://github.com/ductus-lang/tree-sitter-ductus.git#9d2b2f2b4fac918d508866dcd1d7ceba87d4dae9"
 dependencies = [
  "cc",
  "tree-sitter-language",
