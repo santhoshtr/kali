@@ -3824,6 +3824,59 @@ glyph ml_ssa : U+0D37 {
   advance = h.right.x + right_bearing;
 }
 
+glyph ml_bha : U+0D2D {
+  node g = (left_bearing + 0.30x, 0.0x) dir 160 pen kpen;
+  node h = (g.pos.x - 0.3x, 0.6x) dir 90 pen kpen;
+
+  tta_left = g.pos.x + 0.10x;
+  node q = (tta_left + 0.5x - left_bearing, 1.10x) dir -10 pen kpen;
+  node r = (tta_left + 0.9x - left_bearing, 0.85x) dir -60 pen kpen;
+
+  guide arch_path = g.pos .. h.pos .. q.pos .. r.pos;
+  contour arch_outline = g.right {g.dir}
+      .. h.right
+      .. q.right {q.dir}
+      .. r.tipcap
+      .. q.left
+      .. h.left
+      .. g.tailcap
+      -- cycle;
+
+  # ml_tta starting from node r
+  node tta_a = r.pos dir 135 pen kpen;
+  node tta_b_top = (q.pos.x, 0.90x) dir left pen kpen;
+  node tta_b = (tta_left, 0.50x) dir -90 pen kpen;
+  node tta_c = tta_b.pos dir 10 pen kpen;
+  node tta_k = (tta_b.pos.x + x / 3, tta_b.pos.y) dir right pen kpen;
+  node tta_d = (r.pos.x, 0.25x) dir -90 pen kpen;
+  node tta_e = (tta_d.pos.x - 0.58x, 0.0x) dir 160 pen kpen;
+  node tta_f = (tta_left, 0.20x) dir 120 pen kpen;
+
+  guide skeleton = tta_a.pos
+      .. tta_b_top.pos
+      .. {down} tta_b.pos {corner}
+      .. tta_k.pos
+      .. {tta_d.dir} tta_d.pos
+      .. tta_e.pos
+      .. {tta_f.dir} tta_f.pos;
+  contour outline_top = tta_a.right {tta_a.dir}
+      .. tta_b_top.right
+      .. jointcap(tta_b, tta_c)
+      .. tta_d.right {tta_d.dir}
+      .. tta_e.right
+      .. tta_f.tipcap
+      .. tta_e.left {tta_e.dir + 180}
+      .. tta_d.left
+      .. tta_k.left
+      .. {corner} tta_b.pos + (pen_height / 4, 0) {80}
+      #.. q.right {q.dir}
+      .. tta_a.tailcap
+      .. cycle;
+
+  anchor bottom = point(skeleton, 4.25);
+  advance = tta_a.left.x + right_bearing;
+}
+
 glyph uni25CC : U+25CC {
   ring = 0.42x;
   r = pen_width / 2 + 0.15pen_height;
