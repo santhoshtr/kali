@@ -2091,6 +2091,115 @@ glyph ml_nna_virama_nna : "ണ്ണ" {
   advance = r.left.x + right_bearing;
 }
 
+glyph ml_nna_virama_tta : "ണ്ട" {
+  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
+  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
+  node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen;
+  node d = (b.pos.x, 0.1x) dir 180 pen kpen;
+  node e = (left_bearing, 0.6x) dir up pen kpen;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
+  node g = (f.pos.x + 0.3x, pillar_bottom + 0.1x) dir down pen kpen;
+  node h = (g.pos.x, pillar_bottom) dir down pen kpen;
+
+  guide path = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      .. e.pos
+      .. f.pos
+      .. g.pos
+      .. h.pos;
+
+  contour outline = a.right {a.dir}
+      .. b.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right {g.dir}
+      .. h.right {h.dir}
+      -- h.left
+      .. g.left {g.dir + 180}
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. {a.dir + 180} a.left
+      -- cycle;
+
+  # middle arch starts at the top of the previous pillar
+  node i = (h.left.x + pen_width / 4, h.pos.y) dir 90 pen kpen;
+  node i2 = (i.pos.x, g.pos.y) dir 90 pen kpen;
+  node k = (i.pos.x + 0.25x, 0.8x) dir right pen kpen;
+  node l = (k.pos.x + 0.25x, g.pos.y) dir down pen kpen;
+  node m = (l.pos.x, h.pos.y) dir 270 pen kpen;
+
+  guide middle_arch = i.pos {up} .. k.pos .. l.pos .. m.pos;
+
+  contour middle_arch_outline = i.right
+      -- i2.right {i.dir}
+      .. k.right {k.dir}
+      .. l.right {l.dir}
+      .. m.right
+      -- m.left
+      .. l.left {l.dir + 180}
+      .. k.left {k.dir + 180}
+      .. i2.left
+      -- i.left
+      -- cycle;
+
+  tta_left = m.left.x + 0.15x;
+  node p = m.left dir up pen kpen;
+  node p2 = l.left dir up pen kpen;
+  node q = (tta_left + 0.6x - left_bearing, 0.99x) dir 0 pen kpen;
+  node r = (tta_left + 0.9x - left_bearing, 0.85x) dir -45 pen kpen;
+
+  guide second_arch_path = p.pos .. q.pos .. r.pos;
+  contour second_arch_outline = p.right {p.dir}
+      -- p2.right {p2.dir}
+      .. q.right {q.dir}
+      .. r.tipcap
+      .. q.left
+      .. {p2.dir + 180} p2.left
+      -- p.left
+      -- cycle;
+
+  # ml_tta starting from node r
+  node tta_a = r.pos dir 135 pen kpen;
+  node tta_b_top = (q.pos.x, 0.95x) dir left pen kpen;
+  node tta_b = (tta_left, 0.55x) dir -90 pen kpen;
+  node tta_c = tta_b.pos dir 10 pen kpen;
+  node tta_k = (tta_b.pos.x + x / 3, tta_b.pos.y) dir right pen kpen;
+  node tta_d = (r.pos.x, 0.25x) dir -90 pen kpen;
+  node tta_e = (tta_d.pos.x - 0.58x, 0.0x) dir 160 pen kpen;
+  node tta_f = (tta_left, 0.20x) dir 120 pen kpen;
+
+  guide skeleton = tta_a.pos
+      .. tta_b_top.pos
+      .. {down} tta_b.pos {corner}
+      .. tta_k.pos
+      .. {tta_d.dir} tta_d.pos
+      .. tta_e.pos
+      .. {tta_f.dir} tta_f.pos;
+  contour outline_top = tta_a.right {tta_a.dir}
+      .. tta_b_top.right
+      .. jointcap(tta_b, tta_c)
+      .. tta_d.right {tta_d.dir}
+      .. tta_e.right
+      .. tta_f.tipcap
+      .. tta_e.left {tta_e.dir + 180}
+      .. tta_d.left
+      .. tta_k.left
+      .. {corner} tta_b.pos + (pen_height / 4, 0) {80}
+      .. q.right {q.dir}
+      .. tta_a.tailcap
+      .. cycle;
+
+  anchor bottom = point(skeleton, 4.25);
+  advance = tta_a.left.x + right_bearing;
+}
+
 glyph ml_chillu_nn : U+0D7A {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
   node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
