@@ -2575,21 +2575,70 @@ glyph ml_la : U+0D32 {
 
   guide skeleton = a.pos .. b.pos .. c.pos .. d.pos .. e.pos .. f.pos .. g.pos;
   contour outline = a.right {a.dir}
-      .. b.right {b.dir}
-      .. c.right {c.dir}
-      .. d.right {d.dir}
+      .. b.right
+      .. c.right
+      .. d.right
       .. e.right
-      .. f.right {f.dir}
+      .. f.right
       .. g.tipcap
-      .. f.left {f.dir + 180}
+      .. f.left
       .. e.left
-      .. d.left {d.dir + 180}
-      .. c.left {c.dir + 180}
-      .. b.left {b.dir + 180}
+      .. d.left
+      .. c.left
+      .. b.left
       .. a.tailcap
       -- cycle;
   advance = f.pos.x + right_bearing;
   anchor bottom = point(skeleton, 4.25);
+}
+
+glyph ml_la_virama_la : "ല്ല" {
+  node a = (left_bearing + 0.2x, 0.5x) dir -15 pen kpen;
+  node b = (a.pos.x + 0.4x, 0.7x) dir up pen kpen;
+  node c = (a.pos.x + 0.2x, x) dir left pen kpen;
+  node d = (left_bearing, x / 2) dir down pen kpen;
+  node e = (x / 2, 0.1x) dir right pen kpen;
+  node f = (e.pos.x + 0.5x, 0.6x) dir 90 pen kpen;
+  node g = (e.pos.x + 0.3x, 1.1x) dir 135 pen kpen;
+
+  guide skeleton = a.pos .. b.pos .. c.pos .. d.pos .. e.pos .. f.pos .. g.pos;
+  contour outline = a.right {a.dir}
+      .. b.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.tipcap
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. a.tailcap
+      -- cycle;
+
+  node r = (left_bearing + 0.2x, 1.0 * desc) dir left pen kpen;
+  node s = (left_bearing, 0.6desc) dir up pen kpen;
+  node t = (s.pos.x + 0.3x, 0.1desc) dir -10 pen kpen;
+  node u = (t.pos.x + 0.3x, 0.9 * desc) dir 10 pen kpen;
+  node v = (u.pos.x + 0.3x, s.pos.y) dir 90 pen kpen;
+  node w = (u.pos.x + 0.1x, 0) dir 170 pen kpen;
+
+  guide path = r.pos .. s.pos .. t.pos .. u.pos {u.dir} .. v.pos;
+  contour bottom_la_sign_outline = r.right {r.dir}
+      .. s.right {s.dir}
+      .. t.right
+      .. u.right
+      .. {v.dir} v.right
+      .. w.tipcap
+      .. v.left {v.dir + 180}
+      .. u.left
+      .. t.left
+      .. {s.dir + 180} s.left
+      .. r.tailcap
+      .. cycle;
+  advance = f.pos.x + right_bearing;
+  anchor bottom = point(bottom_la_sign_outline, 3.25);
 }
 
 # ള
