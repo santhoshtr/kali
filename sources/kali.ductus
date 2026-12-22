@@ -996,22 +996,44 @@ glyph ml_da : U+0D26 {
 }
 
 glyph ml_sign_i : U+0D3F {
-  node a = (-0.5x, asc - 0.1x) dir 30 pen kpen;
-  node b = (a.pos.x + 0.4x, asc) dir right pen kpen;
-  node c = (a.pos.x + 0.8x, 0.6x) dir 270 pen kpen;
-  node d = (0.1x, -2u) dir 257 pen kpen;
+  node a = (-0.8x, asc - 0.1x) dir 30 pen kpen;
+  node b = (a.pos.x + 0.6x, asc) dir right pen kpen;
+  node c = (b.pos.x + 0.4x, 0.7x) dir 270 pen kpen;
+  node d = (c.pos.x - 0.1x, 0.2x) dir 250 pen kpen;
 
   guide skeleton = a.pos .. b.pos .. c.pos .. {250} d.pos;
 
   contour innerContour = a.right {a.dir}
       .. b.right
       .. c.right
-      .. d.right
-      .. d.tip
-      .. d.left
+      .. d.tipcap
       .. c.left
       .. b.left
       .. a.tailcap
+      .. cycle;
+
+  advance = c.left.x + right_bearing;
+}
+
+glyph ml_sign_ii : U+0D40 {
+  node a = (-0.8x, asc - 0.2x) dir 150 pen kpen;
+  node a_right = (-0.8x, asc - 0.2x) dir 40 pen kpen;
+  node b = (a.pos.x + 0.6x, asc) dir -20 pen kpen;
+  node c = (b.pos.x + 0.4x, 0.7x) dir 270 pen kpen;
+  node d = (c.pos.x - 0.1x, 0.2x) dir 250 pen kpen;
+  node i = (b.pos.x, b.pos.y - 0.3x) dir 200 pen kpen;
+
+  guide skeleton = i.pos .. a.pos{corner} .. b.pos .. c.pos .. {250} d.pos;
+
+  contour innerContour = i.right {i.dir}
+      .. a.pos+(pen_width,0){corner}
+      .. {b.dir}b.right
+      .. c.right
+      .. d.tipcap
+      .. c.left
+      .. b.left
+      .. jointcap(a,a_right)
+      .. i.tailcap
       .. cycle;
 
   advance = c.left.x + right_bearing;
