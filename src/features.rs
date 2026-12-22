@@ -52,6 +52,7 @@ pub fn generate(doc: &Document, font: &Font) -> Features {
 
     let chillus = rules.chillus();
     let conjuncts = rules.conjuncts();
+    let below_base_forms = rules.spelled_out(is_below_base_form);
     let post_base_forms = rules.spelled_out(|text| POST_BASE_FORMS.contains(&text));
     let reph = rules.spelled_out(|text| text == REPH);
     let reph_conjuncts = rules.reph_conjuncts();
@@ -66,6 +67,7 @@ pub fn generate(doc: &Document, font: &Font) -> Features {
         &[("chillus", &chillus), ("conjuncts", &conjuncts)],
     );
     write_feature(&mut fea, "pref", &[("reph", &reph)]);
+    write_feature(&mut fea, "blwf", &[("below_base_forms", &below_base_forms)]);
     write_feature(&mut fea, "pstf", &[("post_base_forms", &post_base_forms)]);
     write_feature(&mut fea, "pres", &[("reph_conjuncts", &reph_conjuncts)]);
     write_feature(
@@ -249,8 +251,9 @@ impl<'a> Rules<'a> {
     }
 
     /// A variant of a sign that attaches as a mark replaces the sign after
-    /// each glyph that has the matching base anchor: `ml_sign_u.loop` with
-    /// `_bottom` replaces `ml_sign_u` after the glyphs with `bottom`.
+    /// each glyph that has the matching anchor: `ml_sign_u.loop` with
+    /// `_bottom_u` replaces `ml_sign_u` after the glyphs with `bottom_u`.
+    /// These can be marks too: the loop attaches below ്ല (mark to mark).
     fn mark_variants(&mut self) -> Vec<String> {
         let mut rules = Vec::new();
         for variant in self.glyphs.iter().filter(|g| g.variant.is_some()) {
@@ -264,7 +267,7 @@ impl<'a> Rules<'a> {
                 let bases: Vec<&str> = self
                     .glyphs
                     .iter()
-                    .filter(|g| !g.is_mark() && g.anchors.iter().any(|a| a == anchor))
+                    .filter(|g| g.anchors.iter().any(|a| a == anchor))
                     .map(|g| g.name.as_str())
                     .collect();
                 if !bases.is_empty() {
@@ -278,6 +281,18 @@ impl<'a> Rules<'a> {
         }
         rules
     }
+}
+
+/// Virama + consonant, other than the pre-base and post-base forms: ്ല.
+/// In `blwf`, the form also tells HarfBuzz that the consonant is below the
+/// base, so the consonant before the virama becomes the base.
+fn is_below_base_form(text: &str) -> bool {
+    let mut chars = text.chars();
+    chars.next() == Some(VIRAMA)
+        && chars.next().is_some_and(is_consonant)
+        && chars.next().is_none()
+        && text != REPH
+        && !POST_BASE_FORMS.contains(&text)
 }
 
 /// Two or more consonants joined by virama, and nothing else.
@@ -336,5 +351,15 @@ mod tests {
         assert!(!is_conjunct("ന്‍"));
         assert!(!is_conjunct("നു"));
         assert!(!is_conjunct("ക്ക്"));
+    }
+
+    #[test]
+    fn below_base_forms_exclude_reph_and_post_base_forms() {
+        assert!(is_below_base_form("്ല"));
+        assert!(!is_below_base_form("്ര"));
+        assert!(!is_below_base_form("്യ"));
+        assert!(!is_below_base_form("്വ"));
+        assert!(!is_below_base_form("ല്ല"));
+        assert!(!is_below_base_form("്"));
     }
 }
