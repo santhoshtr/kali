@@ -995,6 +995,43 @@ glyph ml_da : U+0D26 {
   anchor bottom_u = point(bottom_loop_path, 2);
 }
 
+glyph ml_da_virama_ra : "ദ്ര" {
+  node a = (left_bearing + 0.3x, 0.0x) dir 140 pen kpen;
+  node b = (left_bearing+0.1x, 0.40x) dir 90 pen kpen;
+  node c = (b.pos.x + x / 2, x) dir 0 pen kpen;
+  node d = (c.pos.x + 0.1x, 0.50x) dir -120 pen kpen;
+
+  guide top_roof_path = a.pos .. b.pos .. c.pos .. d.pos {left};
+  contour top_roof_outline = a.right {a.dir}
+      .. b.right {b.dir}
+      .. c.right {c.dir}
+      .. d.tipcap
+      .. c.left {c.dir + 180}
+      .. b.left {b.dir + 180}
+      .. {a.dir + 180} a.left
+      .. a.tailcap
+      .. cycle;
+
+  node e = d.pos dir 20 pen kpen;
+  node f = (e.pos.x + x / 3, 0.22x) dir -90 pen kpen;
+  node g = (c.pos.x , 0.8desc) dir 180 pen kpen;
+  node h = (left_bearing, 0.15x) dir 100 pen kpen;
+  guide bottom_loop_path = e.pos .. f.pos .. g.pos .. h.pos;
+
+  contour bottom_loop_outline = e.right {e.dir}
+      .. f.right {f.dir}
+      .. g.right {g.dir}
+      .. h.tipcap
+      .. g.left
+      .. f.left
+      .. {e.dir + 180} e.left
+      .. e.tailcap
+      -- cycle;
+
+  advance = f.left.x + right_bearing;
+  anchor bottom_u = point(bottom_loop_path, 2);
+}
+
 glyph ml_sign_i : U+0D3F {
   node a = (-0.8x, asc - 0.1x) dir 30 pen kpen;
   node b = (a.pos.x + 0.6x, asc) dir right pen kpen;
@@ -1021,18 +1058,18 @@ glyph ml_sign_ii : U+0D40 {
   node b = (a.pos.x + 0.6x, asc) dir -20 pen kpen;
   node c = (b.pos.x + 0.4x, 0.7x) dir 270 pen kpen;
   node d = (c.pos.x - 0.1x, 0.2x) dir 250 pen kpen;
-  node i = (b.pos.x-0.2x, b.pos.y - 0.1x) dir 260 pen kpen;
+  node i = (b.pos.x - 0.2x, b.pos.y - 0.1x) dir 260 pen kpen;
 
-  guide skeleton = i.pos .. a.pos{corner} .. b.pos .. c.pos .. {250} d.pos;
+  guide skeleton = i.pos .. a.pos {corner} .. b.pos .. c.pos .. {250} d.pos;
 
   contour innerContour = i.right {i.dir}
-      .. {120}a.pos+(pen_width,0){60}
-      .. {b.dir}b.right
+      .. {120} a.pos + (pen_width, 0) {60}
+      .. {b.dir} b.right
       .. c.right
       .. d.tipcap
       .. c.left
       .. b.left
-      .. jointcap(a,a_right)
+      .. jointcap(a, a_right)
       .. i.tailcap
       .. cycle;
 
