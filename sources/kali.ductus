@@ -1016,17 +1016,17 @@ glyph ml_sign_i : U+0D3F {
 }
 
 glyph ml_sign_ii : U+0D40 {
-  node a = (-0.8x, asc - 0.2x) dir 150 pen kpen;
-  node a_right = (-0.8x, asc - 0.2x) dir 40 pen kpen;
+  node a = (-0.8x, asc - 0.1x) dir 120 pen kpen;
+  node a_right = (-0.8x, asc - 0.1x) dir 40 pen kpen;
   node b = (a.pos.x + 0.6x, asc) dir -20 pen kpen;
   node c = (b.pos.x + 0.4x, 0.7x) dir 270 pen kpen;
   node d = (c.pos.x - 0.1x, 0.2x) dir 250 pen kpen;
-  node i = (b.pos.x, b.pos.y - 0.3x) dir 200 pen kpen;
+  node i = (b.pos.x-0.2x, b.pos.y - 0.1x) dir 260 pen kpen;
 
   guide skeleton = i.pos .. a.pos{corner} .. b.pos .. c.pos .. {250} d.pos;
 
   contour innerContour = i.right {i.dir}
-      .. a.pos+(pen_width,0){corner}
+      .. {120}a.pos+(pen_width,0){60}
       .. {b.dir}b.right
       .. c.right
       .. d.tipcap
