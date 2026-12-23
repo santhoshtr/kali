@@ -3748,16 +3748,16 @@ glyph ml_virama_ya : "്യ" {
 
 # virama / chandrakkala = ്
 glyph ml_virama : U+0D4D {
-  node a = (-4left_bearing, asc) dir -90 pen kpen;
-  node b = (a.pos.x + 0.3x, a.pos.y - 0.4x) dir 0 pen kpen;
-  node c = (a.pos.x + 0.6x, a.pos.y) dir 90 pen kpen;
-  guide path = a.pos .. b.pos .. c.pos {100};
+  node a = (-5left_bearing, asc) dir -80 pen kpen;
+  node b = (a.pos.x + 0.3x, a.pos.y - 0.2x) dir 0 pen kpen;
+  node c = (a.pos.x + 0.6x, a.pos.y) dir 80 pen kpen;
+  guide path = a.pos .. b.pos .. c.pos;
   contour outline = a.right {a.dir}
       .. b.right
       .. c.right
       -- c.left
       .. b.left
-      .. a.left
+      .. {a.dir+180}a.left
       -- cycle;
   advance = c.right.x;
 }
