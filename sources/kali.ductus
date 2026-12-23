@@ -4248,6 +4248,82 @@ glyph ml_ma_virama_pa : "മ്പ" {
   advance = v.left.x + right_bearing;
 }
 
+glyph ml_ma_virama_pa_virama_ra : "മ്പ്ര" {
+  node g = (left_bearing + 0.40x, 0.1x) dir 177 pen kpen;
+  node h = (g.pos.x - 0.3x, 0.6x) dir 80 pen kpen;
+  node i = (h.pos.x + 0.3x, 0.80x) dir -20 pen kpen;
+  node j = (i.pos.x + x / 4, pillar_bottom) dir down pen kpen;
+
+  guide bottom_loop_path = g.pos .. h.pos .. i.pos .. {down} j.pos;
+  contour bottom_loop_outline = g.right {g.dir}
+      .. h.right
+      .. i.right {i.dir}
+      .. j.right {j.dir}
+      -- j.left {j.dir + 180}
+      .. i.left
+      .. h.left
+      .. g.tailcap
+      -- cycle;
+
+  node p = j.left dir up pen kpen;
+  node q = (p.pos.x + 0.30x, 0.8x) dir right pen kpen;
+  node r = (q.pos.x + 0.30x, 0.5x) dir down pen kpen;
+
+  s = (q.pos.x + 0.0x, 0);
+  node s_down = s dir 200 pen kpen;
+  node s_right = s dir 10 pen kpen;
+  t = (s.x + 0.60x, s.y);
+  node t_right = (t.x, s.y) dir -10 pen kpen;
+  node t_up = (t.x, s.y) dir 100 pen kpen;
+  node u = (t.x * 0.95, 0.5x) dir 100 pen kpen;
+  node v = (t.x * 0.99, 1.1x) dir 45 pen kpen;
+  guide right_path = p.pos
+      .. q.pos
+      .. r.pos
+      .. s_down.pos
+      -- t_up.pos {100}
+      .. u.pos
+      .. v.pos;
+
+  inner1 = intersection(u.right .. t_up.left, t_right.left .. s_right.left);
+  inner2 = intersection(r.right .. s, s_right.left .. t_right.left);
+
+  contour right_outline = p.right {p.dir}
+      .. q.right {q.dir}
+      .. r.right {r.dir}
+      .. jointcap(s_down, s_right)
+      .. jointcap(t_right, t_up)
+      .. u.right
+      .. v.right
+      .. v.tip
+      .. v.left
+      .. u.left
+      .. {corner} inner1 {170}
+      .. inner2 {corner}
+      -- s
+      .. r.left
+      .. q.left {q.dir + 180}
+      .. p.left
+      -- cycle;
+
+  node ra_p = t_right.pos dir -90 pen kpen;
+  node ra_q1 = (r.pos.x, desc) dir left pen kpen;
+  node ra_q2 = (g.pos.x, desc) dir left pen kpen;
+  node ra_r = (0, 0.2x) dir 90 pen kpen;
+  guide ra_sign_path = ra_p.pos {ra_p.dir} .. ra_q1.pos .. ra_q2.pos .. ra_r.pos;
+  contour ra_sign_outline = ra_p.right {ra_p.dir}
+      .. ra_q1.right
+      .. ra_q2.right
+      .. ra_r.right
+      -- ra_r.left
+      .. ra_q2.left
+      .. ra_q1.left
+      .. {ra_p.dir + 180} ra_p.left
+      -- cycle;
+  anchor bottom_u = point(ra_sign_path, 0.5);
+  advance = v.left.x + right_bearing;
+}
+
 glyph period : U+002E {
   node a = (left_bearing, pen_height / 2) dir right pen kpen;
   node b = (a.pos.x + pen_height, a.pos.y) dir right pen kpen;
