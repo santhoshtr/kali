@@ -665,6 +665,59 @@ glyph ml_ka : U+0D15 {
   anchor bottom_la = la_sign_attachment(advance);
 }
 
+glyph ml_ka_sign_vocalic_r : "കൃ" {
+  node a = (left_bearing + 0.1x, 0.7x) dir 70 pen kpen;
+  node b = (a.pos.x + 0.4x, x) dir 0 pen kpen;
+  node c = (b.pos.x + 0.3x, 0.7x) dir -80 pen kpen;
+  node d = (c.pos.x - 0.2x, 0.2x) dir left pen kpen;
+  node e = (b.pos.x, 0.43x) dir 90 pen kpen;
+
+  node f = e.pos dir -90 pen kpen;
+  node g = (f.pos.x + x / 3, 0.30x) dir down pen kpen;
+  node h = (e.pos.x - 0.2x, 0.0x) dir 180 pen kpen;
+  node i = (a.pos.x, 0.3x) dir 70 pen kpen;
+  node j = (g.pos.x + x / 4, 0.30x) dir -80 pen kpen;
+  node k = (c.pos.x, desc) dir left pen kpen;
+  node l = (k.pos.x - 0.3x, desc / 2) dir up pen kpen;
+  node m = (k.pos.x + 0.3x, desc / 3) dir -30 pen kpen;
+
+  guide top_roof_path = a.pos .. b.pos .. e.pos {left};
+  contour top_roof_outline = a.right {a.dir}
+      .. b.right {b.dir}
+      .. c.right {c.dir}
+      .. d.right {d.dir}
+      .. {e.dir} e.right
+      -- e.left {e.dir + 180}
+      .. d.left {d.dir + 180}
+      .. c.left {c.dir + 180}
+      .. b.left {b.dir + 180}
+      .. a.tailcap
+      -- cycle;
+  guide bottom_loop_path = f.pos
+      .. g.pos
+      .. h.pos
+      .. i.pos
+      .. {down} j.pos
+      .. {210} k.pos;
+  contour bottom_loop_outline = f.right {f.dir}
+      .. h.right
+      .. i.right {i.dir}
+      .. j.right {j.dir}
+      .. k.right
+      .. l.right {l.dir}
+      .. m.tipcap
+      .. l.left
+      .. k.left
+      .. j.left
+      .. i.left {i.dir + 180}
+      .. h.left
+      .. f.left
+      -- cycle;
+  advance = j.left.x + right_bearing;
+  anchor top = (b.pos.x, 0);
+  anchor bottom_la = la_sign_attachment(advance);
+}
+
 glyph ml_ka_virama_ka : "ക്ക" {
   node a = (left_bearing + 0.1x, 0.7x) dir 70 pen kpen;
   node b = (a.pos.x + 0.4x, x) dir 0 pen kpen;
