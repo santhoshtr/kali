@@ -1404,7 +1404,7 @@ glyph ml_ra_sign_u : "രു" {
       .. i_right.pos + (0.05x, 0.00x) {corner}
       .. h.left
       .. g.left
-      .. f.left 
+      .. f.left
       .. e.left {e.dir + 180}
       .. d.left
       .. c.left {c.dir + 180}
@@ -1461,7 +1461,7 @@ glyph ml_ra_sign_uu : "രൂ" {
       .. i_right.pos + (0.05x, 0.00x) {corner}
       .. h.left
       .. g.left
-      .. f.left 
+      .. f.left
       .. e.left {e.dir + 180}
       .. d.left
       .. c.left {c.dir + 180}
@@ -5507,4 +5507,25 @@ glyph ml_dot_reph : U+0D4E {
   contour dot = circle(c, r);
   anchor _top = (0, 0);
   advance = 0;
+}
+
+glyph ml_sign_vocalic_r : U+0D43 {
+  node a = (0, 0.8x) dir -30 pen kpen;
+  node b = (a.pos.x + 0.3x, 0.3x) dir -90 pen kpen;
+  node c = (b.pos.x - 0.4x, desc) dir left pen kpen;
+  node d = (c.pos.x - 0.35x, desc / 2) dir 90 pen kpen;
+  node e = (d.pos.x + 0.50x, desc / 3) dir -30 pen kpen;
+
+  guide path_handle = a.pos .. b.pos .. {c.dir} c.pos .. {d.dir} d.pos .. e.pos;
+  contour outline_handle = a.right {a.dir}
+      .. b.right
+      .. c.right
+      .. d.right {d.dir}
+      .. e.tipcap
+      .. {d.dir + 180} d.left
+      .. c.left
+      .. b.left
+      .. a.tailcap
+      .. cycle;
+  advance = b.pos.x + right_bearing;
 }
