@@ -1337,9 +1337,9 @@ glyph ml_rra : U+0D31 {
 
 glyph ml_ra : U+0D30 {
   node a = (left_bearing + 0.3x, -0.1x) dir 140 pen kpen;
-  node b = (left_bearing, 0.4x) dir up pen kpen_thin;
+  node b = (left_bearing, 0.4x) dir up pen kpen;
   node c = (left_bearing + 0.5x, x) dir right pen kpen;
-  node d = (c.pos.x + 0.5x, x / 2) dir down pen kpen_thin;
+  node d = (c.pos.x + 0.5x, x / 2) dir down pen kpen;
   node e = (a.pos.x + 0.4x, 0) dir left pen kpen;
   node f = (c.pos.x - 0.1x, 0.4x) dir 80 pen kpen;
   node g = (e.pos.x + 0.1x, 0.6x) dir -10 pen kpen;
@@ -1361,6 +1361,115 @@ glyph ml_ra : U+0D30 {
       .. cycle;
 
   advance = d.left.x + right_bearing;
+}
+
+glyph ml_ra_sign_u : "രു" {
+  node a = (left_bearing + 0.3x, -0.1x) dir 140 pen kpen;
+  node b = (left_bearing, 0.4x) dir up pen kpen;
+  node c = (left_bearing + 0.5x, x) dir right pen kpen;
+  node d = (c.pos.x + 0.5x, x / 2) dir down pen kpen;
+  node e = (a.pos.x + 0.4x, 0) dir left pen kpen;
+  node f = (c.pos.x - 0.1x, 0.4x) dir 90 pen kpen;
+  node g = (e.pos.x + 0.3x, 1.0x) dir 10 pen kpen;
+  node h = (g.pos.x + 0.4x, 0.75x) dir down pen kpen;
+  node i_left = (h.pos.x - 0.2x, 0.5x) dir 190 pen kpen;
+  node i_right = i_left.pos dir -10 pen kpen;
+  node j = (h.pos.x + 0.1x, 0.25x) dir down pen kpen;
+  node k = (i_left.pos.x - 0.1x, 0.0x) dir 180 pen kpen;
+
+  guide skeleton = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      .. e.pos
+      .. f.pos
+      .. g.pos
+      .. h.pos
+      .. {i_left.dir} i_left.pos {i_right.dir}
+      .. j.pos
+      .. k.pos;
+
+  contour outline = a.right {a.dir}
+      .. b.right
+      .. c.right {c.dir}
+      .. d.right
+      .. e.right {e.dir}
+      .. f.right
+      .. g.right {g.dir}
+      .. h.right {h.dir}
+      .. jointcap(i_left, i_right)
+      .. j.right {j.dir}
+      .. k.tipcap
+      .. j.left
+      .. i_right.pos + (0.05x, 0.00x) {corner}
+      .. h.left
+      .. g.left
+      .. f.left 
+      .. e.left {e.dir + 180}
+      .. d.left
+      .. c.left {c.dir + 180}
+      .. b.left
+      .. a.tailcap
+      .. cycle;
+
+  advance = j.left.x + right_bearing;
+}
+
+glyph ml_ra_sign_uu : "രൂ" {
+  node a = (left_bearing + 0.3x, -0.1x) dir 140 pen kpen;
+  node b = (left_bearing, 0.4x) dir up pen kpen;
+  node c = (left_bearing + 0.5x, x) dir right pen kpen;
+  node d = (c.pos.x + 0.5x, x / 2) dir down pen kpen;
+  node e = (a.pos.x + 0.4x, 0) dir left pen kpen;
+  node f = (c.pos.x - 0.1x, 0.4x) dir 90 pen kpen;
+  node g = (e.pos.x + 0.3x, 1.0x) dir 10 pen kpen;
+  node h = (g.pos.x + 0.4x, 0.75x) dir down pen kpen;
+  node i_left = (h.pos.x - 0.2x, 0.5x) dir 190 pen kpen;
+  node i_right = i_left.pos dir -10 pen kpen;
+  node j = (h.pos.x + 0.1x, 0.1x) dir down pen kpen;
+  node o = (e.pos.x, desc) dir 180 pen kpen;
+  node p = (0, 0.2x) dir up pen kpen;
+
+  guide skeleton = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      .. e.pos
+      .. f.pos
+      .. g.pos
+      .. h.pos
+      .. {i_left.dir} i_left.pos {i_right.dir}
+      .. j.pos
+      .. {o.dir} o.pos
+      .. p.pos;
+
+  contour outline = a.right {a.dir}
+      .. b.right
+      .. c.right {c.dir}
+      .. d.right
+      .. e.right {e.dir}
+      .. f.right
+      .. g.right {g.dir}
+      .. h.right {h.dir}
+      .. jointcap(i_left, i_right)
+      .. j.right {j.dir}
+      .. o.right
+      .. p.right
+      -- p.left
+      .. o.left
+      .. j.left
+      .. i_right.pos + (0.05x, 0.00x) {corner}
+      .. h.left
+      .. g.left
+      .. f.left 
+      .. e.left {e.dir + 180}
+      .. d.left
+      .. c.left {c.dir + 180}
+      .. b.left
+      .. a.tailcap
+      .. cycle;
+
+  advance = j.left.x + right_bearing;
 }
 
 glyph ml_rra_virama_rra : "റ്റ" {
