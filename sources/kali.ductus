@@ -809,6 +809,94 @@ glyph ml_ka_virama_ka_sign_u : "ക്കു" {
   advance = max(n.left.x, q.left.x) + right_bearing;
 }
 
+glyph ml_ka_virama_ka_sign_uu : "ക്കൂ" {
+  node a = (left_bearing + 0.1x, 0.7x) dir 70 pen kpen;
+  node b = (a.pos.x + 0.4x, x) dir 0 pen kpen;
+  node c = (b.pos.x + 0.3x, 0.7x) dir -80 pen kpen;
+  node d = (c.pos.x - 0.2x, 0.2x) dir left pen kpen;
+  node e = (b.pos.x, 0.43x) dir 90 pen kpen;
+
+  node f = e.pos dir -90 pen kpen;
+  node g = (f.pos.x + x / 3, 0.30x) dir down pen kpen;
+  node h = (e.pos.x - 0.2x, 0.0x) dir 180 pen kpen;
+  node i = (a.pos.x, 0.3x) dir 70 pen kpen;
+  node j = (g.pos.x + 0.4x, 0.33x) dir -90 pen kpen;
+  node k = (j.pos.x - x / 6, 0.1x) dir 180 pen kpen;
+  node l = (g.pos.x, 0.5x) dir 90 pen kpen;
+  node m = (l.pos.x + 0.5x, 0.9x) dir 0 pen kpen;
+  # The u sign: the last stroke bends in at the middle, like a 3. The
+  # bend is a corner: the stroke arrives going left (p_in) and leaves
+  # going right (p_out).
+  node n = (m.pos.x + 0.3x, 0.65x) dir down pen kpen;
+  p = (m.pos.x , 0.42x);
+  node p_in = p dir 200 pen kpen;
+  node p_out = p dir 0 pen kpen;
+  node q = (m.pos.x + 0.32x, 0.18x) dir down pen kpen;
+  # The uu sign: below the 3, a tail as in ml_u. The stroke goes down to
+  # the left (h_tail), turns sharply and runs back to the right (i_tail).
+  node h_tail = (g.pos.x, 0.75 * desc) dir 210 pen kpen;
+  node h_tail_right = h_tail.pos dir 20 pen kpen;
+  node i_tail = (q.pos.x + right_bearing, h_tail.pos.y) dir -10 pen kpen;
+  inner = intersection(h_tail.left .. q.left, h_tail_right.left .. i_tail.left);
+
+  guide top_roof_path = a.pos
+      .. b.pos {b.dir}
+      .. c.pos
+      .. d.pos {d.dir}
+      .. e.pos {left};
+  contour top_roof_outline = a.right {a.dir}
+      .. b.right {b.dir}
+      .. c.right {c.dir}
+      .. d.right {d.dir}
+      .. {e.dir} e.right
+      -- e.left {e.dir + 180}
+      .. d.left {d.dir + 180}
+      .. c.left {c.dir + 180}
+      .. b.left {b.dir + 180}
+      .. a.tailcap
+      -- cycle;
+  guide bottom_loop_path = f.pos
+      .. g.pos
+      .. h.pos
+      .. i.pos
+      .. {j.dir} j.pos
+      .. {k.dir} k.pos
+      .. l.pos
+      .. m.pos
+      .. n.pos
+      .. {p_in.dir} p
+      -- p + 0.01 * unitvec(p_out.dir) {p_out.dir}
+      .. q.pos
+      .. h_tail.pos
+      -- i_tail.pos;
+  contour bottom_loop_outline = f.right {f.dir}
+      .. h.right
+      .. i.right {i.dir}
+      .. j.right {j.dir}
+      .. k.right
+      .. l.right {l.dir}
+      .. m.right
+      .. {n.dir}n.right
+      .. jointcap(p_in, p_out)
+      .. q.right {q.dir}
+      .. h_tail.tipcap
+      .. i_tail.tipcap
+      .. inner {corner}
+      -- h_tail_right.pos
+      .. q.left {q.dir + 180}
+      .. {p_out.dir + 180} p_out.pos+(0.1x,0.0) {p_in.dir + 180}
+      .. n.left
+      .. m.left
+      .. l.left {l.dir + 180}
+      .. k.left {k.dir + 180}
+      .. j.left {j.dir + 180}
+      .. i.left {i.dir + 180}
+      .. h.left
+      .. f.left
+      -- cycle;
+  advance = max(max(n.left.x, q.left.x) + right_bearing, i_tail.left.x);
+}
+
 glyph ml_ka_sign_u : "കു" {
   node a = (left_bearing + 0.1x, 0.7x) dir 70 pen kpen;
   node b = (a.pos.x + 0.4x, x) dir 0 pen kpen;
