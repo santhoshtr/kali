@@ -664,6 +664,57 @@ glyph ml_ka : U+0D15 {
   anchor bottom_la = la_sign_attachment(advance);
 }
 
+glyph ml_ka_virama_ra : "ക്ര" {
+  node a = (left_bearing + 0.1x, 0.7x) dir 70 pen kpen;
+  node b = (a.pos.x + 0.4x, x) dir 0 pen kpen;
+  node c = (b.pos.x + 0.3x, 0.7x) dir -80 pen kpen;
+  node d = (c.pos.x - 0.2x, 0.2x) dir left pen kpen;
+  node e = (b.pos.x, 0.43x) dir 90 pen kpen;
+
+  node f = e.pos dir -90 pen kpen;
+  node g = (f.pos.x + x / 3, 0.30x) dir down pen kpen;
+  node h = (e.pos.x - 0.2x, 0.0x) dir 180 pen kpen;
+  node i = (a.pos.x, 0.3x) dir 70 pen kpen;
+  node j = (g.pos.x + x / 4, 0.0) dir down pen kpen;
+  node k = (b.pos.x, desc) dir 180 pen kpen;
+  node l = (0, 0.2x) dir 90 pen kpen;
+
+  guide top_roof_path = a.pos .. b.pos .. e.pos {left};
+  contour top_roof_outline = a.right {a.dir}
+      .. b.right {b.dir}
+      .. c.right {c.dir}
+      .. d.right {d.dir}
+      .. {e.dir} e.right
+      -- e.left {e.dir + 180}
+      .. d.left {d.dir + 180}
+      .. c.left {c.dir + 180}
+      .. b.left {b.dir + 180}
+      .. a.tailcap
+      -- cycle;
+  guide bottom_loop_path = f.pos
+      .. g.pos
+      .. h.pos
+      .. i.pos
+      .. {down} j.pos
+      .. {180} k.pos
+      .. {90} l.pos;
+  contour bottom_loop_outline = f.right {f.dir}
+      .. h.right
+      .. i.right {i.dir}
+      .. j.right {j.dir}
+      .. k.right
+      .. l.right
+      -- l.left
+      .. k.left
+      .. j.left
+      .. i.left {i.dir + 180}
+      .. h.left
+      .. f.left
+      -- cycle;
+  advance = j.left.x + right_bearing;
+  anchor bottom_la = la_sign_attachment(advance);
+}
+
 glyph ml_anusvara : U+0D02 {
   xradius = 0.3x;
   yradius = 0.3x * 1.2;
@@ -997,7 +1048,7 @@ glyph ml_da : U+0D26 {
 
 glyph ml_da_virama_ra : "ദ്ര" {
   node a = (left_bearing + 0.3x, 0.0x) dir 140 pen kpen;
-  node b = (left_bearing+0.1x, 0.40x) dir 90 pen kpen;
+  node b = (left_bearing + 0.1x, 0.40x) dir 90 pen kpen;
   node c = (b.pos.x + x / 2, x) dir 0 pen kpen;
   node d = (c.pos.x + 0.1x, 0.50x) dir -120 pen kpen;
 
@@ -1014,7 +1065,7 @@ glyph ml_da_virama_ra : "ദ്ര" {
 
   node e = d.pos dir 20 pen kpen;
   node f = (e.pos.x + x / 3, 0.22x) dir -90 pen kpen;
-  node g = (c.pos.x , 0.8desc) dir 180 pen kpen;
+  node g = (c.pos.x, 0.8desc) dir 180 pen kpen;
   node h = (left_bearing, 0.15x) dir 100 pen kpen;
   guide bottom_loop_path = e.pos .. f.pos .. g.pos .. h.pos;
 
@@ -3757,7 +3808,7 @@ glyph ml_virama : U+0D4D {
       .. c.right
       -- c.left
       .. b.left
-      .. {a.dir+180}a.left
+      .. {a.dir + 180} a.left
       -- cycle;
   advance = c.right.x;
 }
@@ -4228,7 +4279,10 @@ glyph ml_ba_virama_ra : "ബ്ര" {
   node ra_q1 = (r.pos.x, desc) dir left pen kpen;
   node ra_q2 = (d.pos.x, desc) dir left pen kpen;
   node ra_r = (0, 0.2x) dir 90 pen kpen;
-  guide ra_sign_path = ra_p.pos {ra_p.dir} .. ra_q1.pos ..ra_q2.pos.. ra_r.pos;
+  guide ra_sign_path = ra_p.pos {ra_p.dir}
+      .. ra_q1.pos
+      .. ra_q2.pos
+      .. ra_r.pos;
   contour ra_sign_outline = ra_p.right {ra_p.dir}
       .. ra_q1.right
       .. ra_q2.right
@@ -4365,7 +4419,10 @@ glyph ml_ma_virama_pa_virama_ra : "മ്പ്ര" {
   node ra_q1 = (r.pos.x, desc) dir left pen kpen;
   node ra_q2 = (g.pos.x, desc) dir left pen kpen;
   node ra_r = (0, 0.2x) dir 90 pen kpen;
-  guide ra_sign_path = ra_p.pos {ra_p.dir} .. ra_q1.pos .. ra_q2.pos .. ra_r.pos;
+  guide ra_sign_path = ra_p.pos {ra_p.dir}
+      .. ra_q1.pos
+      .. ra_q2.pos
+      .. ra_r.pos;
   contour ra_sign_outline = ra_p.right {ra_p.dir}
       .. ra_q1.right
       .. ra_q2.right
