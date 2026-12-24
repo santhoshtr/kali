@@ -3481,6 +3481,52 @@ glyph ml_ga : U+0D17 {
   anchor bottom_la = la_sign_attachment(advance);
 }
 
+glyph ml_ga_sign_u : "ഗു" {
+  node a = (left_bearing + 0.2x, x) dir 210 pen kpen;
+  node b = (a.pos.x - 0.2x, 0.45x) dir 290 pen kpen;
+  node c_down = (a.pos.x + 0.15x, -0.0x) dir -10 pen kpen;
+  node c_up = c_down.pos dir 80 pen kpen;
+  node d = (c_down.pos.x + 0.0x, 0.5x) dir 80 pen kpen;
+  node e = (d.pos.x + 0.4x, 0.9x) dir right pen kpen;
+  node f = (e.pos.x + 0.3x, 0.47x) dir down pen kpen;
+  # The u sign: a tail below the letter, as in ml_u. The stroke goes on
+  # down from f to the left (h_tail), turns sharply and runs back to the
+  # right (i_tail).
+  node h_tail = (b.pos.x + 0.2x, 0.75 * desc) dir 210 pen kpen;
+  node h_tail_right = h_tail.pos dir 20 pen kpen;
+  node i_tail = (f.pos.x + right_bearing, h_tail.pos.y) dir -10 pen kpen;
+  inner = intersection(h_tail.left .. f.left, h_tail_right.left .. i_tail.left);
+
+  guide skeleton = a.pos
+      .. b.pos
+      .. c_down.pos {corner}
+      .. d.pos
+      .. e.pos
+      .. f.pos
+      .. h_tail.pos
+      -- i_tail.pos;
+
+  contour outline = a.right {a.dir}
+      .. b.right
+      .. jointcap(c_down, c_up)
+      .. d.right {d.dir}
+      .. e.right {e.dir}
+      .. f.right {f.dir}
+      .. h_tail.tipcap
+      .. i_tail.tipcap
+      .. inner {corner}
+      -- h_tail_right.pos
+      .. f.left {f.dir + 180}
+      .. e.left {e.dir + 180}
+      .. d.left {d.dir + 180}
+      .. c_down.pos + (0, pen_height / 2) {corner}
+      .. b.left
+      .. a.left
+      -- cycle;
+
+  advance = i_tail.left.x;
+}
+
 glyph ml_ga_virama_ra : "ഗ്ര" {
   node a = (left_bearing + 0.2x, x) dir 210 pen kpen;
   node b = (a.pos.x - 0.2x, 0.45x) dir 290 pen kpen;
