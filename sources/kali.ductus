@@ -1257,10 +1257,10 @@ glyph ml_ja : U+0D1C {
   node i = h.left - (pen_width / 2, 0) dir 90 pen kpen;
   node j = (i.pos.x + 0.4x, 0.9x) dir 0 pen kpen;
   node k = (j.pos.x + 0.2x, 0.4x) dir 260 pen kpen;
-  node l = (c.pos.x, 0.60 * desc) dir 190 pen kpen;
+  node l = (c.pos.x, 0.50 * desc) dir 190 pen kpen;
   node l_right = (f.pos.x, 0.75 * desc) dir 40 pen kpen;
-  node m = (j.pos.x, -0.1x) dir -10 pen kpen;
-  node n = (m.pos.x + 0.4x, -0.2x) dir down pen kpen;
+  node m = (j.pos.x, 0.0x) dir -10 pen kpen;
+  node n = (m.pos.x + 0.4x, -0.15x) dir down pen kpen;
   node o = (n.pos.x - 0.4x, desc) dir 120 pen kpen;
 
   guide right_arch = i.pos
