@@ -5,8 +5,9 @@ FAMILY := Kali
 UFODIR := sources/ufo
 FONTSDIR := fonts
 BIN := target/release/kali
+INSTALLDIR ?= $(HOME)/.local/share/fonts/$(FAMILY)
 
-.PHONY: all ufo build clean $(BIN)
+.PHONY: all ufo build install clean $(BIN)
 
 all: build
 
@@ -19,6 +20,11 @@ ufo: $(BIN)
 build: ufo
 	@mkdir -p $(FONTSDIR)
 	fontc -o $(FONTSDIR)/$(FAMILY)-variable.ttf $(FAMILY).designspace
+
+install: build
+	@mkdir -p $(INSTALLDIR)
+	@cp $(FONTSDIR)/*.ttf $(INSTALLDIR)
+	@fc-cache -f $(INSTALLDIR)
 
 clean:
 	rm -rf $(FONTSDIR) $(UFODIR)
