@@ -661,6 +661,7 @@ glyph ml_ka : U+0D15 {
       .. f.left
       -- cycle;
   advance = j.left.x + right_bearing;
+  anchor top = (b.pos.x, 0);
   anchor bottom_la = la_sign_attachment(advance);
 }
 
@@ -821,7 +822,7 @@ glyph ml_ka_virama_ka_sign_u : "ക്കു" {
   # bend is a corner: the stroke arrives going left (p_in) and leaves
   # going right (p_out).
   node n = (m.pos.x + 0.3x, 0.65x) dir down pen kpen;
-  p = (m.pos.x , 0.42x);
+  p = (m.pos.x, 0.42x);
   node p_in = p dir 200 pen kpen;
   node p_out = p dir 0 pen kpen;
   node q = (m.pos.x + 0.32x, 0.18x) dir down pen kpen;
@@ -863,12 +864,12 @@ glyph ml_ka_virama_ka_sign_u : "ക്കു" {
       .. k.right
       .. l.right {l.dir}
       .. m.right
-      .. {n.dir}n.right
+      .. {n.dir} n.right
       .. jointcap(p_in, p_out)
       .. q.right
       .. o.tipcap
       .. q.left
-      .. {p_out.dir + 180} p_out.pos+(0.1x,0.0) {p_in.dir + 180}
+      .. {p_out.dir + 180} p_out.pos + (0.1x, 0.0) {p_in.dir + 180}
       .. n.left
       .. m.left
       .. l.left {l.dir + 180}
@@ -900,7 +901,7 @@ glyph ml_ka_virama_ka_sign_uu : "ക്കൂ" {
   # bend is a corner: the stroke arrives going left (p_in) and leaves
   # going right (p_out).
   node n = (m.pos.x + 0.3x, 0.65x) dir down pen kpen;
-  p = (m.pos.x , 0.42x);
+  p = (m.pos.x, 0.42x);
   node p_in = p dir 200 pen kpen;
   node p_out = p dir 0 pen kpen;
   node q = (m.pos.x + 0.32x, 0.18x) dir down pen kpen;
@@ -948,7 +949,7 @@ glyph ml_ka_virama_ka_sign_uu : "ക്കൂ" {
       .. k.right
       .. l.right {l.dir}
       .. m.right
-      .. {n.dir}n.right
+      .. {n.dir} n.right
       .. jointcap(p_in, p_out)
       .. q.right {q.dir}
       .. h_tail.tipcap
@@ -956,7 +957,7 @@ glyph ml_ka_virama_ka_sign_uu : "ക്കൂ" {
       .. inner {corner}
       -- h_tail_right.pos
       .. q.left {q.dir + 180}
-      .. {p_out.dir + 180} p_out.pos+(0.1x,0.0) {p_in.dir + 180}
+      .. {p_out.dir + 180} p_out.pos + (0.1x, 0.0) {p_in.dir + 180}
       .. n.left
       .. m.left
       .. l.left {l.dir + 180}
@@ -1398,7 +1399,7 @@ glyph ml_ta_sign_u : "തു" {
   # The u sign: a tail below the letter, as in ml_u. The stroke goes on
   # down from h to the left (h_tail), turns sharply and runs back to the
   # right (i_tail).
-  node h_tail = (c.pos.x , 0.75 * desc) dir 210 pen kpen;
+  node h_tail = (c.pos.x, 0.75 * desc) dir 210 pen kpen;
   node h_tail_right = h_tail.pos dir 20 pen kpen;
   node i_tail = (h.pos.x + right_bearing, h_tail.pos.y) dir -10 pen kpen;
   inner = intersection(h_tail.left .. h.left, h_tail_right.left .. i_tail.left);
@@ -1455,7 +1456,7 @@ glyph ml_ta_sign_uu : "തൂ" {
   node p_in = p dir 200 pen kpen;
   node p_out = p dir -20 pen kpen;
   node q = (g.pos.x + 0.42x, 0.1x) dir -90 pen kpen;
-  node h_tail = (c.pos.x , 0.75 * desc) dir 210 pen kpen;
+  node h_tail = (c.pos.x, 0.75 * desc) dir 210 pen kpen;
   node h_tail_right = h_tail.pos dir 20 pen kpen;
   node i_tail = (q.pos.x + right_bearing, h_tail.pos.y) dir -10 pen kpen;
   inner = intersection(h_tail.left .. q.left, h_tail_right.left .. i_tail.left);
@@ -5336,4 +5337,12 @@ glyph ml_chillu_ll : U+0D7E {
 
   advance = f.left.x + right_bearing;
   anchor bottom_la = la_sign_attachment(advance);
+}
+
+glyph ml_dot_reph : U+0D4E {
+  r = pen_height / 2;
+  c = (0, asc + r / 2);
+  contour dot = circle(c, r);
+  anchor _top = (0, 0);
+  advance = 0;
 }
