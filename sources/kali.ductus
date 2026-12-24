@@ -2809,6 +2809,99 @@ glyph ml_nna : U+0D23 {
   advance = r.left.x + right_bearing;
 }
 
+glyph ml_nna_virama_ttha : "ണ്ഠ" {
+  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
+  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
+  node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen;
+  node d = (b.pos.x, 0.1x) dir 180 pen kpen;
+  node e = (left_bearing, 0.6x) dir up pen kpen;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
+  node g = (f.pos.x + 0.3x, pillar_bottom + 0.1x) dir down pen kpen;
+  node h = (g.pos.x, pillar_bottom) dir down pen kpen;
+
+  guide path = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      .. e.pos
+      .. f.pos
+      .. g.pos
+      .. h.pos;
+
+  contour outline = a.right {a.dir}
+      .. b.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right {g.dir}
+      .. h.right {h.dir}
+      -- h.left
+      .. g.left {g.dir + 180}
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. {a.dir + 180} a.left
+      -- cycle;
+
+  # middle arch starts at the top of the previous pillar
+  node i = (g.pos.x, g.pos.y) dir 90 pen kpen;
+  node k = (i.pos.x + 0.25x, 0.8x) dir right pen kpen;
+  node l = (k.pos.x + 0.25x, g.pos.y) dir down pen kpen;
+  node m = (l.pos.x, h.pos.y) dir 270 pen kpen;
+
+  guide middle_arch = i.pos {up} .. k.pos .. l.pos .. m.pos;
+
+  contour middle_arch_outline = i.right {i.dir}
+      .. k.right {k.dir}
+      .. l.right {l.dir}
+      .. m.right
+      -- m.left
+      .. l.left {l.dir + 180}
+      .. k.left {k.dir + 180}
+      .. i.left
+      -- cycle;
+
+  node p = m.left dir up pen kpen;
+  node q = (m.pos.x + 0.4x, 0.9x) dir right pen kpen;
+  node r = (q.pos.x + 0.3x, 0.50x) dir -90 pen kpen_thin;
+  node s = (q.pos.x, 0.1x) dir 180 pen kpen;
+  guide second_arch_path = p.pos .. q.pos {right} .. r.pos .. s.pos;
+  contour second_arch_outline = p.right {p.dir}
+      .. q.right {q.dir}
+      .. r.right {r.dir}
+      .. s.tipcap
+      .. r.left {r.dir + 180}
+      .. q.left {q.dir + 180}
+      .. p.left
+      -- cycle;
+
+  # ഠ below ണ, smaller, its right side aligned with ണ's right side (r).
+  tt_xradius = 0.25x;
+  tt_yradius = tt_xradius * 1.0;
+  tt_top = 0.05x;
+  node tt_c = (p.pos.x + 0.3x, tt_top - tt_yradius) dir down pen kpen_thin;
+  node tt_b = (tt_c.pos.x - tt_xradius, tt_top) dir right pen kpen;
+  node tt_a = (tt_c.pos.x - 2 * tt_xradius, tt_c.pos.y) dir 90 pen kpen_thin;
+  node tt_d = (tt_b.pos.x, tt_top - 2 * tt_yradius) dir left pen kpen;
+
+  guide ttha_skeleton = tt_a.pos .. tt_b.pos .. tt_c.pos .. tt_d.pos .. cycle;
+  contour ttha_inner = tt_a.right {tt_a.dir}
+      .. tt_b.right {tt_b.dir}
+      .. tt_c.right {tt_c.dir}
+      .. tt_d.right {tt_d.dir}
+      .. cycle;
+  contour ttha_outer = tt_a.left
+      .. tt_d.left
+      .. tt_c.left
+      .. tt_b.left
+      .. cycle;
+
+  advance = r.left.x + right_bearing;
+}
+
 glyph ml_nna_virama_nna : "ണ്ണ" {
   node a = (left_bearing + 0.1x, 0.25x + desc) dir 90 pen kpen;
   node b = (a.pos.x + 0.3x, 0.60x + desc) dir right pen kpen;
