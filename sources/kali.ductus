@@ -1345,13 +1345,13 @@ glyph ml_rra_virama_rra : "റ്റ" {
 
 glyph ml_ta : U+0D24 {
   node a = (left_bearing + 0.2x, -0.1x) dir 140 pen kpen;
-  node b = (left_bearing, 0.4x) dir up pen kpen_thin;
+  node b = (left_bearing, 0.4x) dir up pen kpen;
   node c = (b.pos.x + 0.5x, x) dir right pen kpen;
-  node d = (b.pos.x + 0.9x, 0.46x) dir -90 pen kpen_thin;
+  node d = (b.pos.x + 0.9x, 0.46x) dir -90 pen kpen;
   node e = (d.pos.x - 0.30x, 0) dir 170 pen kpen;
-  node f = (e.pos.x - 0.25x, 0.4x) dir 80 pen kpen_thin;
+  node f = (e.pos.x - 0.25x, 0.4x) dir 80 pen kpen;
   node g = (d.pos.x, 0.85x) dir -10 pen kpen;
-  node h = (g.pos.x + 0.4x, g.pos.y / 2) dir -80 pen kpen_thin;
+  node h = (g.pos.x + 0.4x, g.pos.y / 2) dir -80 pen kpen;
   node i = (h.pos.x - 0.2x, -0.0x) dir 210 pen kpen;
 
   guide skeleton = a.pos
@@ -1384,6 +1384,122 @@ glyph ml_ta : U+0D24 {
 
   advance = h.left.x + right_bearing;
   anchor bottom_la = la_sign_attachment(advance);
+}
+
+glyph ml_ta_sign_u : "തു" {
+  node a = (left_bearing + 0.2x, -0.1x) dir 140 pen kpen;
+  node b = (left_bearing, 0.4x) dir up pen kpen;
+  node c = (b.pos.x + 0.5x, x) dir right pen kpen;
+  node d = (b.pos.x + 0.9x, 0.46x) dir -90 pen kpen;
+  node e = (d.pos.x - 0.30x, 0) dir 170 pen kpen;
+  node f = (e.pos.x - 0.25x, 0.4x) dir 80 pen kpen;
+  node g = (d.pos.x, 0.85x) dir -10 pen kpen;
+  node h = (g.pos.x + 0.4x, g.pos.y / 2) dir -90 pen kpen;
+  # The u sign: a tail below the letter, as in ml_u. The stroke goes on
+  # down from h to the left (h_tail), turns sharply and runs back to the
+  # right (i_tail).
+  node h_tail = (c.pos.x , 0.75 * desc) dir 210 pen kpen;
+  node h_tail_right = h_tail.pos dir 20 pen kpen;
+  node i_tail = (h.pos.x + right_bearing, h_tail.pos.y) dir -10 pen kpen;
+  inner = intersection(h_tail.left .. h.left, h_tail_right.left .. i_tail.left);
+
+  guide skeleton = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      .. e.pos
+      .. f.pos
+      .. g.pos
+      .. h.pos
+      .. h_tail.pos
+      -- i_tail.pos;
+  contour innerContour = a.right {a.dir}
+      .. b.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right
+      .. h.right {h.dir}
+      .. h_tail.tipcap
+      .. i_tail.tipcap
+      .. inner {corner}
+      -- h_tail_right.pos
+      .. h.left {h.dir + 180}
+      .. g.left
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. a.tailcap
+      -- cycle;
+
+  advance = i_tail.left.x;
+}
+
+glyph ml_ta_sign_uu : "തൂ" {
+  node a = (left_bearing + 0.2x, -0.1x) dir 140 pen kpen;
+  node b = (left_bearing, 0.4x) dir up pen kpen;
+  node c = (b.pos.x + 0.5x, x) dir right pen kpen;
+  node d = (b.pos.x + 0.9x, 0.46x) dir -90 pen kpen;
+  node e = (d.pos.x - 0.30x, 0) dir 170 pen kpen;
+  node f = (e.pos.x - 0.25x, 0.4x) dir 80 pen kpen;
+  node g = (d.pos.x, 0.85x) dir -10 pen kpen;
+  # The uu sign, as in ml_ga_sign_uu: the right side bends in at the
+  # middle, like a 3, and then runs into the tail of ml_ta_sign_u. The bend
+  # is a corner: the stroke arrives going left (p_in) and leaves going
+  # right (p_out).
+  node h = (g.pos.x + 0.4x, 0.62x) dir -90 pen kpen;
+  p = (g.pos.x + 0.15x, 0.35x);
+  node p_in = p dir 200 pen kpen;
+  node p_out = p dir -20 pen kpen;
+  node q = (g.pos.x + 0.42x, 0.1x) dir -90 pen kpen;
+  node h_tail = (c.pos.x , 0.75 * desc) dir 210 pen kpen;
+  node h_tail_right = h_tail.pos dir 20 pen kpen;
+  node i_tail = (q.pos.x + right_bearing, h_tail.pos.y) dir -10 pen kpen;
+  inner = intersection(h_tail.left .. q.left, h_tail_right.left .. i_tail.left);
+
+  guide skeleton = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      .. e.pos
+      .. f.pos
+      .. g.pos
+      .. h.pos
+      .. {p_in.dir} p
+      -- p + 0.01 * unitvec(p_out.dir) {p_out.dir}
+      .. q.pos
+      .. h_tail.pos
+      -- i_tail.pos;
+  contour innerContour = a.right {a.dir}
+      .. b.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right
+      .. {h.dir} h.right
+      .. jointcap(p_in, p_out)
+      .. q.right {q.dir}
+      .. h_tail.tipcap
+      .. i_tail.tipcap
+      .. inner {corner}
+      -- h_tail_right.pos
+      .. q.left {q.dir + 180}
+      .. {p_out.dir + 180} p_out.pos + (0.1x, 0.0) {p_in.dir + 180}
+      .. h.left
+      .. g.left
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. a.tailcap
+      -- cycle;
+
+  advance = i_tail.left.x;
 }
 
 glyph ml_ta_virama_ra : "ത്ര" {
