@@ -3527,6 +3527,64 @@ glyph ml_ga_sign_u : "ഗു" {
   advance = i_tail.left.x;
 }
 
+glyph ml_ga_sign_uu : "ഗൂ" {
+  node a = (left_bearing + 0.2x, x) dir 210 pen kpen;
+  node b = (a.pos.x - 0.2x, 0.45x) dir 290 pen kpen;
+  node c_down = (a.pos.x + 0.15x, -0.0x) dir -10 pen kpen;
+  node c_up = c_down.pos dir 80 pen kpen;
+  node d = (c_down.pos.x + 0.0x, 0.5x) dir 80 pen kpen;
+  node e = (d.pos.x + 0.4x, 0.9x) dir right pen kpen;
+  # The uu sign, as in ml_ka_virama_ka_sign_uu: the right side bends in at
+  # the middle, like a 3, and then runs into the tail of ml_ga_sign_u. The
+  # bend is a corner: the stroke arrives going left (p_in) and leaves going
+  # right (p_out).
+  node f = (e.pos.x + 0.3x, 0.65x) dir down pen kpen;
+  p = (e.pos.x, 0.42x);
+  node p_in = p dir 200 pen kpen;
+  node p_out = p dir 0 pen kpen;
+  node q = (e.pos.x + 0.32x, 0.18x) dir down pen kpen;
+  node h_tail = (b.pos.x + 0.2x, 0.75 * desc) dir 210 pen kpen;
+  node h_tail_right = h_tail.pos dir 20 pen kpen;
+  node i_tail = (q.pos.x + right_bearing, h_tail.pos.y) dir -10 pen kpen;
+  inner = intersection(h_tail.left .. q.left, h_tail_right.left .. i_tail.left);
+
+  guide skeleton = a.pos
+      .. b.pos
+      .. c_down.pos {corner}
+      .. d.pos
+      .. e.pos
+      .. f.pos
+      .. {p_in.dir} p
+      -- p + 0.01 * unitvec(p_out.dir) {p_out.dir}
+      .. q.pos
+      .. h_tail.pos
+      -- i_tail.pos;
+
+  contour outline = a.right {a.dir}
+      .. b.right
+      .. jointcap(c_down, c_up)
+      .. d.right {d.dir}
+      .. e.right {e.dir}
+      .. {f.dir} f.right
+      .. jointcap(p_in, p_out)
+      .. q.right {q.dir}
+      .. h_tail.tipcap
+      .. i_tail.tipcap
+      .. inner {corner}
+      -- h_tail_right.pos
+      .. q.left {q.dir + 180}
+      .. {p_out.dir + 180} p_out.pos + (0.1x, 0.0) {p_in.dir + 180}
+      .. f.left
+      .. e.left {e.dir + 180}
+      .. d.left {d.dir + 180}
+      .. c_down.pos + (0, pen_height / 2) {corner}
+      .. b.left
+      .. a.left
+      -- cycle;
+
+  advance = i_tail.left.x;
+}
+
 glyph ml_ga_virama_ra : "ഗ്ര" {
   node a = (left_bearing + 0.2x, x) dir 210 pen kpen;
   node b = (a.pos.x - 0.2x, 0.45x) dir 290 pen kpen;
