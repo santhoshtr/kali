@@ -2737,6 +2737,64 @@ glyph ml_na_virama_na : "ന്ന" {
   advance = o.left.x + right_bearing;
 }
 
+glyph ml_na_virama_na_sign_u : "ന്നു" {
+  node a = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
+  node b = (a.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
+  node c = (b.pos.x + 0.4x, 0.78x) dir -20 pen kpen;
+  node d = (c.pos.x + x / 4, pillar_bottom) dir down pen kpen;
+
+  guide bottom_loop_path = a.pos .. b.pos .. c.pos .. {down} d.pos;
+  contour bottom_loop_outline = a.right {a.dir}
+      .. b.right
+      .. c.right {c.dir}
+      .. d.right {d.dir}
+      -- d.left {d.dir + 180}
+      .. c.left
+      .. b.left
+      .. a.tailcap
+      -- cycle;
+
+  # middle arch starts at the top of the previous pillar
+  node f = (d.pos.x, d.pos.y) dir 90 pen kpen_thin;
+  node h = (f.pos.x + 0.25x, 0.7x) dir right pen kpen;
+  node i = (h.pos.x + 0.25x, f.pos.y) dir down pen kpen_thin;
+
+  guide middle_arch = f.pos {up} .. h.pos .. i.pos;
+
+  contour middle_arch_outline = f.right {f.dir}
+      .. h.right {h.dir}
+      .. i.right
+      -- i.left
+      .. h.left {h.dir + 180}
+      .. f.left
+      -- cycle;
+
+  # right arch starts at the top of the middle arch's right pillar
+  node m = i.left dir up pen kpen;
+  node n = (m.pos.x + 0.4x, 0.8x) dir right pen kpen;
+  node o = (n.pos.x + 0.3x, 0.40x) dir -90 pen kpen_thin;
+  # The u sign: an inner loop, as in ml_ra. The stroke goes round the
+  # bottom (p), up inside the arch (q) and curls back to the right (r).
+  node p = (n.pos.x, -0.0x) dir left pen kpen;
+  node q = (p.pos.x - 0.18x, 0.3x) dir 80 pen kpen;
+  node r = (p.pos.x + 0.16x, 0.45x) dir -20 pen kpen;
+  guide second_arch_path = m.pos .. n.pos {right} .. o.pos .. p.pos .. q.pos .. r.pos;
+  contour second_arch_outline = m.right {m.dir}
+      .. n.right {n.dir}
+      .. o.right {o.dir}
+      .. p.right {p.dir}
+      .. q.right
+      .. r.tipcap
+      .. q.left {q.dir + 180}
+      .. p.left {p.dir + 180}
+      .. o.left {o.dir + 180}
+      .. n.left {n.dir + 180}
+      .. m.left
+      -- cycle;
+
+  advance = o.left.x + right_bearing;
+}
+
 glyph ml_nna : U+0D23 {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
   node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
