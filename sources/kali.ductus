@@ -3481,6 +3481,48 @@ glyph ml_ga : U+0D17 {
   anchor bottom_la = la_sign_attachment(advance);
 }
 
+glyph ml_ga_virama_ra : "ഗ്ര" {
+  node a = (left_bearing + 0.2x, x) dir 210 pen kpen;
+  node b = (a.pos.x - 0.2x, 0.45x) dir 290 pen kpen;
+  node c_down = (a.pos.x + 0.15x, -0.0x) dir -10 pen kpen;
+  node c_up = c_down.pos dir 80 pen kpen;
+  node d = (c_down.pos.x + 0.0x, 0.5x) dir 80 pen kpen;
+  node e = (d.pos.x + 0.4x, 0.9x) dir right pen kpen;
+  node f = (e.pos.x + 0.3x, 0.40x) dir down pen kpen;
+  node k = (f.pos.x - 0.6x, desc) dir left pen kpen;
+  node l = (0, 0.2x) dir up pen kpen;
+
+  guide skeleton = a.pos
+      .. b.pos
+      .. c_down.pos {corner}
+      .. d.pos
+      .. e.pos
+      .. f.pos
+      .. k.pos
+      .. l.pos;
+
+  contour outline = a.right {a.dir}
+      .. b.right
+      .. jointcap(c_down, c_up)
+      .. d.right {d.dir}
+      .. e.right {e.dir}
+      .. f.right
+      .. k.right
+      .. l.right
+      -- l.left
+      .. k.left
+      .. f.left
+      .. e.left {e.dir + 180}
+      .. d.left {d.dir + 180}
+      .. c_down.pos + (0, pen_height / 2) {corner}
+      .. b.left
+      .. a.left
+      -- cycle;
+
+  anchor bottom_u = point(skeleton, 5.5);
+  advance = f.left.x + right_bearing;
+}
+
 glyph ml_tta : U+0D1F {
   node a = (0.9x, 0.85x) dir 135 pen kpen;
   node b_top = (left_bearing + x / 4, 0.95x) dir left pen kpen;
