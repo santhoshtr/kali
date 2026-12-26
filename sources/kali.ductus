@@ -2259,6 +2259,62 @@ glyph ml_na : U+0D28 {
   advance = o.left.x + right_bearing;
 }
 
+glyph ml_na_sign_uu : "നൂ" {
+  node g = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
+  node h = (g.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
+  node i = (h.pos.x + 0.3x, 0.78x) dir -20 pen kpen;
+  node j = (i.pos.x + x / 4, pillar_bottom) dir down pen kpen;
+
+  guide bottom_loop_path = g.pos .. h.pos .. i.pos .. {down} j.pos;
+  contour bottom_loop_outline = g.right {g.dir}
+      .. h.right
+      .. i.right {i.dir}
+      .. j.right {j.dir}
+      -- j.left {j.dir + 180}
+      .. i.left
+      .. h.left
+      .. g.tailcap
+      -- cycle;
+
+  # second half
+
+  node m = j.left dir up pen kpen;
+  node n = (m.pos.x + 0.4x, 0.9x) dir right pen kpen;
+  node o = (n.pos.x + 0.4x, 0.40x) dir -90 pen kpen;
+  # The uu sign, as in ml_na_virama_na_sign_uu: an inner loop, and then
+  # a tail that goes on round the right side and below the letter.
+  node p = (o.pos.x - 0.3x, 0.0x) dir left pen kpen;
+  node q = (p.pos.x - 0.25x, 0.3x) dir 90 pen kpen;
+  node r = (o.pos.x, o.pos.y + 0.1x) dir 10 pen kpen;
+  node s = (r.pos.x + 0.2x, 0) dir -100 pen kpen;
+  node t = (p.pos.x - 0.1x, desc) dir 180 pen kpen;
+  guide second_arch_path = m.pos
+      .. n.pos {right}
+      .. o.pos
+      .. p.pos
+      .. q.pos
+      .. r.pos
+      .. s.pos
+      .. t.pos;
+  contour second_arch_outline = m.right {m.dir}
+      .. n.right {n.dir}
+      .. o.right {o.dir}
+      .. p.right {p.dir}
+      .. q.right {q.dir}
+      .. r.right
+      .. s.right
+      .. t.tipcap
+      .. s.left
+      .. r.left
+      .. q.left {q.dir + 180}
+      .. p.left {p.dir + 180}
+      .. o.left {o.dir + 180}
+      .. n.left {n.dir + 180}
+      .. m.left
+      -- cycle;
+  advance = o.left.x + right_bearing;
+}
+
 glyph ml_na_sign_u : "നു" {
   node g = (left_bearing + 0.40x, 0.0x) dir 177 pen kpen;
   node h = (g.pos.x - 0.3x, 0.5x) dir 80 pen kpen;
@@ -2944,6 +3000,185 @@ glyph ml_nna : U+0D23 {
   advance = r.left.x + right_bearing;
 }
 
+glyph ml_nna_sign_u : "ണു" {
+  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
+  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
+  node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen;
+  node d = (b.pos.x, 0.1x) dir 180 pen kpen;
+  node e = (left_bearing, 0.6x) dir up pen kpen;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
+  node g = (f.pos.x + 0.3x, pillar_bottom + 0.1x) dir down pen kpen;
+  node h = (g.pos.x, pillar_bottom) dir down pen kpen;
+
+  guide path = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      .. e.pos
+      .. f.pos
+      .. g.pos
+      .. h.pos;
+
+  contour outline = a.right {a.dir}
+      .. b.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right {g.dir}
+      .. h.right {h.dir}
+      -- h.left
+      .. g.left {g.dir + 180}
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. {a.dir + 180} a.left
+      -- cycle;
+
+  # middle arch starts at the top of the previous pillar
+  node i = (g.pos.x, g.pos.y) dir 90 pen kpen;
+  node k = (i.pos.x + 0.25x, 0.8x) dir right pen kpen;
+  node l = (k.pos.x + 0.25x, g.pos.y) dir down pen kpen;
+  node m = (l.pos.x, h.pos.y) dir 270 pen kpen;
+
+  guide middle_arch = i.pos {up} .. k.pos .. l.pos .. m.pos;
+
+  contour middle_arch_outline = i.right {i.dir}
+      .. k.right {k.dir}
+      .. l.right {l.dir}
+      .. m.right
+      -- m.left
+      .. l.left {l.dir + 180}
+      .. k.left {k.dir + 180}
+      .. i.left
+      -- cycle;
+
+  node p = m.left dir up pen kpen;
+  node q = (p.pos.x + 0.4x, 0.9x) dir right pen kpen;
+  node r = (q.pos.x + 0.4x, 0.40x) dir -90 pen kpen;
+  # The u sign, as in ml_na_virama_na_sign_u: an inner loop, as in ml_ra.
+  # The stroke goes round the bottom (s), up inside the arch (u_q) and
+  # curls back to the right (u_r).
+  node s = (r.pos.x - 0.3x, 0.0x) dir left pen kpen;
+  node u_q = (s.pos.x - 0.25x, 0.3x) dir 90 pen kpen;
+  node u_r = (s.pos.x + 0.15x, 0.4x) dir -45 pen kpen;
+  guide second_arch_path = p.pos
+      .. q.pos {right}
+      .. r.pos
+      .. s.pos
+      .. u_q.pos
+      .. u_r.pos;
+  contour second_arch_outline = p.right {p.dir}
+      .. q.right {q.dir}
+      .. r.right {r.dir}
+      .. s.right {s.dir}
+      .. u_q.right
+      .. u_r.tipcap
+      .. u_q.left {u_q.dir + 180}
+      .. s.left {s.dir + 180}
+      .. r.left {r.dir + 180}
+      .. q.left {q.dir + 180}
+      .. p.left
+      -- cycle;
+
+  advance = r.left.x + right_bearing;
+}
+
+glyph ml_nna_sign_uu : "ണൂ" {
+  node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
+  node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
+  node c = (b.pos.x + 0.2x, 0.30x) dir 270 pen kpen;
+  node d = (b.pos.x, 0.1x) dir 180 pen kpen;
+  node e = (left_bearing, 0.6x) dir up pen kpen;
+  node f = (c.pos.x, 1.0x) dir right pen kpen;
+  node g = (f.pos.x + 0.3x, pillar_bottom + 0.1x) dir down pen kpen;
+  node h = (g.pos.x, pillar_bottom) dir down pen kpen;
+
+  guide path = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      .. e.pos
+      .. f.pos
+      .. g.pos
+      .. h.pos;
+
+  contour outline = a.right {a.dir}
+      .. b.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right {g.dir}
+      .. h.right {h.dir}
+      -- h.left
+      .. g.left {g.dir + 180}
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. {a.dir + 180} a.left
+      -- cycle;
+
+  # middle arch starts at the top of the previous pillar
+  node i = (g.pos.x, g.pos.y) dir 90 pen kpen;
+  node k = (i.pos.x + 0.25x, 0.8x) dir right pen kpen;
+  node l = (k.pos.x + 0.25x, g.pos.y) dir down pen kpen;
+  node m = (l.pos.x, h.pos.y) dir 270 pen kpen;
+
+  guide middle_arch = i.pos {up} .. k.pos .. l.pos .. m.pos;
+
+  contour middle_arch_outline = i.right {i.dir}
+      .. k.right {k.dir}
+      .. l.right {l.dir}
+      .. m.right
+      -- m.left
+      .. l.left {l.dir + 180}
+      .. k.left {k.dir + 180}
+      .. i.left
+      -- cycle;
+
+  node p = m.left dir up pen kpen;
+  node q = (p.pos.x + 0.4x, 0.9x) dir right pen kpen;
+  node r = (q.pos.x + 0.4x, 0.40x) dir -90 pen kpen;
+  # The uu sign, as in ml_na_virama_na_sign_uu: an inner loop, and then
+  # a tail that goes on round the right side and below the letter.
+  node s = (r.pos.x - 0.3x, 0.0x) dir left pen kpen;
+  node u_q = (s.pos.x - 0.25x, 0.3x) dir 90 pen kpen;
+  node u_r = (r.pos.x, r.pos.y + 0.1x) dir 10 pen kpen;
+  node u_s = (u_r.pos.x + 0.2x, 0) dir -100 pen kpen;
+  node u_t = (s.pos.x - 0.1x, desc) dir 180 pen kpen;
+  guide second_arch_path = p.pos
+      .. q.pos {right}
+      .. r.pos
+      .. s.pos
+      .. u_q.pos
+      .. u_r.pos
+      .. u_s.pos
+      .. u_t.pos;
+  contour second_arch_outline = p.right {p.dir}
+      .. q.right {q.dir}
+      .. r.right {r.dir}
+      .. s.right {s.dir}
+      .. u_q.right {u_q.dir}
+      .. u_r.right
+      .. u_s.right
+      .. u_t.tipcap
+      .. u_s.left
+      .. u_r.left
+      .. u_q.left {u_q.dir + 180}
+      .. s.left {s.dir + 180}
+      .. r.left {r.dir + 180}
+      .. q.left {q.dir + 180}
+      .. p.left
+      -- cycle;
+
+  advance = r.left.x + right_bearing;
+}
+
 glyph ml_nna_virama_ttha : "ണ്ഠ" {
   node a = (left_bearing + 0.1x, 0.25x) dir 90 pen kpen;
   node b = (a.pos.x + 0.3x, 0.60x) dir right pen kpen;
@@ -3101,6 +3336,249 @@ glyph ml_nna_virama_nna : "ണ്ണ" {
       .. q.right {q.dir}
       .. r.right {r.dir}
       .. s.tipcap
+      .. r.left {r.dir + 180}
+      .. q.left {q.dir + 180}
+      .. p.left
+      -- cycle;
+
+  # Now , the top wave
+
+  node t = (a.pos.x, 0.6x) dir up pen kpen;
+  node u = (b.pos.x, 1.0x) dir right pen kpen;
+  node v = (g.pos.x, t.pos.y) dir down pen kpen;
+  node w = (k.pos.x, u.pos.y) dir right pen kpen;
+  node x = (l.left.x, t.pos.y) dir down pen kpen;
+  node y = (q.pos.x, u.pos.y) dir right pen kpen;
+  node z = (r.pos.x, t.pos.y) dir down pen kpen;
+
+  guide wave = t.pos
+      .. u.pos
+      .. v.pos {corner}
+      .. w.pos
+      .. x.pos {corner}
+      .. y.pos
+      .. z.pos;
+  contour wave_outline = t.right {t.dir}
+      .. u.right {u.dir}
+      .. v.pos {corner}
+      .. w.right
+      .. x.pos {corner}
+      .. y.right {y.dir}
+      .. {z.dir} z.right
+      -- z.left {z.dir + 180}
+      .. y.left
+      .. x.pos {corner}
+      .. w.left
+      .. v.pos {corner}
+      .. {u.dir + 180} u.left
+      .. t.left
+      -- cycle;
+  advance = r.left.x + right_bearing;
+}
+
+glyph ml_nna_virama_nna_sign_u : "ണ്ണു" {
+  node a = (left_bearing + 0.1x, 0.25x + desc) dir 90 pen kpen;
+  node b = (a.pos.x + 0.3x, 0.60x + desc) dir right pen kpen;
+  node c = (b.pos.x + 0.2x, 0.30x + desc) dir 270 pen kpen;
+  node d = (b.pos.x, 0.1x + desc) dir 180 pen kpen;
+  node e = (left_bearing, 0.6x + desc) dir up pen kpen;
+  node f = (c.pos.x, 1.0x + desc) dir right pen kpen;
+  node g = (f.pos.x + 0.3x, pillar_bottom + 0.1x + desc) dir down pen kpen;
+  node h = (g.pos.x, pillar_bottom + desc) dir down pen kpen;
+
+  guide path = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      .. e.pos
+      .. f.pos
+      .. g.pos
+      .. h.pos;
+
+  contour outline = a.right {a.dir}
+      .. b.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right {g.dir}
+      .. h.right {h.dir}
+      -- h.left
+      .. g.left {g.dir + 180}
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. {a.dir + 180} a.left
+      -- cycle;
+
+  # middle arch starts at the top of the previous pillar
+  node i = (g.pos.x, g.pos.y) dir 90 pen kpen_thin;
+  node k = (i.pos.x + 0.25x, 0.8x + desc) dir right pen kpen;
+  node l = (k.pos.x + 0.25x, g.pos.y) dir down pen kpen_thin;
+  node m = (l.pos.x, h.pos.y) dir 270 pen kpen;
+
+  guide middle_arch = i.pos {up} .. k.pos .. l.pos .. m.pos;
+
+  contour middle_arch_outline = i.right {i.dir}
+      .. k.right {k.dir}
+      .. l.right {l.dir}
+      .. m.right
+      -- m.left
+      .. l.left {l.dir + 180}
+      .. k.left {k.dir + 180}
+      .. i.left
+      -- cycle;
+
+  node p = m.left dir up pen kpen;
+  node q = (p.pos.x + 0.4x, 0.9x + desc) dir right pen kpen;
+  node r = (q.pos.x + 0.4x, 0.40x + desc) dir -90 pen kpen;
+  # The u sign, as in ml_na_virama_na_sign_u: an inner loop, as in ml_ra.
+  # The stroke goes round the bottom (s), up inside the arch (u_q) and
+  # curls back to the right (u_r).
+  node s = (r.pos.x - 0.3x, 0.0x + desc) dir left pen kpen;
+  node u_q = (s.pos.x - 0.25x, 0.3x + desc) dir 90 pen kpen;
+  node u_r = (s.pos.x + 0.15x, 0.4x + desc) dir -45 pen kpen;
+  guide second_arch_path = p.pos
+      .. q.pos {right}
+      .. r.pos
+      .. s.pos
+      .. u_q.pos
+      .. u_r.pos;
+  contour second_arch_outline = p.right {p.dir}
+      .. q.right {q.dir}
+      .. r.right {r.dir}
+      .. s.right {s.dir}
+      .. u_q.right
+      .. u_r.tipcap
+      .. u_q.left {u_q.dir + 180}
+      .. s.left {s.dir + 180}
+      .. r.left {r.dir + 180}
+      .. q.left {q.dir + 180}
+      .. p.left
+      -- cycle;
+
+  # Now , the top wave
+
+  node t = (a.pos.x, 0.6x) dir up pen kpen;
+  node u = (b.pos.x, 1.0x) dir right pen kpen;
+  node v = (g.pos.x, t.pos.y) dir down pen kpen;
+  node w = (k.pos.x, u.pos.y) dir right pen kpen;
+  node x = (l.left.x, t.pos.y) dir down pen kpen;
+  node y = (q.pos.x, u.pos.y) dir right pen kpen;
+  node z = (r.pos.x, t.pos.y) dir down pen kpen;
+
+  guide wave = t.pos
+      .. u.pos
+      .. v.pos {corner}
+      .. w.pos
+      .. x.pos {corner}
+      .. y.pos
+      .. z.pos;
+  contour wave_outline = t.right {t.dir}
+      .. u.right {u.dir}
+      .. v.pos {corner}
+      .. w.right
+      .. x.pos {corner}
+      .. y.right {y.dir}
+      .. {z.dir} z.right
+      -- z.left {z.dir + 180}
+      .. y.left
+      .. x.pos {corner}
+      .. w.left
+      .. v.pos {corner}
+      .. {u.dir + 180} u.left
+      .. t.left
+      -- cycle;
+  advance = r.left.x + right_bearing;
+}
+
+glyph ml_nna_virama_nna_sign_uu : "ണ്ണൂ" {
+  node a = (left_bearing + 0.1x, 0.25x + desc) dir 90 pen kpen;
+  node b = (a.pos.x + 0.3x, 0.60x + desc) dir right pen kpen;
+  node c = (b.pos.x + 0.2x, 0.30x + desc) dir 270 pen kpen;
+  node d = (b.pos.x, 0.1x + desc) dir 180 pen kpen;
+  node e = (left_bearing, 0.6x + desc) dir up pen kpen;
+  node f = (c.pos.x, 1.0x + desc) dir right pen kpen;
+  node g = (f.pos.x + 0.3x, pillar_bottom + 0.1x + desc) dir down pen kpen;
+  node h = (g.pos.x, pillar_bottom + desc) dir down pen kpen;
+
+  guide path = a.pos
+      .. b.pos
+      .. c.pos
+      .. d.pos
+      .. e.pos
+      .. f.pos
+      .. g.pos
+      .. h.pos;
+
+  contour outline = a.right {a.dir}
+      .. b.right
+      .. c.right
+      .. d.right
+      .. e.right
+      .. f.right
+      .. g.right {g.dir}
+      .. h.right {h.dir}
+      -- h.left
+      .. g.left {g.dir + 180}
+      .. f.left
+      .. e.left
+      .. d.left
+      .. c.left
+      .. b.left
+      .. {a.dir + 180} a.left
+      -- cycle;
+
+  # middle arch starts at the top of the previous pillar
+  node i = (g.pos.x, g.pos.y) dir 90 pen kpen_thin;
+  node k = (i.pos.x + 0.25x, 0.8x + desc) dir right pen kpen;
+  node l = (k.pos.x + 0.25x, g.pos.y) dir down pen kpen_thin;
+  node m = (l.pos.x, h.pos.y) dir 270 pen kpen;
+
+  guide middle_arch = i.pos {up} .. k.pos .. l.pos .. m.pos;
+
+  contour middle_arch_outline = i.right {i.dir}
+      .. k.right {k.dir}
+      .. l.right {l.dir}
+      .. m.right
+      -- m.left
+      .. l.left {l.dir + 180}
+      .. k.left {k.dir + 180}
+      .. i.left
+      -- cycle;
+
+  node p = m.left dir up pen kpen;
+  node q = (p.pos.x + 0.4x, 0.9x + desc) dir right pen kpen;
+  node r = (q.pos.x + 0.4x, 0.40x + desc) dir -90 pen kpen;
+  # The uu sign, as in ml_na_virama_na_sign_uu: an inner loop, and then
+  # a tail that goes on round the right side and below the letter.
+  node s = (r.pos.x - 0.3x, 0.0x + desc) dir left pen kpen;
+  node u_q = (s.pos.x - 0.25x, 0.3x + desc) dir 90 pen kpen;
+  node u_r = (r.pos.x, r.pos.y + 0.1x) dir 10 pen kpen;
+  node u_s = (u_r.pos.x + 0.2x, 0 + desc) dir -100 pen kpen;
+  node u_t = (s.pos.x - 0.1x, desc + desc) dir 180 pen kpen;
+  guide second_arch_path = p.pos
+      .. q.pos {right}
+      .. r.pos
+      .. s.pos
+      .. u_q.pos
+      .. u_r.pos
+      .. u_s.pos
+      .. u_t.pos;
+  contour second_arch_outline = p.right {p.dir}
+      .. q.right {q.dir}
+      .. r.right {r.dir}
+      .. s.right {s.dir}
+      .. u_q.right {u_q.dir}
+      .. u_r.right
+      .. u_s.right
+      .. u_t.tipcap
+      .. u_s.left
+      .. u_r.left
+      .. u_q.left {u_q.dir + 180}
+      .. s.left {s.dir + 180}
       .. r.left {r.dir + 180}
       .. q.left {q.dir + 180}
       .. p.left
