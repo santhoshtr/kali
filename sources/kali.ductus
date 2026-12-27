@@ -6235,3 +6235,37 @@ glyph ml_sign_vocalic_r : U+0D43 {
       .. cycle;
   advance = b.pos.x + right_bearing;
 }
+
+glyph ml_sign_vocalic_rr : U+0D44 {
+  node a = (0, 0.8x) dir -30 pen kpen;
+  node b = (a.pos.x + 0.3x, 0.3x) dir -90 pen kpen;
+  node c = (b.pos.x - 0.4x, desc) dir left pen kpen;
+  node d = (c.pos.x - 0.35x, desc / 2) dir 90 pen kpen;
+  node e = (d.pos.x + 0.20x, 0) dir 0 pen kpen;
+  node f = (e.pos.x + 0.20x, 0.7desc) dir -90 pen kpen;
+  node g = (f.pos.x + 0.25x, -0.0x) dir 30 pen kpen;
+
+  guide path_handle = a.pos
+      .. b.pos
+      .. {c.dir} c.pos
+      .. {d.dir} d.pos
+      .. e.pos
+      .. {corner} f.pos {f.dir}
+      .. g.pos;
+  contour outline_handle = a.right {a.dir}
+      .. b.right
+      .. c.right
+      .. d.right {d.dir}
+      .. e.right {e.dir}
+      .. f.right
+      -- f.left {up}
+      .. g.tipcap
+      .. {corner} f.pos {f.dir + 180}
+      .. e.left
+      .. {d.dir + 180} d.left
+      .. c.left
+      .. b.left
+      .. a.tailcap
+      .. cycle;
+  advance = b.pos.x + right_bearing;
+}
