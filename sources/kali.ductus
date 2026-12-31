@@ -6288,8 +6288,8 @@ glyph parenleft : U+0028 {
 }
 
 glyph parenright : U+0029 {
-  node a = (left_bearing , 1.2x) dir -30 pen kpen;
-  node b = (left_bearing+0.3x, 0.5x) dir down pen kpen;
+  node a = (left_bearing, 1.2x) dir -30 pen kpen;
+  node b = (left_bearing + 0.3x, 0.5x) dir down pen kpen;
   node c = (a.pos.x, -0.2x) dir 210 pen kpen;
 
   guide path = a.pos .. b.pos .. c.pos;
@@ -6302,4 +6302,129 @@ glyph parenright : U+0029 {
       -- cycle;
 
   advance = b.left.x + right_bearing;
+}
+
+glyph bracketleft : U+005B {
+  # Both bends are corners: the stroke arrives at b going left (b_in) and
+  # leaves going down (b_out), then arrives at c going down (c_in) and
+  # leaves going right (c_out).
+  node a = (left_bearing + 0.5x, 1.2x) dir 190 pen kpen;
+  b = (left_bearing, a.pos.y);
+  node b_in = b dir 170 pen kpen;
+  node b_out = b dir 280 pen kpen;
+  c = (b.x, -0.2x);
+  node c_in = c dir 260 pen kpen;
+  node c_out = c dir 10 pen kpen;
+  node d = (a.pos.x, c.y) dir -10 pen kpen;
+  inner_b = intersection(a.left .. b_in.left, b_out.left .. c_in.left);
+  inner_c = intersection(b_out.left .. c_in.left, c_out.left .. d.left);
+
+  guide path = a.pos {a.dir}
+      .. {b_in.dir} b {b_out.dir}
+      .. {c_in.dir} c {c_out.dir}
+      .. d.pos;
+  contour outline = a.right {a.dir}
+      .. jointcap(b_in, b_out)
+      .. jointcap(c_in, c_out)
+      .. {d.dir} d.right
+      -- d.left
+      .. {c_out.dir + 180} inner_c {corner}
+      .. {b_out.dir + 180} inner_b {corner}
+      .. {a.dir + 180} a.left
+      -- cycle;
+
+  advance = a.left.x + right_bearing;
+}
+
+glyph bracketright : U+005D {
+  # Mirror of bracketleft. Both bends are corners: the stroke arrives at b
+  # going right (b_in) and leaves going down (b_out), then arrives at c
+  # going down (c_in) and leaves going left (c_out).
+  node a = (left_bearing, 1.2x) dir -10 pen kpen;
+  b = (left_bearing + 0.5x, a.pos.y);
+  node b_in = b dir 10 pen kpen;
+  node b_out = b dir 260 pen kpen;
+  c = (b.x, -0.2x);
+  node c_in = c dir 280 pen kpen;
+  node c_out = c dir 170 pen kpen;
+  node d = (a.pos.x, c.y) dir 190 pen kpen;
+  inner_b = intersection(a.right .. b_in.right, b_out.right .. c_in.right);
+  inner_c = intersection(b_out.right .. c_in.right, c_out.right .. d.right);
+
+  guide path = a.pos {a.dir}
+      .. {b_in.dir} b {b_out.dir}
+      .. {c_in.dir} c {c_out.dir}
+      .. d.pos;
+  contour outline = a.right {a.dir}
+      .. {b_in.dir} inner_b {corner}
+      .. {c_in.dir} inner_c {corner}
+      .. {d.dir} d.right
+      -- d.left
+      .. jointcap(c_in, c_out)
+      .. jointcap(b_in, b_out)
+      .. {a.dir + 180} a.left
+      -- cycle;
+
+  advance = b_out.left.x + right_bearing;
+}
+
+glyph braceleft : U+007B {
+  node a = (left_bearing + 0.5x, 1.2x) dir 170 pen kpen;
+  node b = (left_bearing + 0.2x, 0.95x) dir down pen kpen;
+  m = (left_bearing, 0.5x);
+  node m_in = m dir 200 pen kpen;
+  node m_out = m dir 340 pen kpen;
+  node c = (b.pos.x, 0.05x) dir down pen kpen;
+  node d = (a.pos.x, -0.2x) dir 10 pen kpen;
+  inner = intersection(b.left {b.dir} .. {m_in.dir} m_in.left, m_out.left {m_out.dir} .. {c.dir} c.left) - (0.05x, 0);
+
+  guide path = a.pos {a.dir}
+      .. {b.dir} b.pos
+      .. {m_in.dir} m {m_out.dir}
+      .. {c.dir} c.pos
+      .. d.pos;
+  contour outline = a.right {a.dir}
+      .. {b.dir} b.right
+      .. jointcap(m_in, m_out)
+      .. {c.dir} c.right
+      .. {d.dir} d.right
+      -- d.left
+      .. {c.dir + 180} c.left
+      .. {m_out.dir + 180} inner {m_in.dir + 180}
+      .. {b.dir + 180} b.left
+      .. {a.dir + 180} a.left
+      -- cycle;
+
+  advance = a.left.x + right_bearing;
+}
+
+glyph braceright : U+007D {
+
+  node a = (left_bearing, 1.2x) dir 10 pen kpen;
+  node b = (left_bearing + 0.3x, 0.95x) dir down pen kpen;
+  m = (left_bearing + 0.5x, 0.5x);
+  node m_in = m dir -20 pen kpen;
+  node m_out = m dir 200 pen kpen;
+  node c = (b.pos.x, 0.05x) dir down pen kpen;
+  node d = (a.pos.x, -0.2x) dir 170 pen kpen;
+  inner = intersection(b.right {b.dir} .. {m_in.dir} m_in.right, m_out.right {m_out.dir} .. {c.dir} c.right) + (0.05x, 0);
+
+  guide path = a.pos {a.dir}
+      .. {b.dir} b.pos
+      .. {m_in.dir} m {m_out.dir}
+      .. {c.dir} c.pos
+      .. d.pos;
+  contour outline = a.right {a.dir}
+      .. {b.dir} b.right
+      .. {m_in.dir} inner {m_out.dir}
+      .. {c.dir} c.right
+      .. {d.dir} d.right
+      -- d.left {d.dir + 180}
+      .. {c.dir + 180} c.left
+      .. jointcap(m_in, m_out)
+      .. {b.dir + 180} b.left
+      .. {a.dir + 180} a.left
+      -- cycle;
+
+  advance = m.x + pen_width / 2 + right_bearing;
 }
