@@ -5467,11 +5467,11 @@ glyph ml_sign_uu.loop {
   node d = c.pos - (0.25x, 0.0x) dir up pen kpen;
   node e = d.pos + (0.25x, 0.25x) dir right pen kpen;
   node f = e.pos + (0.25x, -0.25x) dir down pen kpen;
-  node g = f.pos - (0.41x, -desc - 0.15x) dir 160 pen kpen;
+  node g = f.pos - (0.40x, -desc - 0.10x) dir 160 pen kpen;
 
   guide path_loop = c.pos .. d.pos .. e.pos .. f.pos .. g.pos;
   contour outline_loop = c.right {c.dir}
-      .. d.right
+      .. d.right{d.dir}
       .. e.right
       .. f.right
       .. g.tipcap
