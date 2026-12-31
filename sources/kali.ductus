@@ -5471,7 +5471,7 @@ glyph ml_sign_uu.loop {
 
   guide path_loop = c.pos .. d.pos .. e.pos .. f.pos .. g.pos;
   contour outline_loop = c.right {c.dir}
-      .. d.right{d.dir}
+      .. d.right {d.dir}
       .. e.right
       .. f.right
       .. g.tipcap
@@ -5486,24 +5486,24 @@ glyph ml_sign_uu.loop {
 }
 
 glyph ml_sign_u.loop {
-  node c = (left_bearing + 0.1x, 0.00x) dir right pen kpen;
-  node d = c.pos + (0.25x, -0.25x) dir down pen kpen;
-  node e = d.pos - (0.25x, 0.30x) dir left pen kpen;
-  node f = e.pos - (0.25x, -0.25x) dir up pen kpen;
-  node g = c.pos + (0.0x, 0.05x) dir right pen kpen;
+  node a = (left_bearing + 0.1x, 0.00x) dir right pen kpen;
+  node b = a.pos + (0.25x, -0.25x) dir down pen kpen;
+  node c = b.pos - (0.25x, 0.30x) dir left pen kpen;
+  node d = c.pos - (0.25x, -0.25x) dir up pen kpen;
+  node e = a.pos + (0.0x, 0.05x) dir right pen kpen;
 
-  guide path_loop = c.pos .. d.pos .. e.pos .. f.pos .. g.pos;
-  contour outline_loop = c.right {c.dir}
+  guide path_loop = a.pos .. b.pos .. c.pos .. d.pos .. e.pos;
+  contour outline_loop = a.right {a.dir}
+      .. b.right
+      .. c.right
       .. d.right
-      .. e.right
-      .. f.right
-      .. g.tipcap
-      .. f.left
-      .. e.left
+      .. e.tipcap
       .. d.left
-      .. c.tailcap
+      .. c.left
+      .. b.left
+      .. a.tailcap
       .. cycle;
-  anchor _bottom_u = c.pos;
+  anchor _bottom_u = a.pos;
   advance = 0;
 }
 
@@ -6399,7 +6399,6 @@ glyph braceleft : U+007B {
 }
 
 glyph braceright : U+007D {
-
   node a = (left_bearing, 1.2x) dir 10 pen kpen;
   node b = (left_bearing + 0.3x, 0.95x) dir down pen kpen;
   m = (left_bearing + 0.5x, 0.5x);
